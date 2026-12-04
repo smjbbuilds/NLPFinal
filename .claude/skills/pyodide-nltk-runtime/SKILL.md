@@ -16,11 +16,16 @@ Reference: `knowledge/pyodide-engineer/`. Docs: https://pyodide.org/en/stable/us
 
 ## Worker (`site/js/nltk-worker.js`)
 1. Call `loadPyodide({indexURL: "/pyodide/"})`, then `await pyodide.loadPackage("nltk")`.
-2. Fetch `/nltk_data/{vader_lexicon,stopwords,punkt_tab}.zip` and unpack each with `pyodide.unpackArchive(buf, "zip", {extractDir: "/nltk_data/<category>"})`. Then set `nltk.data.path = ["/nltk_data"]`.
+2. **NLTK data:**
+   - Fetch `/nltk_data/stopwords.zip` and `/nltk_data/punkt_tab.zip` (English only) and unpack each with `pyodide.unpackArchive(buf, "zip", {extractDir: "/nltk_data/<category>"})`.
+   - **Write `vader_lexicon.zip` as-is** to `/nltk_data/sentiment/vader_lexicon.zip` with `pyodide.FS.writeFile`. NLTK loads the lexicon from inside the zip, and an unpacked lexicon raises `LookupError`.
+   - Set `nltk.data.path = ["/nltk_data"]`.
 3. Fetch `/py/triage/scoring.py` and `/data/lexicon.json`, write them into the file system, and import them. This is the **same module** the build uses.
 4. Message protocol:
    - `{type: "analyze", id, text}` → `{type: "result", id, nltk: {...}, both: {...}}`
    - `{type: "status", stage}` during boot, for the loading UI
    - `{type: "error", message}` on failure
+- Pyodide refuses to run in a classic worker. Use a module worker (`new Worker(url, {type: "module"})`) and `pyodide.mjs`/`pyodide.asm.mjs`.
+- Convert results with `result.toJs({dict_converter: Object.fromEntries})`.
 - Load Pyodide only on first use, and show progress: the first load is about 8 MB compressed.
 - The user's text never leaves the browser. No `fetch` carries message text.
