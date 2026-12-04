@@ -19,6 +19,7 @@ from __future__ import annotations
 
 import json
 import re
+import warnings
 from collections import Counter
 from pathlib import Path
 
@@ -49,8 +50,11 @@ GREETING_WORDS = {"dear", "hi", "hello", "hey", "regards", "thanks", "sincerely"
 GENERIC_ORG_WORDS = {"customer", "support", "service", "services", "team", "technical", "tech", "help",
                      "desk", "helpdesk", "the", "your", "our", "it", "department", "care", "sales", "all",
                      "staff", "manager", "name", "saas"}
-ORDER_PREFIX_WORDS = {"order", "po", "number", "no", "no.", "id", "ref", "purchase", "#"}
-SKIP_VERBS = {"have", "be", "do", "hope", "appreciate", "thank", "write", "regard", "experience",
+ORDER_PREFIX_WORDS = {"order", "po", "number", "no", "no.", "id", "ref", "purchase", "."}
+NOT_ORG = {"api", "emr", "iot", "hipaa", "gdpr", "saas", "pacs", "vpn", "crm", "ai", "sql", "php", "ssl", "cdn",
+           "dns", "asap", "urgent", "fyi", "cancel", "help", "pdf", "csv", "ui", "ux", "seo", "roi", "kpi", "erp"}
+SKIP_OBJECTS = {"detail", "information", "solution", "effort", "attempt", "challenge", "growth", "datum", "investment"}
+SKIP_VERBS = {"face", "impact", "hinder", "cause", "meet", "provide", "enhance", "boost", "have", "be", "do", "hope", "appreciate", "thank", "write", "regard", "experience",
               "encounter", "like", "want", "see", "say", "mention", "let", "include", "consider"}
 
 _CURRENCY = ["$", "€", "£"]
@@ -98,6 +102,7 @@ def _money_date_patterns() -> list[dict]:
     return [
         {"label": "MONEY", "pattern": [{"ORTH": {"IN": _CURRENCY}}, num, unit]},
         {"label": "MONEY", "pattern": [{"TEXT": {"REGEX": r"^[$€£]\d[\d,.]*[kKmM]?$"}}]},
+        {"label": "MONEY", "pattern": [{"ORTH": {"IN": _CURRENCY}}, {"TEXT": {"REGEX": r"^\d[\d,.]*[kKmM]$"}}]},
         {"label": "MONEY", "pattern": [{"LOWER": {"IN": ["usd", "eur", "gbp"]}}, num]},
         # one-token numeric dates the model misses: 12/01/2026, 03/14/26
         {"label": "DATE", "pattern": [{"TEXT": {"REGEX": r"^\d{1,2}[/.]\d{1,2}[/.]\d{2,4}$"}}]},
@@ -135,21 +140,43 @@ def _clean_entities(doc) -> list:
         if any(ent.start_char < e and s < ent.end_char for s, e in placeholder_spans):
             continue
         start = ent.start
+        for t in doc[ent.start:ent.end]:                     # spans must not cross line breaks
+            if "\n" in t.text:
+                start = t.i + 1
+        if start >= ent.end:
+            continue
         if ent.label_ in ("ORG", "PERSON", "PRODUCT", "GPE") and doc[start].lower_ in GREETING_WORDS:
             start += 1                                       # "Dear Customer Support Team"
         if ent.label_ == "ORDER_ID":                         # keep only the id
             while start < ent.end - 1 and doc[start].lower_ in ORDER_PREFIX_WORDS:
                 start += 1
-        if start >= ent.end:
+        end = ent.end
+        if ent.label_ in ("ORG", "PERSON", "GPE", "PRODUCT") and not (ent[0].ent_id_ or ent.ent_id_):
+            while end > start + 1 and doc[end - 1].pos_ in ("ADP", "DET", "CCONJ", "PUNCT", "PART", "SCONJ"):
+                end -= 1                                      # "Medical Data on" -> "Medical Data"
+            while start < end - 1 and doc[start].pos_ in ("DET", "PUNCT"):
+                start += 1
+            if ent.label_ in ("ORG", "PERSON", "GPE") and not any(t.pos_ == "PROPN" for t in doc[start:end]):
+                continue                                      # "Facing", "Users", "Integrate"
+        if ent.label_ == "TICKET_ID":                        # "ticket #77310" -> "#77310"
+            for i in range(start, end):
+                if doc[i].text == "#":
+                    start = i
+                    break
+        if start >= end:
             continue
-        span = doc[start:ent.end]
+        span = doc[start:end]
         words = [t.lower_ for t in span if t.is_alpha]
         if ent.label_ in ("ORG", "PERSON") and words and all(w in GENERIC_ORG_WORDS or w in GREETING_WORDS for w in words):
             continue
         if ent.label_ in ("PERSON", "ORG") and span.text.lower() in {"your name", "name", "sir", "madam"}:
             continue
-        if span.text != ent.text or start != ent.start:
-            span = doc[start:ent.end]
+        if ent.label_ == "ORG" and span.text.lower() in NOT_ORG:
+            continue
+        # title-case subject lines are often tagged ORG ("Digital Strategy Campaign Unsuccessful")
+        if ent.label_ in ("ORG", "PERSON") and span.end_char <= (doc.text.find("\n") if "\n" in doc.text else 0) \
+                and len(span) >= 2 and any(w in _topic_words() for w in words):
+            continue
         kept.append(spacy.tokens.Span(doc, span.start, span.end, label=ent.label_))
     return kept
 
@@ -158,8 +185,11 @@ def _entity_dicts(ents) -> list[dict]:
     out = []
     for e in ents:
         group = LABEL_GROUP.get(e.label_, "other")
-        out.append({"text": e.text, "label": e.label_, "group": group,
-                    "start": e.start_char, "end": e.end_char})
+        text, end = e.text, e.end_char
+        if e.label_ in ("ORG", "PERSON") and text.endswith(".") and len(text) > 2:
+            text, end = text[:-1], end - 1                    # "Fabrikam Inc." at sentence end
+        out.append({"text": text, "label": e.label_, "group": group,
+                    "start": e.start_char, "end": end})
     return out
 
 
@@ -176,6 +206,17 @@ def _topic_map() -> dict:
             "generic": set(raw["generic"]),
         }
     return _TOPIC_MAP
+
+
+_TOPIC_WORDS = None
+
+
+def _topic_words() -> set[str]:
+    global _TOPIC_WORDS
+    if _TOPIC_WORDS is None:
+        tm = _topic_map()
+        _TOPIC_WORDS = set(tm["generic"]) | {k for _, kws, _ in tm["topics"] for k in kws}
+    return _TOPIC_WORDS
 
 
 def _normalize(words: list[str]) -> str | None:
@@ -211,7 +252,7 @@ def _topics(doc, ent_tokens: set[int]) -> list[str]:
                 continue
             if t.pos_ in ("VERB", "ADJ") and t.i != chunk.root.i and t.pos_ == "ADJ":
                 continue                                    # keep nouns + compound modifiers only
-            words.append(t.lemma_.lower())
+            words.append("data" if t.lemma_.lower() == "datum" else t.lemma_.lower())
         words = words[-3:]
         if not words or all(w in generic for w in words):
             continue
@@ -250,6 +291,8 @@ def _requests(doc) -> list[dict]:
         # a negation on the verb, or on its auxiliary ("can't reset" -> neg is a child of the verb)
         negated = any(c.dep_ == "neg" for c in verb.children)
         key = (" ".join([verb.lemma_.lower()] + prt), tok.lemma_.lower())
+        if tok.lemma_.lower() in SKIP_OBJECTS:
+            continue
         if key in seen or not tok.lemma_.strip() or PLACEHOLDER_RE.search(tok.text):
             continue
         seen.add(key)
@@ -277,9 +320,11 @@ def analyze_texts(texts, nlp=None, batch_size: int = 64) -> list[dict]:
     for doc in nlp.pipe(list(texts), batch_size=batch_size):
         ents = _clean_entities(doc)
         doc.set_ents(ents)                      # drop filtered entities from the displaCy render too
-        ent_tokens = {t.i for e in ents if e.label_ in LABEL_GROUP and e.label_ != "PRODUCT" or e.label_ == "PRODUCT" for t in e}
-        html = displacy.render(doc, style="ent", page=False, jupyter=False,
-                               options={"ents": HTML_LABELS, "colors": _colors()})
+        ent_tokens = {t.i for e in ents for t in e}
+        with warnings.catch_warnings():                 # W006: no entities to visualize
+            warnings.simplefilter("ignore")
+            html = displacy.render(doc, style="ent", page=False, jupyter=False,
+                                   options={"ents": HTML_LABELS, "colors": _colors()})
         results.append({
             "entities": _entity_dicts(ents),
             "topics": _topics(doc, ent_tokens),
