@@ -8,7 +8,7 @@ Source (read 2026-12-04; pandas 3.1.2 docs, "3.1 (stable)"):
 - https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.drop_duplicates.html
 - https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.dropna.html
 
-The recipe at the bottom was run locally against `data/sample_tickets.csv` on 2026-12-04 (pandas from PyPI).
+The read_csv check at the bottom was run locally against `data/sample_tickets.csv` on 2026-12-04 with pandas 3.0.5 (installed locally; the docs read are 3.1.2, so the 3.1 deprecations below are from the docs, not tested here). The full recipe needs the source CSV and was not re-run.
 
 Note: the existing `scripts/make_sample.py` deliberately uses only the standard library (`random.Random(42).sample`), so the sample does not change between pandas versions. Use pandas for analysis, or for a new sample if you accept that trade-off.
 

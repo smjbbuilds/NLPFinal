@@ -9,7 +9,7 @@ Source (fetched 2026-12-04):
 - https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Content-Security-Policy/script-src
   (now served at .../Web/HTTP/Reference/Headers/Content-Security-Policy/script-src)
 
-Aligned with the layout in `docs/04-netlify-architecture.md` (publish dir `dist/`,
+Originally drafted for the `dist/` layout in `docs/04-netlify-architecture.md`. **The project then chose `site/` (committed) and `scripts/build.py`; see the "Project decision" note at the top of that doc. Replace `dist` with `site` and `build_site.py --out dist` with `build.py` below.** Original note: (publish dir `dist/`,
 Pyodide under `/pyodide/v314.0.8/`, NLTK data under `/nltk_data/`, JSON under `/data/`).
 
 ## The file

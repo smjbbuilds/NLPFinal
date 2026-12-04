@@ -1,5 +1,18 @@
 # 04 - Netlify Deployment Architecture (Client Inbox Triage)
 
+
+> **Project decision (2026-12-04, supersedes the layout in section 4 where they differ).**
+> The publish folder is **`site/`**, and it is **committed**, including the generated `site/data/*.json`. That way the site still works if the Python build ever fails.
+>
+> | Item | Choice |
+> |---|---|
+> | Build entry point | `scripts/build.py` |
+> | Python package | `triage/` (`scoring.py` is the module shared with Pyodide, the role this doc gives `triage_core.py`) |
+> | Self-hosted Pyodide | `site/pyodide/` |
+> | NLTK data zips | `site/nltk_data/` |
+>
+> If NLTK or spaCy cannot run on Netlify, the build falls back to the committed JSON and logs a loud warning instead of failing the deploy. The skills `python-build-step`, `triage-data-contract` and `netlify-deploy` hold the exact rules.
+
 Status: research note, verified against live docs on 2026-12-04.
 Hard requirement: everything ships on **one Netlify site**. No separate API host, no
 third-party runtime servers.
