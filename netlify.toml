@@ -1,0 +1,121 @@
+#
+# Netlify configuration for Client Inbox Triage.
+# Architecture: docs/04-netlify-architecture.md (see the "Project decision" note at its top).
+# Deploy steps: docs/deploy.md
+#
+# Netlify reads this file from the repo root. Values here override the same settings in the UI.
+# Reference: https://docs.netlify.com/build/configure-builds/file-based-configuration/
+# Schema:    https://open-api.netlify.com/netlify.schema.json
+
+"$schema" = "https://open-api.netlify.com/netlify.schema.json"
+
+[build]
+  # The build command runs in Bash. Netlify installs requirements.txt (pip) before it runs this.
+  # The script writes site/data/*.json. If NLTK/spaCy cannot run, it falls back to the committed
+  # JSON and logs a warning (see docs/deploy.md).
+  # Docs: https://docs.netlify.com/build/configure-builds/file-based-configuration/
+  command = "python scripts/build.py"
+
+  # Folder that gets deployed. It is committed, including the generated site/data/*.json.
+  publish = "site"
+
+[build.environment]
+  # Netlify's default Python is only documented as "3.x", so pin it.
+  # Python versions: https://docs.netlify.com/build/configure-builds/manage-dependencies/
+  PYTHON_VERSION = "3.12"
+
+  # Makes set/dict iteration order stable in the build, so rebuilding gives the same JSON.
+  # (Standard CPython variable; not a Netlify setting.)
+  PYTHONHASHSEED = "0"
+
+  # Do not set NLTK_DATA here. netlify.toml does not expand $PWD, and triage/__init__.py
+  # adds the repo's nltk_data/ folder to nltk.data.path itself.
+  # Env vars: https://docs.netlify.com/build/environment-variables/overview/
+
+# ---------------------------------------------------------------------------
+# Headers. Netlify applies them to files it serves from the site.
+# Docs: https://docs.netlify.com/manage/routing/headers/
+# Each header name is set by at most one rule that matches a given path, so the
+# rules do not overlap. Caching lives in the path-specific rules; the site-wide
+# rule sets only security headers.
+# ---------------------------------------------------------------------------
+
+# Pyodide runtime (self-hosted, same origin). The path contains the version
+# (v314.0.8), so a changed version gets a new URL. Safe to cache for a year.
+# Caching overview: https://docs.netlify.com/build/caching/caching-overview/
+[[headers]]
+  for = "/pyodide/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+# Self-hosted NLTK data zips. Same idea as /pyodide/*: bump the folder name
+# (e.g. /nltk_data/v2/) if the contents ever change.
+[[headers]]
+  for = "/nltk_data/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+# WebAssembly must be served as application/wasm, or streaming compilation fails.
+# MIME types: https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/MIME_types
+# WebAssembly streaming: https://developer.mozilla.org/en-US/docs/WebAssembly/Reference/JavaScript_interface/instantiateStreaming_static
+[[headers]]
+  for = "/*.wasm"
+  [headers.values]
+    Content-Type = "application/wasm"
+
+# Pyodide's ES module files and our module worker. Module workers need a JavaScript MIME type.
+# Pyodide module use: https://pyodide.org/en/stable/usage/webworker.html
+[[headers]]
+  for = "/*.mjs"
+  [headers.values]
+    Content-Type = "text/javascript; charset=utf-8"
+
+# Pyodide wheels (nltk, regex). A wheel is a zip file.
+[[headers]]
+  for = "/*.whl"
+  [headers.values]
+    Content-Type = "application/zip"
+
+# Build outputs that change on every deploy. Always revalidate, so visitors never
+# see a stale queue.
+# Cache-Control directives: https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Cache-Control
+[[headers]]
+  for = "/data/*"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+# Site-wide security headers. Netlify applies these to every file.
+# Header list: https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Headers
+[[headers]]
+  for = "/*"
+  [headers.values]
+    # Content-Security-Policy. Same-origin only: the site loads nothing from another host.
+    # Reference: https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Content-Security-Policy
+    #
+    # default-src 'self'        : fallback; everything must come from this origin.
+    # script-src 'self' 'wasm-unsafe-eval'
+    #                           : our JS and Pyodide's JS. 'wasm-unsafe-eval' allows WebAssembly
+    #                             to compile without allowing JS eval(). MDN:
+    #                             https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Content-Security-Policy/script-src
+    #                             (a page with CSP and no 'wasm-unsafe-eval' blocks WebAssembly).
+    # worker-src 'self'         : the Pyodide module worker is a same-origin file.
+    # connect-src 'self'        : fetch() for Pyodide files, nltk_data and JSON. Live text never leaves the page.
+    # img-src 'self' data:     : data: URIs for small inline images.
+    # style-src 'self' 'unsafe-inline'
+    #                           : displaCy output uses inline style attributes; remove 'unsafe-inline' only
+    #                             if the browser console shows no style violations.
+    # frame-src 'self' about: data:
+    #                           : displaCy fragments go in <iframe sandbox srcdoc>. srcdoc frames inherit
+    #                             this parent policy, and about:/data: cover the srcdoc/data frame URLs.
+    # frame-ancestors 'self'    : only this site may frame the site (replaces X-Frame-Options).
+    # base-uri 'self'           : a <base> tag cannot point elsewhere.
+    # form-action 'self'        : forms cannot post to another host.
+    Content-Security-Policy = "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; connect-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; frame-src 'self' about: data:; frame-ancestors 'self'; base-uri 'self'; form-action 'self'"
+
+    # Send the origin only when navigating within the site.
+    # Reference: https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Referrer-Policy
+    Referrer-Policy = "no-referrer"
+
+    # Stops browsers from MIME-sniffing a response away from its declared Content-Type.
+    # Reference: https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/X-Content-Type-Options
+    X-Content-Type-Options = "nosniff"
