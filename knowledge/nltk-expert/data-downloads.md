@@ -64,7 +64,7 @@ python -m nltk.downloader -d "$PWD/build/nltk_data" punkt_tab stopwords vader_le
 export NLTK_DATA="$PWD/build/nltk_data"
 python scripts/build_scores.py
 ```
-Alternatively, commit a trimmed `nltk_data/` folder (English `punkt_tab`, `stopwords`, `vader_lexicon`) so the build never needs the network.
+Alternatively, commit a trimmed `nltk_data/` folder so the build never needs the network: `tokenizers/punkt_tab/english/`, `corpora/stopwords/english` and `sentiment/vader_lexicon.zip`. **Keep the VADER zip.** The default lexicon path points inside it, and the unzipped folder alone raises `LookupError` (tested). The same folder, zipped (193 KB), is the Pyodide bundle.
 
 ## Gotchas
 - `nltk.download()` **returns False and does not raise** on failure (tested). In CI, pass `raise_on_error=True`, or call `nltk.data.find(...)` afterwards.

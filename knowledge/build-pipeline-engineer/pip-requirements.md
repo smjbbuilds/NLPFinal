@@ -60,6 +60,6 @@ Why here: spaCy and friends have compiled extensions; a source build on Netlify 
 ## Gotchas
 
 - Netlify only auto-installs `requirements.txt` from the **base directory**; there is no documented `PIP_FLAGS` - put options inside the file.
-- `--only-binary=:all:` also applies to pure-Python packages that ship only sdists; if one appears, use `--only-binary=:all:` + an exception is not possible in-file; instead name packages explicitly (`--only-binary=spacy,blis,thinc`).
+- `--only-binary=:all:` also blocks pure-Python packages that ship only an sdist. If one turns up, switch to naming the compiled packages explicitly (e.g. `--only-binary=spacy,thinc,blis`) instead of `:all:`.
 - A direct-URL requirement fetches from GitHub at build time - that's build-time, not runtime, but it is a network dependency. Vendor the wheel to remove it.
 - Don't mix `pip freeze` output that contains local `file://` paths into the committed file.
