@@ -1,0 +1,10 @@
+{
+  "description": "Made-up product names used in data/entity_test_cases.jsonl (label PRODUCT). Fictional; any resemblance to real products is coincidental.",
+  "products": [
+    "Acme Billing Portal",
+    "ClientHub CRM",
+    "SiteGuard Pro",
+    "SyncPro",
+    "TaskFlow Board"
+  ]
+}

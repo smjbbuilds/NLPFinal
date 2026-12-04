@@ -7,6 +7,14 @@ aa_dataset-tickets-multi-lang-5-2-50-version.csv, licence CC BY-NC 4.0.
 Usage:
     python3 -I scripts/make_sample.py SOURCE [--out data/sample_tickets.csv]
                                              [--n 300] [--seed 42] [--sha256 HEX]
+                                             [--exclude data/sample_tickets.csv]
+                                             [--id-prefix TCK]
+
+--exclude takes a CSV with a source_row column (e.g. the evaluation sample);
+those source rows are removed from the pool before sampling, which makes the
+result disjoint from it. The dev slice is made with:
+    python3 -I scripts/make_sample.py SOURCE --out data/dev_tickets.csv \\
+        --n 100 --seed 43 --exclude data/sample_tickets.csv --id-prefix DEV
 
 SOURCE is a local path or an https:// URL to the CSV. Only the Python
 standard library is used, so the result does not depend on pandas versions.
@@ -57,6 +65,9 @@ def main():
     ap.add_argument("--seed", type=int, default=42)
     ap.add_argument("--sha256", default=EXPECTED_SHA256,
                     help="expected SHA-256 of the source file ('' to skip the check)")
+    ap.add_argument("--exclude", default="",
+                    help="CSV with a source_row column; those rows are not eligible (keeps slices disjoint)")
+    ap.add_argument("--id-prefix", default="TCK", help="prefix of the generated ticket_id (default TCK)")
     args = ap.parse_args()
 
     path = fetch(args.source)
@@ -70,6 +81,10 @@ def main():
 
     # source_row = 0-based data row index in the original CSV (header excluded).
     english = [(i, r) for i, r in enumerate(rows) if r.get("language") == "en" and (r.get("body") or "").strip()]
+    if args.exclude:
+        with open(args.exclude, newline="", encoding="utf-8") as f:
+            skip = {int(r["source_row"]) for r in csv.DictReader(f)}
+        english = [t for t in english if t[0] not in skip]
     picked = sorted(random.Random(args.seed).sample(english, args.n), key=lambda t: t[0])
 
     with open(args.out, "w", newline="", encoding="utf-8") as f:
@@ -78,7 +93,7 @@ def main():
         for n, (i, r) in enumerate(picked, start=1):
             tags = [r.get(f"tag_{k}", "").strip() for k in range(1, 9)]
             w.writerow({
-                "ticket_id": f"TCK-{n:04d}",
+                "ticket_id": f"{args.id_prefix}-{n:04d}",
                 "source_row": i,
                 "subject": clean(r.get("subject")),
                 "body": clean(r.get("body")),

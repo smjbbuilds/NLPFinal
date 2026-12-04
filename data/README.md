@@ -1,4 +1,16 @@
-# Data: `sample_tickets.csv`
+# Data: `sample_tickets.csv`, `dev_tickets.csv` and the entity test cases
+
+> **Non-commercial data.** The ticket files (`sample_tickets.csv`, `dev_tickets.csv`) are derived from a **CC BY-NC 4.0** dataset: attribution required, **no commercial use**. This covers the sample, the dev slice and anything derived from them (for example `site/data/tickets.json`). `entity_test_cases.jsonl` and `entity_test_products.json` are hand-written for this project, are entirely made up, and contain no data from the source.
+
+Files in this folder:
+
+| File | What | Made by |
+|---|---|---|
+| `sample_tickets.csv` | 300 English rows, seed 42: **evaluation and display** | `scripts/make_sample.py` |
+| `dev_tickets.csv` | 100 English rows, seed 43, disjoint from the sample: **tuning only** | `scripts/make_sample.py --exclude` |
+| `entity_test_cases.jsonl` | 28 hand-written emails with gold entity spans | by hand, checked by `scripts/check_entity_cases.py` |
+| `entity_test_products.json` | The made-up product names used in those emails | by hand |
+
 
 A 300-row English sample of synthetic customer-support emails, used as demo and evaluation input for the Client Inbox Triage app.
 
@@ -41,6 +53,48 @@ python3 -I scripts/make_sample.py \
 
 The script fails if the source hash differs, for example if the author uploads a new version. Pass `--sha256 ''` to skip that check on purpose.
 
+## Dev slice (`dev_tickets.csv`)
+
+A second, separate draw for tuning the urgency lexicon, weights and entity rules, so we never tune on the evaluation sample.
+
+- 100 rows, same source file (same SHA-256 check), same filters (`language == "en"`, non-empty `body`), same cleaning and same columns as the sample.
+- Seed **43**. The 300 `source_row` values of `sample_tickets.csv` are removed from the pool first (`--exclude`), leaving 16,038 eligible English rows. Verified: 0 `source_row` values shared with the sample.
+- `ticket_id` is `DEV-0001` … `DEV-0100` (prefix `--id-prefix DEV`) so dev rows can't be mistaken for evaluation rows. `source_row` still points into the source CSV.
+- Label mix: `high` 57, `medium` 27, `low` 16. 22 rows have an empty subject.
+- SHA-256 of `dev_tickets.csv`: `602dea1c36ccd7f3a434d93d01c878f38cf2f381646e603157c2877d88d02b4a` (50,340 bytes).
+- Same licence and attribution as the sample: CC BY-NC 4.0, **non-commercial only**.
+
+```bash
+python3 -I scripts/make_sample.py \
+  https://huggingface.co/datasets/Tobi-Bueck/customer-support-tickets/resolve/main/aa_dataset-tickets-multi-lang-5-2-50-version.csv \
+  --out data/dev_tickets.csv --n 100 --seed 43 \
+  --exclude data/sample_tickets.csv --id-prefix DEV
+```
+
+Re-running the seed-42 command with the updated script still reproduces `sample_tickets.csv` byte for byte (`--exclude` is off by default).
+
+## Entity test cases (`entity_test_cases.jsonl`, `entity_test_products.json`)
+
+The sample has almost no money amounts, dates, ticket or order numbers, product names or real-looking people and companies, so entity quality is measured on a small hand-written set.
+
+- 28 emails for small agencies and service businesses, all **made up**: people such as Maria Lopez, companies such as Acme Corp and Northwind Traders, fake IDs. No real personal data.
+- Tones mixed: calm, polite but firm, furious ALL CAPS with `!!!`, sarcastic, urgent deadline. `expected_urgency` (`high` 10, `medium` 9, `low` 9) is the author's judgement, a second weak signal next to the dataset's `priority`.
+- One JSON object per line: `{"id", "text", "entities": [{"start", "end", "label", "text"}], "expected_urgency"}`. Offsets are 0-based character offsets into `text` with `end` exclusive, so `text[start:end] == entity text`. The texts are already clean (no HTML, no trailing whitespace), so `triage.text.clean_email` should leave them unchanged. Check this in the evaluation.
+- Labels (131 spans): `PERSON` 28, `ORG` 24, `PRODUCT` 17, `DATE` 25, `MONEY` 15, `TICKET_ID` 13, `ORDER_ID` 9. These map to the contract groups `person`, `company`, `product`, `date`, `money`, `ticket_id`, `order_id`.
+- Annotation conventions:
+  - `MONEY` spans include the currency marker: `$1,200`, `$49.99`, `450 dollars`.
+  - `TICKET_ID` spans cover the id as written: `#48213`, `TKT-10293`, and for the spelled-out form the whole phrase `ticket 55120` (E06, E13, E20), including the word "ticket". Models that tag only the number will score a lenient (overlap) match, not an exact one.
+  - `ORDER_ID` covers `ORD-99812`, `PO-7781`, a bare `123-4567` after the word "order", and one invoice number `INV-30045` (E14), which we treat as an order-type reference.
+  - `DATE` covers relative and absolute dates and weekdays used as deadlines (`next Friday`, `March 3rd`, `12/01/2026`, `today`, `tomorrow`, `two weeks`, `30 days`). Durations are included on purpose: they are a hard case.
+  - A person's title stays out of the span only where it is not part of the name; `Mr. Douglas Reyes` (E18) is annotated with the title.
+- `entity_test_products.json` lists the 5 product names used (`Acme Billing Portal`, `ClientHub CRM`, `SiteGuard Pro`, `SyncPro`, `TaskFlow Board`). They are invented. They are not in spaCy's model, so the EntityRuler needs a product list to find them.
+- Check the spans (exit code 1 on any mismatch, overlap, unknown label or product missing from the JSON):
+
+```bash
+python3 -I scripts/check_entity_cases.py
+# 28 cases, 131 spans: {'DATE': 25, 'MONEY': 15, 'ORDER_ID': 9, 'ORG': 24, 'PERSON': 28, 'PRODUCT': 17, 'TICKET_ID': 13}
+```
+
 Exact script (`scripts/make_sample.py`):
 
 ```python
@@ -53,6 +107,14 @@ aa_dataset-tickets-multi-lang-5-2-50-version.csv, licence CC BY-NC 4.0.
 Usage:
     python3 -I scripts/make_sample.py SOURCE [--out data/sample_tickets.csv]
                                              [--n 300] [--seed 42] [--sha256 HEX]
+                                             [--exclude data/sample_tickets.csv]
+                                             [--id-prefix TCK]
+
+--exclude takes a CSV with a source_row column (e.g. the evaluation sample);
+those source rows are removed from the pool before sampling, which makes the
+result disjoint from it. The dev slice is made with:
+    python3 -I scripts/make_sample.py SOURCE --out data/dev_tickets.csv \\
+        --n 100 --seed 43 --exclude data/sample_tickets.csv --id-prefix DEV
 
 SOURCE is a local path or an https:// URL to the CSV. Only the Python
 standard library is used, so the result does not depend on pandas versions.
@@ -103,6 +165,9 @@ def main():
     ap.add_argument("--seed", type=int, default=42)
     ap.add_argument("--sha256", default=EXPECTED_SHA256,
                     help="expected SHA-256 of the source file ('' to skip the check)")
+    ap.add_argument("--exclude", default="",
+                    help="CSV with a source_row column; those rows are not eligible (keeps slices disjoint)")
+    ap.add_argument("--id-prefix", default="TCK", help="prefix of the generated ticket_id (default TCK)")
     args = ap.parse_args()
 
     path = fetch(args.source)
@@ -116,6 +181,10 @@ def main():
 
     # source_row = 0-based data row index in the original CSV (header excluded).
     english = [(i, r) for i, r in enumerate(rows) if r.get("language") == "en" and (r.get("body") or "").strip()]
+    if args.exclude:
+        with open(args.exclude, newline="", encoding="utf-8") as f:
+            skip = {int(r["source_row"]) for r in csv.DictReader(f)}
+        english = [t for t in english if t[0] not in skip]
     picked = sorted(random.Random(args.seed).sample(english, args.n), key=lambda t: t[0])
 
     with open(args.out, "w", newline="", encoding="utf-8") as f:
@@ -124,7 +193,7 @@ def main():
         for n, (i, r) in enumerate(picked, start=1):
             tags = [r.get(f"tag_{k}", "").strip() for k in range(1, 9)]
             w.writerow({
-                "ticket_id": f"TCK-{n:04d}",
+                "ticket_id": f"{args.id_prefix}-{n:04d}",
                 "source_row": i,
                 "subject": clean(r.get("subject")),
                 "body": clean(r.get("body")),
