@@ -1,26 +1,373 @@
 {
   "description": "Normalises lemmatised noun-chunk phrases into readable issue topics. 'topics' is ordered: the first entry whose keyword matches wins. 'keywords' match single lemmas of the chunk or multi-word substrings of the chunk phrase; 'doc_phrases' are searched in the whole lemmatised text (for verb phrases such as 'log in'). 'generic' lists words that are dropped, and a chunk made only of generic words yields no topic.",
   "topics": [
-    {"topic": "data breach", "keywords": ["breach", "data leak", "leak", "hack", "hacker", "ransomware", "phishing", "unauthorized access", "intrusion"]},
-    {"topic": "refund request", "keywords": ["refund", "reimbursement", "money back", "chargeback"], "doc_phrases": ["refund", "money back"]},
-    {"topic": "cancellation request", "keywords": ["cancellation", "cancel"], "doc_phrases": ["cancel"]},
-    {"topic": "login problem", "keywords": ["login", "logon", "sign-in", "signin", "password", "credential", "authentication", "lockout", "2fa", "mfa"], "doc_phrases": ["log in", "sign in", "locked out", "can not log"]},
-    {"topic": "billing issue", "keywords": ["invoice", "billing", "bill", "charge", "overcharge", "payment", "subscription fee", "receipt", "pricing error"]},
-    {"topic": "pricing inquiry", "keywords": ["pricing", "price", "quote", "quotation", "cost", "discount", "plan"]},
-    {"topic": "service outage", "keywords": ["outage", "downtime", "disruption", "interruption", "unavailability"]},
-    {"topic": "performance issue", "keywords": ["performance", "slowness", "latency", "lag", "timeout", "slowdown", "bottleneck", "response time", "delay"]},
-    {"topic": "integration error", "keywords": ["integration", "api", "connector", "sync", "synchronization", "webhook", "plugin", "interoperability", "data lake"]},
-    {"topic": "software bug", "keywords": ["bug", "glitch", "malfunction", "error", "failure", "defect", "exception", "crash"]},
-    {"topic": "security concern", "keywords": ["security", "vulnerability", "malware", "virus", "encryption", "compliance", "firewall", "hipaa", "gdpr", "privacy", "data protection"]},
-    {"topic": "network issue", "keywords": ["network", "connectivity", "connection", "wifi", "router", "vpn", "switch", "bandwidth"]},
-    {"topic": "hardware issue", "keywords": ["hardware", "device", "printer", "monitor", "laptop", "keyboard", "mouse", "server", "computer", "workstation", "scanner", "headset"]},
-    {"topic": "delivery issue", "keywords": ["shipping", "shipment", "delivery", "package", "tracking", "courier"]},
-    {"topic": "account access", "keywords": ["account", "access", "permission", "profile", "authorization", "user role"]},
-    {"topic": "feature request", "keywords": ["feature", "enhancement", "functionality", "customization", "upgrade"]},
-    {"topic": "documentation request", "keywords": ["documentation", "guide", "instruction", "manual", "tutorial", "best practice", "guidance", "brochure"]},
-    {"topic": "marketing campaign", "keywords": ["marketing", "campaign", "brand", "seo", "advertising", "social media", "branding"]},
-    {"topic": "data analytics", "keywords": ["analytics", "dashboard", "report", "reporting", "insight", "data analysis"]},
-    {"topic": "software installation", "keywords": ["installation", "install", "setup", "configuration", "deployment", "migration", "patch", "update"]}
+    {
+      "topic": "data breach",
+      "keywords": [
+        "breach",
+        "data leak",
+        "leak",
+        "hack",
+        "hacker",
+        "ransomware",
+        "phishing",
+        "unauthorized access",
+        "intrusion"
+      ]
+    },
+    {
+      "topic": "refund request",
+      "keywords": [
+        "refund",
+        "reimbursement",
+        "money back",
+        "chargeback"
+      ],
+      "doc_phrases": [
+        "refund",
+        "money back"
+      ]
+    },
+    {
+      "topic": "cancellation request",
+      "keywords": [
+        "cancellation",
+        "cancel"
+      ],
+      "doc_phrases": [
+        "cancel"
+      ]
+    },
+    {
+      "topic": "login problem",
+      "keywords": [
+        "login",
+        "logon",
+        "sign-in",
+        "signin",
+        "password",
+        "credential",
+        "authentication",
+        "lockout",
+        "2fa",
+        "mfa"
+      ],
+      "doc_phrases": [
+        "log in",
+        "sign in",
+        "locked out",
+        "can not log"
+      ]
+    },
+    {
+      "topic": "billing issue",
+      "keywords": [
+        "invoice",
+        "billing",
+        "bill",
+        "charge",
+        "overcharge",
+        "payment",
+        "subscription fee",
+        "receipt",
+        "pricing error"
+      ]
+    },
+    {
+      "topic": "pricing inquiry",
+      "keywords": [
+        "pricing",
+        "price",
+        "quote",
+        "quotation",
+        "cost",
+        "discount",
+        "plan"
+      ]
+    },
+    {
+      "topic": "service outage",
+      "keywords": [
+        "outage",
+        "downtime",
+        "disruption",
+        "interruption",
+        "unavailability"
+      ]
+    },
+    {
+      "topic": "performance issue",
+      "keywords": [
+        "performance",
+        "slowness",
+        "latency",
+        "lag",
+        "timeout",
+        "slowdown",
+        "bottleneck",
+        "response time",
+        "delay"
+      ]
+    },
+    {
+      "topic": "integration error",
+      "keywords": [
+        "integration",
+        "api",
+        "connector",
+        "sync",
+        "synchronization",
+        "webhook",
+        "plugin",
+        "interoperability",
+        "data lake"
+      ]
+    },
+    {
+      "topic": "software bug",
+      "keywords": [
+        "bug",
+        "glitch",
+        "malfunction",
+        "error",
+        "failure",
+        "defect",
+        "exception",
+        "crash"
+      ]
+    },
+    {
+      "topic": "security concern",
+      "keywords": [
+        "security",
+        "vulnerability",
+        "malware",
+        "virus",
+        "encryption",
+        "compliance",
+        "firewall",
+        "hipaa",
+        "gdpr",
+        "privacy",
+        "data protection"
+      ]
+    },
+    {
+      "topic": "network issue",
+      "keywords": [
+        "network",
+        "connectivity",
+        "connection",
+        "wifi",
+        "router",
+        "vpn",
+        "switch",
+        "bandwidth"
+      ]
+    },
+    {
+      "topic": "hardware issue",
+      "keywords": [
+        "hardware",
+        "device",
+        "printer",
+        "monitor",
+        "laptop",
+        "keyboard",
+        "mouse",
+        "server",
+        "computer",
+        "workstation",
+        "scanner",
+        "headset"
+      ]
+    },
+    {
+      "topic": "delivery issue",
+      "keywords": [
+        "shipping",
+        "shipment",
+        "delivery",
+        "package",
+        "tracking",
+        "courier"
+      ]
+    },
+    {
+      "topic": "account access",
+      "keywords": [
+        "account",
+        "access",
+        "permission",
+        "profile",
+        "authorization",
+        "user role"
+      ]
+    },
+    {
+      "topic": "feature request",
+      "keywords": [
+        "feature",
+        "enhancement",
+        "functionality",
+        "customization",
+        "upgrade"
+      ]
+    },
+    {
+      "topic": "documentation request",
+      "keywords": [
+        "documentation",
+        "guide",
+        "instruction",
+        "manual",
+        "tutorial",
+        "best practice",
+        "guidance",
+        "brochure"
+      ]
+    },
+    {
+      "topic": "marketing campaign",
+      "keywords": [
+        "marketing",
+        "campaign",
+        "brand",
+        "seo",
+        "advertising",
+        "social media",
+        "branding"
+      ]
+    },
+    {
+      "topic": "data analytics",
+      "keywords": [
+        "analytics",
+        "dashboard",
+        "report",
+        "reporting",
+        "insight",
+        "data analysis"
+      ]
+    },
+    {
+      "topic": "software installation",
+      "keywords": [
+        "installation",
+        "install",
+        "configuration",
+        "deployment",
+        "migration",
+        "patch"
+      ]
+    }
   ],
-  "generic": ["issue", "problem", "team", "support", "assistance", "help", "message", "information", "request", "matter", "thing", "way", "time", "day", "regard", "hope", "name", "email", "mail", "sir", "madam", "concern", "detail", "advance", "thank", "thanks", "attention", "kind", "inquiry", "question", "service", "customer", "hello", "dear", "morning", "afternoon", "evening", "week", "month", "year", "today", "report", "course", "order", "response", "reply", "touch", "lot", "number", "need", "opportunity", "solution", "step", "area", "part", "case", "one", "something", "anything", "user", "client", "company", "organization", "business", "department", "representative", "agent", "manager", "staff", "member", "people", "colleague", "side", "end", "point", "situation", "impact", "result", "reason", "example", "regard", "context", "feedback", "experience", "approach"]
+  "generic": [
+    "issue",
+    "problem",
+    "team",
+    "support",
+    "assistance",
+    "help",
+    "message",
+    "information",
+    "request",
+    "matter",
+    "thing",
+    "way",
+    "time",
+    "day",
+    "regard",
+    "hope",
+    "name",
+    "email",
+    "mail",
+    "sir",
+    "madam",
+    "concern",
+    "detail",
+    "advance",
+    "thank",
+    "thanks",
+    "attention",
+    "kind",
+    "inquiry",
+    "question",
+    "service",
+    "customer",
+    "hello",
+    "dear",
+    "morning",
+    "afternoon",
+    "evening",
+    "week",
+    "month",
+    "year",
+    "today",
+    "report",
+    "course",
+    "order",
+    "response",
+    "reply",
+    "touch",
+    "lot",
+    "number",
+    "need",
+    "opportunity",
+    "solution",
+    "step",
+    "area",
+    "part",
+    "case",
+    "one",
+    "something",
+    "anything",
+    "user",
+    "client",
+    "company",
+    "organization",
+    "business",
+    "department",
+    "representative",
+    "agent",
+    "manager",
+    "staff",
+    "member",
+    "people",
+    "colleague",
+    "side",
+    "end",
+    "point",
+    "situation",
+    "impact",
+    "result",
+    "reason",
+    "example",
+    "regard",
+    "context",
+    "feedback",
+    "experience",
+    "approach",
+    "hi",
+    "total",
+    "half",
+    "rush",
+    "job",
+    "answer",
+    "word",
+    "place",
+    "plan",
+    "detail",
+    "assist",
+    "hour",
+    "minute",
+    "second",
+    "moment",
+    "list",
+    "form",
+    "link",
+    "copy",
+    "site",
+    "page"
+  ]
 }

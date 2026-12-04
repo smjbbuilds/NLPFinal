@@ -220,7 +220,7 @@ def _topics(doc, ent_tokens: set[int]) -> list[str]:
             add(mapped, chunk.start)
             continue
         words = [w for w in words if w not in generic] or words
-        if chunk.root.pos_ not in ("NOUN", "PROPN"):
+        if chunk.root.pos_ != "NOUN":                       # unmapped proper names are not issues
             continue
         add(" ".join(words), chunk.start)
 
