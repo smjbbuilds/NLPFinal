@@ -139,5 +139,7 @@ Tested outputs: "This is URGENT!!! Our checkout has been down since 9am and cust
 - VADER rated that angry message *positive* (0.25: "please", "fix"); urgency must come from the
   lexicon, not sentiment. "all good now" scored urgency 0.17 via "now" - tune the lexicon.
 - `fatal` must reject every pending promise, or the UI spins forever.
+- docs/04 plans one shared `triage_core.py` for build and browser: serve that instead of `analyze.py`
+  and pin `nltk==3.9.4` at build time so inbox scores and live scores match.
 - Never pass user text into `runPython` source; only as a function argument (as above).
 - Render results with `textContent` only (safe-html.md in frontend-engineer).
