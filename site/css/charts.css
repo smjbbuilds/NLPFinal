@@ -1,0 +1,89 @@
+/* charts.css - chart + provenance styles for Client Inbox Triage.
+ *
+ * REUSABLE CLASSES (the frontend may use these anywhere):
+ *   Provenance badges (text label + tint + 4px border + glyph; never colour alone):
+ *     <span class="badge badge-nltk"><span class="badge-glyph" aria-hidden="true">&#9632;</span> NLTK</span>
+ *     .badge-nltk (blue, square)  .badge-spacy (vermillion, circle)
+ *     .badge-both (bluish green, diamond, text "NLTK + spaCy")  .badge-eval (purple, triangle, text "Evaluation")
+ *   Priority band chips (ColorBrewer OrRd; always put the band word inside):
+ *     .band-critical .band-high .band-medium .band-low   (use on a <span class="band band-high">High</span>)
+ *     Text/fill contrast: critical white on #b30000 7.2:1; high #000 on #e34a33 4.8:1;
+ *     medium #1a1a1a on #fc8d59 7.5:1; low #1a1a1a on #fdcc8a 11.8:1. Light fills carry a 1px dark outline.
+ *   Charts: .chart-grid > figure.chart-figure (.chart-wide spans both columns).
+ */
+:root {
+  --chart-ink: #1a1a1a;
+  --chart-muted: #595959;
+  --chart-grid: #d9d9d9;
+  --chart-bg: #ffffff;
+  --chart-border: #c9c9c9;
+}
+
+/* ---- provenance badges ---- */
+.badge {
+  display: inline-flex; align-items: center; gap: .3em; padding: .1em .55em .1em .45em;
+  border-left: 4px solid; border-radius: 2px; color: #1a1a1a;
+  font: 600 .78rem/1.4 system-ui, sans-serif; white-space: nowrap;
+}
+.badge-glyph { font-size: .7em; }
+.badge-nltk  { border-color: #0072B2; background: #E6F1F8; }
+.badge-nltk .badge-glyph { color: #0072B2; }
+.badge-spacy { border-color: #D55E00; background: #FBE9DD; }
+.badge-spacy .badge-glyph { color: #D55E00; }
+.badge-both  { border-color: #009E73; background: #E0F3EE; }
+.badge-both .badge-glyph { color: #007656; }
+.badge-eval  { border-color: #7B3F9E; background: #F0E8F5; }
+.badge-eval .badge-glyph { color: #7B3F9E; }
+
+/* ---- priority band chips ---- */
+.band { display: inline-block; padding: .05em .6em; border-radius: 3px; border: 1px solid #1a1a1a; font: 700 .8rem/1.5 system-ui, sans-serif; }
+.band-critical { background: #b30000; color: #fff; border-color: #b30000; }
+.band-high     { background: #e34a33; color: #000; border-color: #8c1c0c; }
+.band-medium   { background: #fc8d59; color: #1a1a1a; }
+.band-low      { background: #fdcc8a; color: #1a1a1a; }
+
+/* ---- layout ---- */
+.insights { color: var(--chart-ink); font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+.chart-grid { display: grid; grid-template-columns: 1fr; gap: 1.25rem; }
+@media (min-width: 900px) { .chart-grid { grid-template-columns: 1fr 1fr; } .chart-wide { grid-column: 1 / -1; } }
+.chart-figure { margin: 0; padding: 1rem; background: var(--chart-bg); border: 1px solid var(--chart-border); border-radius: 6px; min-width: 0; }
+.chart-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .4rem .75rem; margin-bottom: .6rem; }
+.chart-title { margin: 0; font-size: 1.05rem; line-height: 1.3; }
+.chart-body { min-width: 0; }
+.chart-svg { display: block; max-width: 100%; height: auto; font-family: inherit; font-size: 13px; fill: var(--chart-ink); }
+.chart-caption { margin-top: .6rem; font-size: .85rem; line-height: 1.45; color: var(--chart-muted); }
+.chart-note, .chart-skipped { font-size: .85rem; color: var(--chart-muted); }
+.chart-skipped { padding: .6rem .8rem; border: 1px dashed var(--chart-border); border-radius: 4px; }
+
+/* ---- svg parts ---- */
+.chart-svg .axis { stroke: #595959; stroke-width: 1.25; }
+.chart-svg .grid { stroke: var(--chart-grid); stroke-width: 1; }
+.chart-svg .tick { fill: var(--chart-muted); font-size: 11.5px; }
+.chart-svg .bar-value { font-weight: 600; font-size: 12.5px; }
+.chart-svg .bar-value.small { font-size: 10.5px; }
+.chart-svg .iqr { fill: #E6F1F8; stroke: #0072B2; stroke-width: 1; }
+.chart-svg .median { stroke: #1a1a1a; stroke-width: 2.5; }
+.chart-svg .dot { fill-opacity: .55; stroke: #004d78; stroke-width: .5; }
+.chart-svg .bar-row:hover rect { filter: brightness(.92); }
+
+/* ---- small multiples / entities / table ---- */
+.hist-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; }
+.hist-label { font-weight: 600; font-size: .9rem; margin-bottom: .2rem; }
+.top-entities { margin-top: .8rem; font-size: .88rem; }
+.top-entities h4 { margin: 0 0 .3rem; font-size: .9rem; }
+.top-entities ul { margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: .3rem .5rem; }
+.top-entities li { background: #f3f3f3; border: 1px solid var(--chart-border); border-radius: 3px; padding: .1rem .45rem; }
+.ent-group { color: var(--chart-muted); }
+.ent-count { font-weight: 700; }
+.chart-details { margin-top: .6rem; font-size: .85rem; }
+.chart-details summary { cursor: pointer; color: #0b5cad; font-weight: 600; padding: .2rem 0; }
+.chart-details summary:focus-visible { outline: 3px solid #0072B2; outline-offset: 2px; }
+.chart-table { width: 100%; border-collapse: collapse; margin-top: .4rem; }
+.chart-table caption { text-align: left; font-weight: 600; padding-bottom: .3rem; }
+.chart-table th, .chart-table td { border-bottom: 1px solid var(--chart-grid); padding: .25rem .4rem; text-align: right; }
+.chart-table th[scope="row"], .chart-table th:first-child { text-align: left; }
+@media (max-width: 480px) { .chart-figure { padding: .7rem; } .chart-svg { font-size: 12px; } }
+@media (prefers-color-scheme: dark) { /* charts keep their white card so contrast ratios above hold */ .chart-figure { color-scheme: light; } }
+/* keep wide-card charts from scaling text up on large screens */
+.chart-wide .chart-svg { max-width: 640px; }
+.chart-wide .hist-grid .chart-svg { max-width: 340px; }
