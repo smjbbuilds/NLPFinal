@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "urgency_terms": {
+    "urgent": 1.0, "urgently": 1.0, "asap": 1.0, "as soon as possible": 1.0, "emergency": 1.0,
+    "immediately": 0.9, "immediate": 0.8, "right away": 0.9, "right now": 0.8, "at once": 0.7,
+    "critical": 0.9, "crucial": 0.5, "outage": 1.0, "outages": 1.0, "down": 0.6, "downtime": 0.8,
+    "offline": 0.6, "unavailable": 0.6, "not working": 0.8, "stopped working": 0.8, "no longer working": 0.8,
+    "doesn't work": 0.7, "does not work": 0.7, "won't load": 0.6, "cannot access": 0.7, "can't access": 0.7,
+    "unable to access": 0.7, "cannot login": 0.7, "cannot log in": 0.7, "can't log in": 0.7, "unable to log in": 0.7,
+    "data loss": 1.0, "lost data": 0.9, "data breach": 1.0, "breach": 0.8, "security breach": 1.0, "unauthorized access": 0.8,
+    "ransomware": 1.0, "compromised": 0.8, "hacked": 0.9, "production": 0.5, "blocked": 0.6, "blocker": 0.7,
+    "blocking": 0.5, "deadline": 0.7, "overdue": 0.6, "escalate": 0.8, "escalation": 0.8, "escalated": 0.8,
+    "crash": 0.6, "crashed": 0.6, "crashes": 0.6, "crashing": 0.6, "failure": 0.5, "failures": 0.5, "failed": 0.4,
+    "failing": 0.4, "broken": 0.5, "malfunction": 0.5, "malfunctioning": 0.5, "unresponsive": 0.5, "unreachable": 0.6,
+    "disruption": 0.6, "disruptions": 0.6, "disrupted": 0.6, "interruption": 0.5, "interruptions": 0.5,
+    "severe": 0.7, "serious": 0.5, "significant": 0.3, "impacting": 0.3, "impacted": 0.3, "affecting all": 0.6,
+    "all users": 0.6, "unacceptable": 0.7, "refund": 0.5, "cancel": 0.6, "cancellation": 0.6, "legal": 0.6,
+    "lawsuit": 0.8, "penalty": 0.6, "overcharged": 0.6, "charged twice": 0.7, "double charged": 0.7,
+    "today": 0.3, "tonight": 0.4, "tomorrow": 0.3, "this morning": 0.3, "end of day": 0.5, "eod": 0.5,
+    "high priority": 0.8, "top priority": 0.9, "priority": 0.4, "time sensitive": 0.8, "time-sensitive": 0.8,
+    "no response": 0.4, "still waiting": 0.5, "second time": 0.4, "again": 0.15, "still": 0.1,
+    "error": 0.3, "errors": 0.3, "bug": 0.2, "vulnerability": 0.4, "vulnerabilities": 0.4, "slow": 0.2, "sluggish": 0.2
+  },
+  "weights": {
+    "lex_scale": 1.0,
+    "urgency_lex": 0.7, "urgency_excl": 0.1, "urgency_caps": 0.1, "urgency_neg": 0.1,
+    "frustration_neg": 0.75, "frustration_signals": 0.25, "gate_low": 0.3, "neg_compound_threshold": -0.05,
+    "priority_urgency": 0.7, "priority_frustration": 0.3,
+    "caps_scale": 5.0, "excl_cap": 4,
+    "caps_allowlist": ["API", "CSV", "SSO", "URL", "PDF", "FAQ", "VPN", "CRM", "ERP", "SQL", "HTML", "JSON", "XML", "USB", "LAN", "WAN", "DNS", "SSL", "TLS", "IOS", "MAC", "CPU", "RAM", "GPU", "SLA", "SaaS", "SAAS", "AWS", "GCP", "IBM", "USA", "ETA", "FYI", "TCK", "INC", "LLC", "LTD", "PHP", "SMS", "UI", "CEO", "CTO", "CFO", "HR", "IT", "AI", "ID", "OK", "PC", "TV", "USD", "EUR", "GBP", "EST", "PST", "UTC", "GMT", "AM", "PM", "PDF", "SEO", "KPI", "ROI", "B2B", "B2C", "RE", "FW", "FWD", "NDA", "GDPR", "HIPAA", "PCI", "ISO", "SAP", "ERP", "SQL", "ASAP_EXCLUDED_PLACEHOLDER"]
+  },
+  "bands": {"critical": 70, "high": 45, "medium": 20},
+  "entity_boosts": {"money": 5, "order_id": 4, "ticket_id": 3, "date": 4}
+}

@@ -1,0 +1,115 @@
+{
+ "mock": true,
+ "generated_at": "2026-12-04T00:00:00Z",
+ "n_tickets": 7,
+ "counts_by_band": {
+  "critical": 2,
+  "high": 1,
+  "medium": 2,
+  "low": 2
+ },
+ "nltk": {
+  "top_terms": [
+   [
+    "order",
+    3
+   ],
+   [
+    "invoice",
+    2
+   ],
+   [
+    "dashboard",
+    3
+   ],
+   [
+    "refund",
+    2
+   ],
+   [
+    "checkout",
+    2
+   ]
+  ],
+  "key_phrases": [
+   [
+    "checkout down",
+    4.2
+   ],
+   [
+    "billing address",
+    3.1
+   ],
+   [
+    "order number",
+    2.8
+   ]
+  ]
+ },
+ "spacy": {
+  "entity_counts": {
+   "company": 4,
+   "date": 6,
+   "money": 2,
+   "order_id": 2,
+   "person": 4,
+   "ticket_id": 2,
+   "product": 4,
+   "other": 1,
+   "place": 1
+  },
+  "top_entities": [
+   {
+    "text": "Atlas Dashboard",
+    "group": "product",
+    "count": 3
+   },
+   {
+    "text": "Acme Corp",
+    "group": "company",
+    "count": 1
+   }
+  ],
+  "top_topics": [
+   [
+    "billing dispute",
+    1
+   ],
+   [
+    "login problem",
+    1
+   ],
+   [
+    "checkout outage",
+    1
+   ]
+  ]
+ },
+ "both": {
+  "top_issues": [
+   {
+    "topic": "checkout outage",
+    "count": 1,
+    "mean_priority": 96,
+    "score": 96
+   },
+   {
+    "topic": "lost shipment",
+    "count": 1,
+    "mean_priority": 81,
+    "score": 81
+   },
+   {
+    "topic": "billing dispute",
+    "count": 1,
+    "mean_priority": 78,
+    "score": 78
+   }
+  ]
+ },
+ "evaluation": {
+  "spearman_score_vs_label": 0.7,
+  "n": 7,
+  "note": "mock values"
+ }
+}

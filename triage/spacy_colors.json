@@ -1,0 +1,40 @@
+{
+  "description": "Entity highlight palette (Okabe-Ito based). 'colors' are the light tint backgrounds used by displaCy marks with dark text (#1a1a1a, contrast >= 7:1); 'base' are the full-strength Okabe-Ito hues for legends/borders/charts. Keyed by spaCy label; 'groups' maps each label to the contract group.",
+  "text": "#1a1a1a",
+  "colors": {
+    "TICKET_ID": "#99C7E0",
+    "ORDER_ID": "#A2D6F3",
+    "PRODUCT": "#E8C3D7",
+    "MONEY": "#99D8C7",
+    "DATE": "#F8F2A0",
+    "PERSON": "#F2CF80",
+    "ORG": "#EEBF99",
+    "GPE": "#D6D6D6",
+    "LOC": "#D6D6D6",
+    "TIME": "#F8F2A0"
+  },
+  "base": {
+    "TICKET_ID": "#0072B2",
+    "ORDER_ID": "#56B4E9",
+    "PRODUCT": "#CC79A7",
+    "MONEY": "#009E73",
+    "DATE": "#F0E442",
+    "PERSON": "#E69F00",
+    "ORG": "#D55E00",
+    "GPE": "#999999",
+    "LOC": "#999999",
+    "TIME": "#F0E442"
+  },
+  "groups": {
+    "PERSON": "person",
+    "ORG": "company",
+    "PRODUCT": "product",
+    "DATE": "date",
+    "TIME": "date",
+    "MONEY": "money",
+    "TICKET_ID": "ticket_id",
+    "ORDER_ID": "order_id",
+    "GPE": "place",
+    "LOC": "place"
+  }
+}

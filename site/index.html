@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Client Inbox Triage</title>
+<link rel="icon" href="data:,">
+<meta name="description" content="Reads client emails and support tickets with NLTK and spaCy so a small team knows what to answer first.">
+<link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/charts.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="index.html">Client Inbox Triage</a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="#inbox">Inbox</a></li>
+        <li><a href="#analyze">Analyze</a></li>
+        <li><a href="#insights">Insights</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="resources.html">Resources</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+  <section class="intro" aria-labelledby="h-intro">
+    <h1 id="h-intro">What should we answer first?</h1>
+    <p>Reads client emails and support tickets and ranks them by tone, urgency and what they mention.</p>
+    <p id="mock-notice" class="notice" hidden>Mock data: this is a small made-up sample used until the build writes the real files.</p>
+    <details class="legend" open>
+      <summary>Where each result comes from</summary>
+      <ul>
+        <li><span class="badge b-nltk">NLTK</span> tone: frustration, urgency keywords, top words, key phrases.</li>
+        <li><span class="badge b-spacy">spaCy</span> entities (people, companies, products, dates, money, ticket and order numbers) and request topics.</li>
+        <li><span class="badge b-both">NLTK + spaCy</span> priority score and top issues, which combine both.</li>
+      </ul>
+    </details>
+  </section>
+
+  <section id="inbox" aria-labelledby="h-inbox">
+    <h2 id="h-inbox">Inbox <span class="badge b-both">NLTK + spaCy</span></h2>
+    <p class="sub">Sorted by priority score, highest first.</p>
+    <p id="load-status" role="status">Loading tickets...</p>
+    <div id="inbox-body" hidden>
+      <form class="filters" id="filters" role="search" aria-label="Filter tickets" onsubmit="return false">
+        <label>Search <input type="search" id="f-search" placeholder="subject or text"></label>
+        <label>Band
+          <select id="f-band"><option value="">All</option><option value="critical">Critical</option><option value="high">High</option><option value="medium">Medium</option><option value="low">Low</option></select>
+        </label>
+        <label>Queue <select id="f-queue"><option value="">All</option></select></label>
+        <label>Entity group
+          <select id="f-group"><option value="">All</option><option value="person">People / clients</option><option value="company">Companies</option><option value="product">Products</option><option value="date">Dates</option><option value="money">Money</option><option value="ticket_id">Ticket numbers</option><option value="order_id">Order numbers</option></select>
+        </label>
+      </form>
+      <p id="count" class="sub" role="status"></p>
+      <div class="split">
+        <ul id="queue" class="queue" aria-label="Triage queue"></ul>
+        <article id="detail" class="detail" tabindex="-1" aria-label="Ticket detail">
+          <p class="empty">Select a ticket to see its analysis.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="analyze" aria-labelledby="h-analyze">
+    <h2 id="h-analyze">Analyze your own message <span class="badge b-nltk">NLTK</span></h2>
+    <p class="note">Runs entirely in your browser: your text is never sent anywhere. spaCy entity extraction runs at build time only, so this box shows NLTK results.</p>
+    <label for="a-text">Paste an email or ticket</label>
+    <textarea id="a-text" rows="6" maxlength="5000" placeholder="Paste a client message here"></textarea>
+    <div class="row">
+      <button type="button" id="a-go" class="primary">Analyze</button>
+      <span class="examples">Examples:
+        <button type="button" data-ex="outage">Angry outage</button>
+        <button type="button" data-ex="polite">Polite request</button>
+        <button type="button" data-ex="billing">Billing dispute</button>
+      </span>
+    </div>
+    <p id="a-status" class="sub" role="status">The first analysis downloads about 8 MB (the Python-in-browser engine and NLTK data), then it is cached.</p>
+    <progress id="a-progress" hidden></progress>
+    <div id="a-result" aria-live="polite" class="result"></div>
+  </section>
+
+  <section id="insights" aria-labelledby="h-insights">
+    <h2 id="h-insights">Insights</h2>
+    <p class="sub">Charts over the whole sample. Each one names the library behind it.</p>
+    <div id="insights-root" data-charts-root>
+      <p id="insights-status" class="sub" role="status">Loading charts...</p>
+    </div>
+  </section>
+
+  <section id="about" aria-labelledby="h-about">
+    <h2 id="h-about">About this project</h2>
+    <p>This is an NLP final project and a real triage tool for <strong>SMJB Implementation Group</strong>, which helps agencies and service businesses of about 8 to 50 people close the gap between where deals close and where the work happens.</p>
+    <p>Built by an AI agent team for SMJB Implementation Group by Sade Bobb. The team is a set of Claude Code subagents: orchestrator, meta agent, NLTK expert, spaCy expert, data curator, build pipeline, Pyodide, frontend, data viz, Netlify, QA and NLP evaluator.</p>
+    <h3>How it works</h3>
+    <ul>
+      <li>At build time, NLTK and spaCy read the sample tickets and write static JSON files.</li>
+      <li>In your browser, NLTK runs live through Pyodide for the Analyze box.</li>
+      <li>Hosted on Netlify as plain files. There are no servers and no tracking.</li>
+    </ul>
+    <h3>Data caveat</h3>
+    <p>The tickets are synthetic, not real clients, and the dataset is licensed for non-commercial use only (CC BY-NC 4.0). Scores are a heuristic aid for ordering a queue, not a verdict. Always read the message.</p>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p><a href="resources.html">Resources</a> · <a href="#about">About this project</a></p>
+    <p>Dataset: Customer Support Tickets by Tobias Bueck (Softoft), CC BY-NC 4.0.</p>
+  </div>
+</footer>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

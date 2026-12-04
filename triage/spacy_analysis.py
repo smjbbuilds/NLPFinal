@@ -1,0 +1,299 @@
+"""spaCy analysis for Client Inbox Triage (build time only; spaCy is not in Pyodide).
+
+Public API (see the triage-data-contract skill):
+    load_nlp()            -> Language  (en_core_web_sm + EntityRuler before "ner")
+    analyze_texts(texts)  -> list[dict] with entities / topics / requests / html
+
+`texts` must already be cleaned with ``triage.text.clean_email``; entity offsets refer to
+exactly the string that is passed in.
+
+Design decisions
+- Ruler spans: TICKET_ID keeps a leading "ticket" word for bare numbers ("ticket 55120"),
+  ORDER_ID is trimmed to the id itself ("order 123-4567" -> "123-4567").
+- MONEY spans include the currency symbol (ruler pattern, the model drops "$").
+- Masked placeholders (<name>, <acc_num>, ...) never become entities or topics.
+- Greetings / generic team names ("Dear Customer Support Team", "Support Team") are dropped.
+- CARDINAL and ORDINAL are dropped (noise); other model labels map to group "other".
+"""
+from __future__ import annotations
+
+import json
+import re
+from collections import Counter
+from pathlib import Path
+
+import spacy
+from spacy import displacy
+
+ROOT = Path(__file__).resolve().parent.parent
+PRODUCTS_PATH = ROOT / "data" / "products.json"
+TOPIC_MAP_PATH = ROOT / "data" / "topic_map.json"
+COLORS_PATH = Path(__file__).resolve().parent / "spacy_colors.json"
+
+MODEL = "en_core_web_sm"
+MAX_TOPICS = 5
+MAX_REQUESTS = 3
+
+LABEL_GROUP = {
+    "PERSON": "person", "ORG": "company", "PRODUCT": "product",
+    "DATE": "date", "TIME": "date", "MONEY": "money",
+    "TICKET_ID": "ticket_id", "ORDER_ID": "order_id",
+    "GPE": "place", "LOC": "place",
+}
+DROP_LABELS = {"CARDINAL", "ORDINAL"}
+# Labels shown in the displaCy fragment: exactly the labels that have a real group.
+HTML_LABELS = list(LABEL_GROUP)
+
+PLACEHOLDER_RE = re.compile(r"<[a-z_]+>")
+GREETING_WORDS = {"dear", "hi", "hello", "hey", "regards", "thanks", "sincerely", "best", "cheers", "greetings"}
+GENERIC_ORG_WORDS = {"customer", "support", "service", "services", "team", "technical", "tech", "help",
+                     "desk", "helpdesk", "the", "your", "our", "it", "department", "care", "sales", "all",
+                     "staff", "manager", "name", "saas"}
+ORDER_PREFIX_WORDS = {"order", "po", "number", "no", "no.", "id", "ref", "purchase", "#"}
+SKIP_VERBS = {"have", "be", "do", "hope", "appreciate", "thank", "write", "regard", "experience",
+              "encounter", "like", "want", "see", "say", "mention", "let", "include", "consider"}
+
+_CURRENCY = ["$", "€", "£"]
+
+
+def _ticket_patterns() -> list[dict]:
+    digits = {"TEXT": {"REGEX": r"^\d{3,8}$"}}
+    pats = [
+        [{"ORTH": "#"}, {"TEXT": {"REGEX": r"^\d{4,8}$"}}],
+        [{"TEXT": {"REGEX": r"^(?i:tkt|tck|tic|inc|ticket|incident|req|sr)-?\d{3,8}$"}}],
+        [{"TEXT": {"REGEX": r"^(?i:ticket|incident)#\d{3,8}$"}}],
+    ]
+    for word in ("ticket", "incident"):
+        pats.append([{"LOWER": word}, {"LOWER": {"IN": ["number", "no", "id", "ref"]}, "OP": "?"},
+                     {"ORTH": "#", "OP": "?"}, digits])
+        pats.append([{"LOWER": word}, {"LOWER": "no"}, {"ORTH": "."}, {"ORTH": "#", "OP": "?"}, digits])
+    return [{"label": "TICKET_ID", "pattern": p} for p in pats]
+
+
+def _order_patterns() -> list[dict]:
+    pats = [
+        [{"TEXT": {"REGEX": r"^(?i:ord|order|po|inv|so)-\d{3,10}$"}}],
+        [{"TEXT": {"REGEX": r"^(?i:po|ord|inv)#\d{3,10}$"}}],
+        # "order 123-4567", "order #123-4567"
+        [{"LOWER": {"IN": ["order", "po", "invoice"]}}, {"ORTH": "#", "OP": "?"},
+         {"TEXT": {"REGEX": r"^\d{3}$"}}, {"ORTH": "-"}, {"TEXT": {"REGEX": r"^\d{4}$"}}],
+        # bare "123-4567" (phone-like but 3-4 is our order shape)
+        [{"TEXT": {"REGEX": r"^\d{3}$"}}, {"ORTH": "-"}, {"TEXT": {"REGEX": r"^\d{4}$"}}],
+        # "order #5521", "order number 5521", "order no. 5521", "purchase order 5521"
+        [{"LOWER": {"IN": ["order", "po"]}}, {"LOWER": {"IN": ["number", "no", "id", "ref"]}, "OP": "?"},
+         {"ORTH": "#"}, {"TEXT": {"REGEX": r"^\d{3,10}$"}}],
+        [{"LOWER": {"IN": ["order", "po"]}}, {"LOWER": {"IN": ["number", "id", "ref"]}},
+         {"TEXT": {"REGEX": r"^\d{3,10}$"}}],
+        [{"LOWER": {"IN": ["order", "po"]}}, {"LOWER": "no"}, {"ORTH": "."},
+         {"ORTH": "#", "OP": "?"}, {"TEXT": {"REGEX": r"^\d{3,10}$"}}],
+        # bare "order 55231" needs 5+ digits to avoid "order 100 licences"
+        [{"LOWER": "order"}, {"TEXT": {"REGEX": r"^\d{5,10}$"}}],
+    ]
+    return [{"label": "ORDER_ID", "pattern": p} for p in pats]
+
+
+def _money_date_patterns() -> list[dict]:
+    num = {"LIKE_NUM": True}
+    unit = {"LOWER": {"IN": ["k", "m", "mm", "million", "thousand", "bn"]}, "OP": "?"}
+    return [
+        {"label": "MONEY", "pattern": [{"ORTH": {"IN": _CURRENCY}}, num, unit]},
+        {"label": "MONEY", "pattern": [{"TEXT": {"REGEX": r"^[$€£]\d[\d,.]*[kKmM]?$"}}]},
+        {"label": "MONEY", "pattern": [{"LOWER": {"IN": ["usd", "eur", "gbp"]}}, num]},
+        # one-token numeric dates the model misses: 12/01/2026, 03/14/26
+        {"label": "DATE", "pattern": [{"TEXT": {"REGEX": r"^\d{1,2}[/.]\d{1,2}[/.]\d{2,4}$"}}]},
+    ]
+
+
+def _product_names() -> list[str]:
+    data = json.loads(PRODUCTS_PATH.read_text(encoding="utf-8"))
+    return sorted({p.strip() for p in data["products"] if p.strip()})
+
+
+def load_nlp():
+    """en_core_web_sm with an EntityRuler placed before ``ner`` (overwrite_ents=True)."""
+    nlp = spacy.load(MODEL)
+    ruler = nlp.add_pipe(
+        "entity_ruler", before="ner",
+        config={"phrase_matcher_attr": "LOWER", "overwrite_ents": True},
+    )
+    patterns = _ticket_patterns() + _order_patterns() + _money_date_patterns()
+    patterns += [{"label": "PRODUCT", "pattern": name} for name in _product_names()]
+    # select_pipes(enable=[]) avoids W012 (phrase patterns would otherwise run the full pipeline)
+    with nlp.select_pipes(enable=[]):
+        ruler.add_patterns(patterns)
+    return nlp
+
+
+# --------------------------------------------------------------------------- entities
+def _clean_entities(doc) -> list:
+    """Filter / trim ``doc.ents``: placeholders, greetings, generic ORGs, noisy labels."""
+    placeholder_spans = [m.span() for m in PLACEHOLDER_RE.finditer(doc.text)]
+    kept = []
+    for ent in doc.ents:
+        if ent.label_ in DROP_LABELS:
+            continue
+        if any(ent.start_char < e and s < ent.end_char for s, e in placeholder_spans):
+            continue
+        start = ent.start
+        if ent.label_ in ("ORG", "PERSON", "PRODUCT", "GPE") and doc[start].lower_ in GREETING_WORDS:
+            start += 1                                       # "Dear Customer Support Team"
+        if ent.label_ == "ORDER_ID":                         # keep only the id
+            while start < ent.end - 1 and doc[start].lower_ in ORDER_PREFIX_WORDS:
+                start += 1
+        if start >= ent.end:
+            continue
+        span = doc[start:ent.end]
+        words = [t.lower_ for t in span if t.is_alpha]
+        if ent.label_ in ("ORG", "PERSON") and words and all(w in GENERIC_ORG_WORDS or w in GREETING_WORDS for w in words):
+            continue
+        if ent.label_ in ("PERSON", "ORG") and span.text.lower() in {"your name", "name", "sir", "madam"}:
+            continue
+        if span.text != ent.text or start != ent.start:
+            span = doc[start:ent.end]
+        kept.append(spacy.tokens.Span(doc, span.start, span.end, label=ent.label_))
+    return kept
+
+
+def _entity_dicts(ents) -> list[dict]:
+    out = []
+    for e in ents:
+        group = LABEL_GROUP.get(e.label_, "other")
+        out.append({"text": e.text, "label": e.label_, "group": group,
+                    "start": e.start_char, "end": e.end_char})
+    return out
+
+
+# --------------------------------------------------------------------------- topics
+_TOPIC_MAP = None
+
+
+def _topic_map() -> dict:
+    global _TOPIC_MAP
+    if _TOPIC_MAP is None:
+        raw = json.loads(TOPIC_MAP_PATH.read_text(encoding="utf-8"))
+        _TOPIC_MAP = {
+            "topics": [(t["topic"], set(t["keywords"]), t.get("doc_phrases", [])) for t in raw["topics"]],
+            "generic": set(raw["generic"]),
+        }
+    return _TOPIC_MAP
+
+
+def _normalize(words: list[str]) -> str | None:
+    """Return a canonical topic from the map, or None when no keyword matches."""
+    phrase = " ".join(words)
+    wordset = set(words)
+    for topic, keywords, _ in _topic_map()["topics"]:
+        for kw in keywords:
+            if (" " in kw and kw in phrase) or kw in wordset:
+                return topic
+    return None
+
+
+def _topics(doc, ent_tokens: set[int]) -> list[str]:
+    tm = _topic_map()
+    generic = tm["generic"]
+    placeholder_chars = {i for m in PLACEHOLDER_RE.finditer(doc.text) for i in range(*m.span())}
+    counts: Counter = Counter()
+    first: dict[str, int] = {}
+
+    def add(topic: str, pos: int) -> None:
+        counts[topic] += 1
+        first.setdefault(topic, pos)
+
+    for chunk in doc.noun_chunks:
+        words = []
+        for t in chunk:
+            if t.i in ent_tokens or t.is_stop or t.is_punct or t.like_num or t.pos_ not in ("NOUN", "PROPN", "VERB", "ADJ"):
+                continue
+            if t.pos_ in ("VERB", "ADJ") and t.dep_ != "compound" and t.dep_ != "amod":
+                continue
+            if t.idx in placeholder_chars or len(t.lemma_) < 2:
+                continue
+            if t.pos_ in ("VERB", "ADJ") and t.i != chunk.root.i and t.pos_ == "ADJ":
+                continue                                    # keep nouns + compound modifiers only
+            words.append(t.lemma_.lower())
+        words = words[-3:]
+        if not words or all(w in generic for w in words):
+            continue
+        mapped = _normalize(words)
+        if mapped:
+            add(mapped, chunk.start)
+            continue
+        words = [w for w in words if w not in generic] or words
+        if chunk.root.pos_ not in ("NOUN", "PROPN"):
+            continue
+        add(" ".join(words), chunk.start)
+
+    lemma_text = " ".join(t.lemma_.lower() for t in doc if not t.is_punct)
+    for topic, _, phrases in tm["topics"]:
+        for ph in phrases:
+            n = len(re.findall(r"\b" + re.escape(ph) + r"\b", lemma_text))
+            if n and topic not in counts:
+                counts[topic] += n
+                first[topic] = len(doc)                    # doc-level hits rank after chunk hits
+
+    mapped_topics = {t for t, _, _ in tm["topics"]}
+    ranked = sorted(counts, key=lambda k: (k not in mapped_topics, -counts[k], first[k], k))
+    return ranked[:MAX_TOPICS]
+
+
+# --------------------------------------------------------------------------- requests
+def _requests(doc) -> list[dict]:
+    out, seen = [], set()
+    for tok in doc:
+        if tok.dep_ != "dobj" or tok.head.pos_ != "VERB" or tok.pos_ == "PRON":
+            continue
+        verb = tok.head
+        if verb.lemma_.lower() in SKIP_VERBS:
+            continue
+        prt = [c.lemma_.lower() for c in verb.children if c.dep_ == "prt"]
+        # a negation on the verb, or on its auxiliary ("can't reset" -> neg is a child of the verb)
+        negated = any(c.dep_ == "neg" for c in verb.children)
+        key = (" ".join([verb.lemma_.lower()] + prt), tok.lemma_.lower())
+        if key in seen or not tok.lemma_.strip() or PLACEHOLDER_RE.search(tok.text):
+            continue
+        seen.add(key)
+        out.append({"verb": key[0], "object": key[1], "negated": negated})
+        if len(out) >= MAX_REQUESTS:
+            break
+    return out
+
+
+# --------------------------------------------------------------------------- html
+_COLORS = None
+
+
+def _colors() -> dict:
+    global _COLORS
+    if _COLORS is None:
+        _COLORS = json.loads(COLORS_PATH.read_text(encoding="utf-8"))["colors"]
+    return _COLORS
+
+
+def analyze_texts(texts, nlp=None, batch_size: int = 64) -> list[dict]:
+    """Analyse already-cleaned texts. Returns one dict per text, in order."""
+    nlp = nlp or _default_nlp()
+    results = []
+    for doc in nlp.pipe(list(texts), batch_size=batch_size):
+        ents = _clean_entities(doc)
+        doc.set_ents(ents)                      # drop filtered entities from the displaCy render too
+        ent_tokens = {t.i for e in ents if e.label_ in LABEL_GROUP and e.label_ != "PRODUCT" or e.label_ == "PRODUCT" for t in e}
+        html = displacy.render(doc, style="ent", page=False, jupyter=False,
+                               options={"ents": HTML_LABELS, "colors": _colors()})
+        results.append({
+            "entities": _entity_dicts(ents),
+            "topics": _topics(doc, ent_tokens),
+            "requests": _requests(doc),
+            "html": html,
+        })
+    return results
+
+
+_NLP = None
+
+
+def _default_nlp():
+    global _NLP
+    if _NLP is None:
+        _NLP = load_nlp()
+    return _NLP

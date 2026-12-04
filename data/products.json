@@ -1,0 +1,19 @@
+{
+  "description": "Product names matched case-insensitively as PRODUCT by the EntityRuler. Generic SaaS/agency tools clients mention in emails, products seen in data/sample_tickets.csv, plus the made-up names used in data/entity_test_products.json.",
+  "products": [
+    "Acme Billing Portal", "ClientHub CRM", "SiteGuard Pro", "SyncPro", "TaskFlow Board",
+    "ClickUp", "HubSpot", "HubSpot CRM", "Salesforce", "Zoho CRM", "Pipedrive", "Zendesk", "Freshdesk",
+    "Slack", "Zoom", "Microsoft Teams", "Microsoft Office", "Office 365", "Microsoft 365", "Outlook", "SharePoint",
+    "Google Workspace", "Google Analytics", "Google Ads", "Google Drive", "Gmail",
+    "Trello", "Asana", "Jira", "Confluence", "Notion", "Monday.com", "Basecamp", "Airtable",
+    "Mailchimp", "Constant Contact", "Hootsuite", "Buffer", "Canva", "Figma",
+    "WordPress", "WooCommerce", "Shopify", "PrestaShop", "Squarespace", "Wix", "Magento",
+    "QuickBooks", "Xero", "FreshBooks", "Stripe", "PayPal", "DocuSign", "Dropbox", "Box",
+    "Adobe Photoshop", "Photoshop", "Adobe Illustrator", "Adobe Premiere Pro", "Adobe Acrobat", "Adobe Creative Cloud", "Steinberg Cubase", "DaVinci Resolve",
+    "AWS", "Amazon Web Services", "Azure", "Google Cloud", "Kubernetes", "Docker", "GitHub", "GitLab", "Jenkins",
+    "PostgreSQL", "MySQL", "MongoDB", "SQL Server", "Oracle Database", "RapidMiner", "Tableau", "Power BI", "MATLAB", "TensorFlow", "PyCharm",
+    "McAfee", "Norton", "UniFi", "Cisco Meraki",
+    "Canon PIXMA TR8550", "SteelSeries Rival", "Crucial MX500", "Dell UltraSharp U2720Q", "HyperX",
+    "SmartHub Pro", "CloudSync", "CloudVault"
+  ]
+}
