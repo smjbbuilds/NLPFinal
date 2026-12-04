@@ -32,6 +32,8 @@ ids = sorted(r["ticket_id"] for r in rows)
 random.Random(43).shuffle(ids)                       # seed 43 as planned in docs/03-dataset-research.md
 dev, test = set(ids[:100]), set(ids[100:])           # tune keywords/thresholds on dev only; report on test (n=200)
 ```
+Run on 2026-12-04: dev 100 / test 200; test class counts high 83, medium 86, low 31 (so AUC high-vs-low on test uses
+114 tickets). No exact duplicate subject+body-prefix pairs were found in the 300-row sample.
 Write the split to a file and commit it, so nobody re-draws until the numbers look good.
 
 ## Procedure
