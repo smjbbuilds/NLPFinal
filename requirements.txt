@@ -1,0 +1,5 @@
+# Build-time dependencies for Client Inbox Triage (Netlify runs: pip install -r requirements.txt)
+nltk==3.9.4                 # same version Pyodide 314.0.8 ships, so build and browser scores match
+spacy>=3.8,<3.9
+en_core_web_sm @ https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.8.0/en_core_web_sm-3.8.0-py3-none-any.whl
+jsonschema>=4.23,<5
