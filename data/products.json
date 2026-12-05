@@ -2,6 +2,7 @@
   "description": "Product names matched case-insensitively as PRODUCT by the EntityRuler. Generic SaaS/agency tools clients mention in emails, products seen in data/sample_tickets.csv, plus the made-up names used in data/entity_test_products.json.",
   "products": [
     "Ableton Live",
+    "Acer Predator",
     "Acme Billing Portal",
     "Adobe Acrobat",
     "Adobe Creative Cloud",
@@ -27,6 +28,7 @@
     "Calendly",
     "Canon PIXMA TR8550",
     "Canva",
+    "Canvas LMS",
     "Cassandra",
     "Chrome",
     "Chromebook",
@@ -43,6 +45,7 @@
     "Cubase",
     "Datadog",
     "DaVinci Resolve",
+    "Dell UltraSharp",
     "Dell UltraSharp U2720Q",
     "Discord",
     "Docker",

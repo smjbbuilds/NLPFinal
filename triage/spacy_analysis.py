@@ -53,7 +53,7 @@ GENERIC_ORG_WORDS = {"customer", "support", "service", "services", "team", "tech
                      "staff", "manager", "name", "saas"}
 ORDER_PREFIX_WORDS = {"order", "po", "number", "no", "no.", "id", "ref", "purchase", "."}
 NOT_ORG = {"api", "emr", "iot", "hipaa", "gdpr", "saas", "pacs", "vpn", "crm", "ai", "sql", "php", "ssl", "cdn",
-           "dns", "asap", "urgent", "fyi", "cancel", "help", "pdf", "csv", "ui", "ux", "seo", "roi", "kpi", "erp"}
+           "dns", "asap", "urgent", "fyi", "cancel", "help", "pdf", "csv", "ui", "ux", "seo", "roi", "kpi", "erp", "ssd", "hdd", "vr", "ram", "cpu", "gpu", "usb", "lan", "wan", "nas", "ssh", "ftp"}
 SKIP_OBJECTS = {"detail", "information", "solution", "effort", "attempt", "challenge", "growth", "datum", "investment"}
 SKIP_VERBS = {"face", "impact", "hinder", "cause", "meet", "provide", "enhance", "boost", "have", "be", "do", "hope", "appreciate", "thank", "write", "regard", "experience",
               "encounter", "like", "want", "see", "say", "mention", "let", "include", "consider"}
@@ -224,7 +224,7 @@ def _clean_entities(doc) -> list:
                 continue                                      # model guesses on short tech terms ("VR")
         if label == "PRODUCT" and span.text.islower() and text_l in AMBIGUOUS_PRODUCTS:
             continue                                         # lower-case "zoom", "box", "notion"
-        if label == "DATE":
+        if label in ("DATE", "TIME"):
             prev = doc[start - 1] if start > 0 else None
             if len(span) == 1 and VERSION_RE.match(span.text) and prev is not None and prev.pos_ in ("PROPN", "NOUN"):
                 continue                                      # "Oracle Database 19c", "Office 2021"
