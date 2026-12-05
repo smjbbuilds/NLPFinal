@@ -58,6 +58,25 @@ SKIP_OBJECTS = {"detail", "information", "solution", "effort", "attempt", "chall
 SKIP_VERBS = {"face", "impact", "hinder", "cause", "meet", "provide", "enhance", "boost", "have", "be", "do", "hope", "appreciate", "thank", "write", "regard", "experience",
               "encounter", "like", "want", "see", "say", "mention", "let", "include", "consider"}
 
+# Product names that are also everyday words: only count them when written capitalised.
+AMBIGUOUS_PRODUCTS = {"box", "buffer", "notion", "outlook", "zoom", "windows", "sketch", "chrome", "safari",
+                      "apache", "amazon", "drive", "teams", "looker", "discord", "heroku", "snowflake", "linux"}
+# Words that make a PERSON/ORG/GPE guess a hardware or software product instead ("Wifi Router", "Ableton Live").
+PRODUCT_HEAD_WORDS = {"router", "monitor", "mini", "headset", "keyboard", "mouse", "printer", "laptop", "studio",
+                      "live", "switch", "camera", "pro", "drive", "card", "beta", "server", "cloud", "suite", "sd"}
+# Common nouns/adjectives: a title-case phrase made of these is a topic or sentence fragment, not a company.
+NOT_NAME_WORDS = {"users", "user", "customers", "digital", "strategies", "strategy", "campaigns", "campaign",
+                  "management", "project", "projects", "problems", "problem", "products", "product", "medical",
+                  "facility", "systems", "system", "healthcare", "loading", "times", "slow", "better", "features",
+                  "scalability", "desktop", "computer", "info", "integrating", "synchronizing", "multiple",
+                  "daily", "basis", "fail", "setback", "description", "during", "marketing", "online", "ad", "ads",
+                  "data", "security", "network", "performance", "software", "hardware", "report", "analytics"}
+DATE_FILLER = {"recent", "past", "few", "several", "hours", "hour", "minutes", "days", "day", "weeks", "week", "months",
+               "month", "years", "daily", "weekly", "monthly", "hourly", "the", "a", "peak", "busy", "last"}
+LEADING_NOISE = {"implementing", "integrating", "integrate", "info", "inquiry", "issues", "problems", "digital",
+                 "better", "enhancing", "optimizing", "securing", "using", "about", "regarding"}
+VERSION_RE = re.compile(r"^(?:r?\d{4}[ab]?|\d+[a-z]|v?\d+(?:\.\d+)+)$", re.I)
+
 _CURRENCY = ["$", "€", "£"]
 
 
@@ -131,12 +150,34 @@ def load_nlp():
 
 
 # --------------------------------------------------------------------------- entities
+_PRODUCT_LOOKUP = None
+
+
+def _product_lookup() -> set[str]:
+    global _PRODUCT_LOOKUP
+    if _PRODUCT_LOOKUP is None:
+        _PRODUCT_LOOKUP = {n.lower() for n in _product_names()}
+    return _PRODUCT_LOOKUP
+
+
+NAME_LABELS = {"PERSON", "ORG", "GPE", "LOC", "WORK_OF_ART", "LAW", "NORP", "FAC", "EVENT"}
+
+
 def _clean_entities(doc) -> list:
-    """Filter / trim ``doc.ents``: placeholders, greetings, generic ORGs, noisy labels."""
+    """Filter / trim / relabel ``doc.ents``: placeholders, greetings, generic ORGs, noisy labels.
+
+    The small model tags products and sentence fragments as PERSON/ORG/GPE. We (1) trim leading
+    gerunds and generic words, (2) relabel names that end in a hardware/software head word or that
+    are in data/products.json as PRODUCT, (3) drop title-case fragments made of common nouns
+    ("Digital Strategies", "Slow Loading Times"), version numbers tagged DATE ("19c") and
+    duration words ("hours", "daily").
+    """
     placeholder_spans = [m.span() for m in PLACEHOLDER_RE.finditer(doc.text)]
+    products = _product_lookup()
     kept = []
     for ent in doc.ents:
-        if ent.label_ in DROP_LABELS:
+        label = ent.label_
+        if label in DROP_LABELS:
             continue
         if any(ent.start_char < e and s < ent.end_char for s, e in placeholder_spans):
             continue
@@ -146,40 +187,65 @@ def _clean_entities(doc) -> list:
                 start = t.i + 1
         if start >= ent.end:
             continue
-        if ent.label_ in ("ORG", "PERSON", "PRODUCT", "GPE") and doc[start].lower_ in GREETING_WORDS:
+        if label in ("ORG", "PERSON", "PRODUCT", "GPE") and doc[start].lower_ in GREETING_WORDS:
             start += 1                                       # "Dear Customer Support Team"
-        if ent.label_ == "ORDER_ID":                         # keep only the id
-            while start < ent.end - 1 and doc[start].lower_ in ORDER_PREFIX_WORDS:
-                start += 1
+        if label in NAME_LABELS:
+            while start < ent.end - 1 and (doc[start].lower_ in LEADING_NOISE or doc[start].lower_ in GREETING_WORDS):
+                start += 1                                   # "Implementing Redis" -> "Redis"
         end = ent.end
-        if ent.label_ in ("ORG", "PERSON", "GPE", "PRODUCT") and not (ent[0].ent_id_ or ent.ent_id_):
+        if label in ("ORG", "PERSON", "GPE", "PRODUCT"):
             while end > start + 1 and doc[end - 1].pos_ in ("ADP", "DET", "CCONJ", "PUNCT", "PART", "SCONJ"):
                 end -= 1                                      # "Medical Data on" -> "Medical Data"
             while start < end - 1 and doc[start].pos_ in ("DET", "PUNCT"):
                 start += 1
-            if ent.label_ in ("ORG", "PERSON", "GPE") and not any(t.pos_ == "PROPN" for t in doc[start:end]):
+            if label != "PRODUCT" and not any(t.pos_ == "PROPN" for t in doc[start:end]):
                 continue                                      # "Facing", "Users", "Integrate"
-        if ent.label_ == "TICKET_ID":                        # "ticket #77310" -> "#77310"
-            for i in range(start, end):
-                if doc[i].text == "#":
-                    start = i
-                    break
         if start >= end:
             continue
         span = doc[start:end]
         words = [t.lower_ for t in span if t.is_alpha]
-        if ent.label_ in ("ORG", "PERSON") and words and all(w in GENERIC_ORG_WORDS or w in GREETING_WORDS for w in words):
-            continue
-        if ent.label_ in ("PERSON", "ORG") and span.text.lower() in {"your name", "name", "sir", "madam"}:
-            continue
-        if ent.label_ == "ORG" and span.text.lower() in NOT_ORG:
-            continue
+        text_l = span.text.lower().rstrip(".")
+
+        if label in NAME_LABELS:
+            if text_l in products or (words and words[-1] in PRODUCT_HEAD_WORDS and len(words) <= 4
+                                      and label != "EVENT"):
+                label = "PRODUCT"                            # "Mac Mini", "Wifi Router", "Ableton Live"
+            elif label != "LAW" and words and (
+                    sum(w in NOT_NAME_WORDS for w in words) * 2 >= len(words)
+                    or text_l in NOT_ORG
+                    or (label == "WORK_OF_ART" and len(words) >= 4)):
+                continue                                      # "Users", "Digital Strategies"
+            elif label in ("PERSON", "ORG") and words and all(
+                    w in GENERIC_ORG_WORDS or w in GREETING_WORDS for w in words):
+                continue
+            elif text_l in {"your name", "name", "sir", "madam"}:
+                continue
+            elif label in ("WORK_OF_ART", "NORP", "FAC", "EVENT"):
+                continue                                      # model guesses on short tech terms ("VR")
+        if label == "PRODUCT" and span.text.islower() and text_l in AMBIGUOUS_PRODUCTS:
+            continue                                         # lower-case "zoom", "box", "notion"
+        if label == "DATE":
+            prev = doc[start - 1] if start > 0 else None
+            if len(span) == 1 and VERSION_RE.match(span.text) and prev is not None and prev.pos_ in ("PROPN", "NOUN"):
+                continue                                      # "Oracle Database 19c", "Office 2021"
+            if words and all(w in DATE_FILLER for w in words) and not any(t.like_num for t in span):
+                continue                                      # "hours", "daily", "recent days"
+        if label == "ORDER_ID":                              # keep only the id
+            while start < end - 1 and doc[start].lower_ in ORDER_PREFIX_WORDS:
+                start += 1
+            span = doc[start:end]
+        if label == "TICKET_ID":                             # "ticket #77310" -> "#77310"
+            for i in range(start, end):
+                if doc[i].text == "#":
+                    start = i
+                    break
+            span = doc[start:end]
         # title-case subject lines are often tagged ORG ("Digital Strategy Campaign Unsuccessful")
-        if ent.label_ in ("ORG", "PERSON") and span.end_char <= (doc.text.find("\n") if "\n" in doc.text else 0) \
+        if label in ("ORG", "PERSON") and span.end_char <= (doc.text.find("\n") if "\n" in doc.text else 0) \
                 and len(span) >= 2 and any(w in _topic_words() for w in words):
             continue
-        kept.append(spacy.tokens.Span(doc, span.start, span.end, label=ent.label_))
-    return kept
+        kept.append(spacy.tokens.Span(doc, span.start, span.end, label=label))
+    return spacy.util.filter_spans(kept)
 
 
 def _entity_dicts(ents) -> list[dict]:

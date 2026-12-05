@@ -107,7 +107,19 @@ def score_spotcheck(tickets):
         g = by_group.setdefault(r["group"], {"n": 0, "correct": 0})
         g["n"] += 1
         g["correct"] += r["verdict"] == "correct"
+    # PRODUCT spans that are exact entries of data/products.json come from the ruler's list, which
+    # was partly built from names seen in this very sample - report them separately (leakage).
+    plist = {x.lower() for x in json.loads((ROOT / "data" / "products.json").read_text(encoding="utf-8"))["products"]}
+    in_list = [r for r in rows if r["label"] == "PRODUCT" and r["text"].lower() in plist]
+    rest = [r for r in rows if not (r["label"] == "PRODUCT" and r["text"].lower() in plist)]
+    split = {}
+    for name, rr in (("product_list_matches", in_list), ("everything_else", rest)):
+        c = sum(r["verdict"] == "correct" for r in rr)
+        split[name] = {"n": len(rr), "correct": c,
+                       "precision": round(c / len(rr), 3) if rr else None,
+                       "wilson95": [round(v, 3) for v in wilson(c, len(rr))] if rr else None}
     out = {
+        "by_source": split,
         "pool_size": pool_n, "n_sampled": len(picked), "n_labelled": n, "unlabelled": missing,
         "seed": SPOT_SEED,
         "verdicts": {v: sum(r["verdict"] == v for r in rows) for v in VERDICTS},
@@ -218,6 +230,8 @@ def print_report(ev, tickets, source, spot):
         print("   precision lenient %.3f  (correct + boundary; 95%% Wilson %s)" % (spot["precision_lenient"], spot["wilson95_lenient"]))
         print("   verdicts %s" % spot["verdicts"])
         print("   by group %s" % spot["by_group"])
+        for name, v in spot["by_source"].items():
+            print("   %-22s n=%2d correct=%2d precision %s Wilson95 %s" % (name, v["n"], v["correct"], v["precision"], v["wilson95"]))
         for r in spot["errors"]:
             print("     %-10s %s %-9s '%s' - %s" % (r["verdict"], r["ticket_id"], r["label"], r["text"], r.get("note", "")))
     if spot["unlabelled"]:
