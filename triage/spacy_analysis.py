@@ -56,7 +56,7 @@ NOT_ORG = {"api", "emr", "iot", "hipaa", "gdpr", "saas", "pacs", "vpn", "crm", "
            "dns", "asap", "urgent", "fyi", "cancel", "help", "pdf", "csv", "ui", "ux", "seo", "roi", "kpi", "erp", "ssd", "hdd", "vr", "ram", "cpu", "gpu", "usb", "lan", "wan", "nas", "ssh", "ftp"}
 SKIP_OBJECTS = {"detail", "information", "solution", "effort", "attempt", "challenge", "growth", "datum", "investment"}
 SKIP_VERBS = {"face", "impact", "hinder", "cause", "meet", "provide", "enhance", "boost", "have", "be", "do", "hope", "appreciate", "thank", "write", "regard", "experience",
-              "encounter", "like", "want", "see", "say", "mention", "let", "include", "consider"}
+              "encounter", "like", "want", "see", "say", "mention", "let", "include", "consider", "make", "server", "draw"}
 
 # Product names that are also everyday words: only count them when written capitalised.
 AMBIGUOUS_PRODUCTS = {"box", "buffer", "notion", "outlook", "zoom", "windows", "sketch", "chrome", "safari",
@@ -228,6 +228,9 @@ def _clean_entities(doc) -> list:
             prev = doc[start - 1] if start > 0 else None
             if len(span) == 1 and VERSION_RE.match(span.text) and prev is not None and prev.pos_ in ("PROPN", "NOUN"):
                 continue                                      # "Oracle Database 19c", "Office 2021"
+            nxt = doc[end] if end < len(doc) else None
+            if len(span) == 1 and nxt is not None and nxt.is_title and nxt.pos_ == "PROPN" and not nxt.is_sent_start:
+                continue                                      # "Monday Digital Marketing" is not a day
             if words and all(w in DATE_FILLER for w in words) and not any(t.like_num for t in span):
                 continue                                      # "hours", "daily", "recent days"
         if label == "ORDER_ID":                              # keep only the id

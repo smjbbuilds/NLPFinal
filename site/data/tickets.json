@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-05T00:04:36Z",
+ "generated_at": "2026-12-05T00:05:03Z",
  "tickets": [
   {
    "body": "Dear Customer Support Team,\n\nI hope this message reaches you well. I am writing to request detailed information about the services provided by your agency. Specifically, I am interested in understanding the variety of services available, the pricing models, and any special packages or offers that might be applicable.\n\nAdditionally, I would appreciate it if you could send brochures, service contracts, and case studies highlighting your previous work and client success stories. This information will greatly help me in making an informed decision.",
@@ -959,11 +959,6 @@
     "requests": [
      {
       "negated": false,
-      "object": "content",
-      "verb": "make"
-     },
-     {
-      "negated": false,
       "object": "matter",
       "verb": "examine"
      },
@@ -971,6 +966,11 @@
       "negated": false,
       "object": "step",
       "verb": "understand"
+     },
+     {
+      "negated": false,
+      "object": "issue",
+      "verb": "address"
      }
     ],
     "topics": [
@@ -2691,13 +2691,13 @@
      },
      {
       "negated": false,
-      "object": "overload",
-      "verb": "server"
+      "object": "application",
+      "verb": "restart"
      },
      {
       "negated": false,
-      "object": "application",
-      "verb": "restart"
+      "object": "cache",
+      "verb": "clear"
      }
     ],
     "topics": [
@@ -5631,11 +5631,6 @@
     "requests": [
      {
       "negated": false,
-      "object": "overload",
-      "verb": "server"
-     },
-     {
-      "negated": false,
       "object": "update",
       "verb": "roll"
      },
@@ -5643,6 +5638,11 @@
       "negated": false,
       "object": "assistance",
       "verb": "request"
+     },
+     {
+      "negated": false,
+      "object": "matter",
+      "verb": "resolve"
      }
     ],
     "topics": [
@@ -5735,13 +5735,13 @@
      },
      {
       "negated": false,
-      "object": "failure",
-      "verb": "server"
+      "object": "system",
+      "verb": "reboot"
      },
      {
       "negated": false,
-      "object": "system",
-      "verb": "reboot"
+      "object": "connectivity",
+      "verb": "verify"
      }
     ],
     "topics": [
@@ -6677,11 +6677,6 @@
     "requests": [
      {
       "negated": false,
-      "object": "attention",
-      "verb": "draw"
-     },
-     {
-      "negated": false,
       "object": "issue",
       "verb": "troubleshoot"
      },
@@ -6689,6 +6684,11 @@
       "negated": false,
       "object": "log",
       "verb": "verify"
+     },
+     {
+      "negated": false,
+      "object": "request",
+      "verb": "retry"
      }
     ],
     "topics": [
@@ -7031,11 +7031,6 @@
       "negated": false,
       "object": "delay",
       "verb": "report"
-     },
-     {
-      "negated": false,
-      "object": "overload",
-      "verb": "server"
      },
      {
       "negated": false,
@@ -8251,18 +8246,7 @@
    "spacy": {
     "entities": [],
     "html": "<div class=\"entities\" style=\"line-height: 2.5; direction: ltr\">Report of Problem with SaaS Platform<br><br>The SaaS platform encountered outages, potentially due to server overload or software bugs. Additional server capacity was added along with patches.</div>",
-    "requests": [
-     {
-      "negated": false,
-      "object": "overload",
-      "verb": "server"
-     },
-     {
-      "negated": false,
-      "object": "bug",
-      "verb": "server"
-     }
-    ],
+    "requests": [],
     "topics": [
      "service outage",
      "performance issue",
@@ -8373,11 +8357,6 @@
     "requests": [
      {
       "negated": false,
-      "object": "attention",
-      "verb": "draw"
-     },
-     {
-      "negated": false,
       "object": "spend",
       "verb": "adjust"
      },
@@ -8385,6 +8364,11 @@
       "negated": false,
       "object": "audience",
       "verb": "tune"
+     },
+     {
+      "negated": false,
+      "object": "campaign",
+      "verb": "review"
      }
     ],
     "topics": [
@@ -8584,13 +8568,13 @@
      },
      {
       "negated": false,
-      "object": "decision",
-      "verb": "make"
+      "object": "trend",
+      "verb": "identify"
      },
      {
       "negated": false,
-      "object": "trend",
-      "verb": "identify"
+      "object": "more",
+      "verb": "know"
      }
     ],
     "topics": [
@@ -10113,11 +10097,6 @@
     "requests": [
      {
       "negated": false,
-      "object": "issue",
-      "verb": "server"
-     },
-     {
-      "negated": false,
       "object": "performance",
       "verb": "affect"
      },
@@ -10125,6 +10104,11 @@
       "negated": false,
       "object": "server",
       "verb": "restart"
+     },
+     {
+      "negated": false,
+      "object": "issue",
+      "verb": "resolve"
      }
     ],
     "topics": [
@@ -10214,11 +10198,6 @@
     "requests": [
      {
       "negated": false,
-      "object": "attention",
-      "verb": "draw"
-     },
-     {
-      "negated": false,
       "object": "protocol",
       "verb": "implement"
      },
@@ -10226,6 +10205,11 @@
       "negated": false,
       "object": "measure",
       "verb": "take"
+     },
+     {
+      "negated": false,
+      "object": "access",
+      "verb": "prevent"
      }
     ],
     "topics": [
@@ -11609,11 +11593,6 @@
       "negated": false,
       "object": "tool",
       "verb": "know"
-     },
-     {
-      "negated": false,
-      "object": "decision",
-      "verb": "make"
      }
     ],
     "topics": [
@@ -12259,11 +12238,6 @@
     "requests": [
      {
       "negated": false,
-      "object": "request",
-      "verb": "make"
-     },
-     {
-      "negated": false,
       "object": "strategy",
       "verb": "adjust"
      },
@@ -12271,6 +12245,11 @@
       "negated": false,
       "object": "technique",
       "verb": "utilize"
+     },
+     {
+      "negated": false,
+      "object": "presence",
+      "verb": "improve"
      }
     ],
     "topics": [
@@ -13494,11 +13473,6 @@
     "requests": [
      {
       "negated": false,
-      "object": "maintenance",
-      "verb": "server"
-     },
-     {
-      "negated": false,
       "object": "application",
       "verb": "restart"
      },
@@ -13506,6 +13480,11 @@
       "negated": false,
       "object": "cache",
       "verb": "clear"
+     },
+     {
+      "negated": false,
+      "object": "issue",
+      "verb": "resolve"
      }
     ],
     "topics": [
@@ -13653,18 +13632,13 @@
     "requests": [
      {
       "negated": false,
-      "object": "overload",
-      "verb": "server"
-     },
-     {
-      "negated": false,
-      "object": "bug",
-      "verb": "server"
-     },
-     {
-      "negated": false,
       "object": "service",
       "verb": "restart"
+     },
+     {
+      "negated": false,
+      "object": "issue",
+      "verb": "resolve"
      }
     ],
     "topics": [
@@ -14445,13 +14419,13 @@
      },
      {
       "negated": false,
-      "object": "decision",
-      "verb": "make"
+      "object": "tool",
+      "verb": "leverage"
      },
      {
       "negated": false,
-      "object": "tool",
-      "verb": "leverage"
+      "object": "insight",
+      "verb": "gain"
      }
     ],
     "topics": [
@@ -14814,11 +14788,6 @@
     "requests": [
      {
       "negated": false,
-      "object": "issue",
-      "verb": "server"
-     },
-     {
-      "negated": false,
       "object": "connection",
       "verb": "establish"
      },
@@ -14826,6 +14795,11 @@
       "negated": false,
       "object": "step",
       "verb": "try"
+     },
+     {
+      "negated": false,
+      "object": "matter",
+      "verb": "resolve"
      }
     ],
     "topics": [
@@ -15362,11 +15336,6 @@
     "requests": [
      {
       "negated": false,
-      "object": "overload",
-      "verb": "server"
-     },
-     {
-      "negated": false,
       "object": "tool",
       "verb": "restart"
      },
@@ -15374,6 +15343,11 @@
       "negated": false,
       "object": "cache",
       "verb": "clear"
+     },
+     {
+      "negated": false,
+      "object": "assistance",
+      "verb": "require"
      }
     ],
     "topics": [
@@ -16240,13 +16214,13 @@
      },
      {
       "negated": false,
-      "object": "decision",
-      "verb": "make"
+      "object": "return",
+      "verb": "maximize"
      },
      {
       "negated": false,
-      "object": "return",
-      "verb": "maximize"
+      "object": "more",
+      "verb": "learn"
      }
     ],
     "topics": [
@@ -17782,11 +17756,6 @@
       "negated": false,
       "object": "tool",
       "verb": "utilize"
-     },
-     {
-      "negated": false,
-      "object": "decision",
-      "verb": "make"
      }
     ],
     "topics": [
@@ -18477,11 +18446,6 @@
       "negated": false,
       "object": "strategy",
       "verb": "optimize"
-     },
-     {
-      "negated": false,
-      "object": "decision",
-      "verb": "make"
      },
      {
       "negated": false,
@@ -19718,8 +19682,8 @@
      },
      {
       "negated": false,
-      "object": "decision",
-      "verb": "make"
+      "object": "tool",
+      "verb": "upgrade"
      }
     ],
     "topics": [
@@ -19802,13 +19766,13 @@
      },
      {
       "negated": false,
-      "object": "limitation",
-      "verb": "server"
+      "object": "query",
+      "verb": "optimize"
      },
      {
       "negated": false,
-      "object": "query",
-      "verb": "optimize"
+      "object": "capacity",
+      "verb": "increase"
      }
     ],
     "topics": [
@@ -20642,10 +20606,9 @@
    "body": "Could you provide details on optimizing digital marketing strategies for Monday.com? I am looking to improve our workflow and automate tasks. I would greatly appreciate your guidance and look forward to hearing from you soon.",
    "both": {
     "band": "low",
-    "priority_score": 4,
+    "priority_score": 0,
     "reasons": [
-     "urgency 0.00 adds 0 points (NLTK)",
-     "date or deadline mentioned (spaCy): +4 points"
+     "urgency 0.00 adds 0 points (NLTK)"
     ]
    },
    "id": "TCK-0279",
@@ -20677,13 +20640,6 @@
    "spacy": {
     "entities": [
      {
-      "end": 16,
-      "group": "date",
-      "label": "DATE",
-      "start": 10,
-      "text": "Monday"
-     },
-     {
       "end": 127,
       "group": "product",
       "label": "PRODUCT",
@@ -20691,7 +20647,7 @@
       "text": "Monday.com"
      }
     ],
-    "html": "<div class=\"entities\" style=\"line-height: 2.5; direction: ltr\">Enhancing \n<mark class=\"entity\" style=\"background: #F8F2A0; padding: 0.45em 0.6em; margin: 0 0.25em; line-height: 1; border-radius: 0.35em;\">\n    Monday\n    <span style=\"font-size: 0.8em; font-weight: bold; line-height: 1; border-radius: 0.35em; vertical-align: middle; margin-left: 0.5rem\">DATE</span>\n</mark>\n Digital Marketing Efforts<br><br>Could you provide details on optimizing digital marketing strategies for \n<mark class=\"entity\" style=\"background: #E8C3D7; padding: 0.45em 0.6em; margin: 0 0.25em; line-height: 1; border-radius: 0.35em;\">\n    Monday.com\n    <span style=\"font-size: 0.8em; font-weight: bold; line-height: 1; border-radius: 0.35em; vertical-align: middle; margin-left: 0.5rem\">PRODUCT</span>\n</mark>\n? I am looking to improve our workflow and automate tasks. I would greatly appreciate your guidance and look forward to hearing from you soon.</div>",
+    "html": "<div class=\"entities\" style=\"line-height: 2.5; direction: ltr\">Enhancing Monday Digital Marketing Efforts<br><br>Could you provide details on optimizing digital marketing strategies for \n<mark class=\"entity\" style=\"background: #E8C3D7; padding: 0.45em 0.6em; margin: 0 0.25em; line-height: 1; border-radius: 0.35em;\">\n    Monday.com\n    <span style=\"font-size: 0.8em; font-weight: bold; line-height: 1; border-radius: 0.35em; vertical-align: middle; margin-left: 0.5rem\">PRODUCT</span>\n</mark>\n? I am looking to improve our workflow and automate tasks. I would greatly appreciate your guidance and look forward to hearing from you soon.</div>",
     "requests": [
      {
       "negated": false,
@@ -21943,11 +21899,6 @@
     "requests": [
      {
       "negated": false,
-      "object": "attention",
-      "verb": "draw"
-     },
-     {
-      "negated": false,
       "object": "application",
       "verb": "restart"
      },
@@ -21955,6 +21906,11 @@
       "negated": false,
       "object": "source",
       "verb": "validate"
+     },
+     {
+      "negated": false,
+      "object": "accuracy",
+      "verb": "ensure"
      }
     ],
     "topics": [

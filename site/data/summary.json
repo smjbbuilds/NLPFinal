@@ -52,7 +52,7 @@
    {
     "count": 71,
     "mean_priority": 13.4,
-    "score": 954.0,
+    "score": 950.0,
     "topic": "marketing campaign"
    },
    {
@@ -69,8 +69,8 @@
    },
    {
     "count": 57,
-    "mean_priority": 8.9,
-    "score": 507.0,
+    "mean_priority": 8.8,
+    "score": 503.0,
     "topic": "documentation request"
    }
   ]
@@ -88,7 +88,7 @@
    0.491,
    0.668
   ],
-  "auc_high_vs_rest": 0.571,
+  "auc_high_vs_rest": 0.572,
   "band_by_label": {
    "high": {
     "critical": 4,
@@ -165,7 +165,7 @@
    },
    "Request": {
     "mean_label_0_2": 1.305,
-    "mean_score": 0.878,
+    "mean_score": 0.829,
     "mean_urgency": 0.011,
     "n": 82,
     "share_high": 0.439
@@ -769,7 +769,7 @@
   "mean_score_by_label": {
    "high": 24.992,
    "low": 18.913,
-   "medium": 19.535
+   "medium": 19.504
   },
   "n": 300,
   "priority_vs_label": {
@@ -778,7 +778,7 @@
     0.491,
     0.668
    ],
-   "auc_high_vs_rest": 0.571,
+   "auc_high_vs_rest": 0.572,
    "band_accuracy_3class": 0.273,
    "band_by_label": {
     "high": {
@@ -862,7 +862,7 @@
     },
     "Request": {
      "mean_label_0_2": 1.305,
-     "mean_score": 0.878,
+     "mean_score": 0.829,
      "mean_urgency": 0.011,
      "n": 82,
      "share_high": 0.439
@@ -876,8 +876,8 @@
     },
     "n_entities": {
      "auc_high_vs_low": 0.54,
-     "auc_high_vs_rest": 0.528,
-     "spearman": 0.066
+     "auc_high_vs_rest": 0.529,
+     "spearman": 0.067
     },
     "nltk_only_priority": {
      "auc_high_vs_low": 0.58,
@@ -904,7 +904,7 @@
    "mean_score_by_label": {
     "high": 24.992,
     "low": 18.913,
-    "medium": 19.535
+    "medium": 19.504
    },
    "median_score_by_label": {
     "high": 29.0,
@@ -916,17 +916,17 @@
    "neutral_vader_share": 0.043,
    "spearman_frustration_only": 0.011,
    "spearman_perm_p": 0.034,
-   "spearman_score_vs_label": 0.12,
+   "spearman_score_vs_label": 0.121,
    "spearman_urgency_only": 0.128
   },
   "roc_auc": 0.581,
-  "spearman": 0.12,
+  "spearman": 0.121,
   "spearman_frustration_only": 0.011,
   "spearman_perm_p": 0.034,
-  "spearman_score_vs_label": 0.12,
+  "spearman_score_vs_label": 0.121,
   "spearman_urgency_only": 0.128
  },
- "generated_at": "2026-12-05T00:04:36Z",
+ "generated_at": "2026-12-05T00:05:03Z",
  "n_tickets": 300,
  "nltk": {
   "key_phrases": [
@@ -1117,7 +1117,7 @@
  "spacy": {
   "entity_counts": {
    "company": 1,
-   "date": 7,
+   "date": 6,
    "other": 1,
    "product": 176,
    "ticket_id": 1
