@@ -100,15 +100,16 @@
     {
       "topic": "performance issue",
       "keywords": [
-        "performance",
-        "slowness",
-        "latency",
-        "lag",
-        "timeout",
-        "slowdown",
         "bottleneck",
+        "delay",
+        "lag",
+        "latency",
+        "overload",
+        "performance",
         "response time",
-        "delay"
+        "slowdown",
+        "slowness",
+        "timeout"
       ]
     },
     {
@@ -173,7 +174,6 @@
         "camera",
         "computer",
         "device",
-        "firmware",
         "hardware",
         "headset",
         "keyboard",
@@ -213,8 +213,7 @@
       "keywords": [
         "feature",
         "enhancement",
-        "customization",
-        "upgrade"
+        "customization"
       ]
     },
     {
@@ -282,6 +281,7 @@
     "attempt",
     "attention",
     "audience",
+    "base",
     "business",
     "capability",
     "case",
@@ -293,6 +293,7 @@
     "company",
     "concern",
     "consultation",
+    "content",
     "context",
     "copy",
     "course",
@@ -317,6 +318,7 @@
     "example",
     "experience",
     "expert",
+    "facing",
     "feedback",
     "firm",
     "form",
@@ -371,6 +373,7 @@
     "part",
     "peak",
     "people",
+    "period",
     "place",
     "plan",
     "platform",
@@ -384,6 +387,7 @@
     "productivity",
     "professional",
     "progress",
+    "provider",
     "purpose",
     "query",
     "question",
@@ -410,6 +414,7 @@
     "satisfaction",
     "scan",
     "second",
+    "server",
     "service",
     "side",
     "sir",
@@ -423,11 +428,13 @@
     "staff",
     "step",
     "strategy",
+    "study",
     "success",
     "suggestion",
     "support",
     "system",
     "team",
+    "text",
     "thank",
     "thanks",
     "thing",
@@ -443,7 +450,9 @@
     "troubleshooting",
     "type",
     "update",
+    "usage",
     "user",
+    "variety",
     "version",
     "visibility",
     "way",

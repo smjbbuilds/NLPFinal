@@ -2,99 +2,99 @@
  "both": {
   "top_issues": [
    {
-    "count": 62,
-    "mean_priority": 32.7,
-    "score": 2030.0,
-    "topic": "hardware issue"
-   },
-   {
     "count": 46,
-    "mean_priority": 40.6,
-    "score": 1868.0,
+    "mean_priority": 40.4,
+    "score": 1860.0,
     "topic": "software bug"
    },
    {
-    "count": 66,
-    "mean_priority": 28.1,
-    "score": 1854.0,
+    "count": 64,
+    "mean_priority": 27.3,
+    "score": 1747.0,
     "topic": "security concern"
    },
    {
-    "count": 31,
-    "mean_priority": 51.9,
-    "score": 1610.0,
+    "count": 28,
+    "mean_priority": 51.8,
+    "score": 1449.0,
     "topic": "service outage"
    },
    {
-    "count": 34,
-    "mean_priority": 41.7,
-    "score": 1418.0,
+    "count": 31,
+    "mean_priority": 42.1,
+    "score": 1305.0,
     "topic": "data breach"
    },
    {
-    "count": 42,
-    "mean_priority": 32.7,
-    "score": 1373.0,
+    "count": 37,
+    "mean_priority": 33.2,
+    "score": 1230.0,
     "topic": "account access"
    },
    {
-    "count": 64,
-    "mean_priority": 20.1,
-    "score": 1289.0,
+    "count": 59,
+    "mean_priority": 18.2,
+    "score": 1076.0,
     "topic": "integration error"
    },
    {
-    "count": 61,
-    "mean_priority": 17.6,
-    "score": 1076.0,
+    "count": 36,
+    "mean_priority": 29.8,
+    "score": 1073.0,
+    "topic": "performance issue"
+   },
+   {
+    "count": 59,
+    "mean_priority": 17.0,
+    "score": 1003.0,
     "topic": "data analytics"
    },
    {
-    "count": 70,
-    "mean_priority": 13.7,
-    "score": 958.0,
+    "count": 71,
+    "mean_priority": 13.4,
+    "score": 954.0,
     "topic": "marketing campaign"
    },
    {
     "count": 28,
-    "mean_priority": 30.1,
-    "score": 844.0,
+    "mean_priority": 30.0,
+    "score": 840.0,
     "topic": "network issue"
    },
    {
-    "count": 34,
-    "mean_priority": 22.6,
-    "score": 768.0,
-    "topic": "performance issue"
+    "count": 31,
+    "mean_priority": 26.3,
+    "score": 816.0,
+    "topic": "hardware issue"
    },
    {
-    "count": 64,
-    "mean_priority": 10.9,
-    "score": 700.0,
+    "count": 57,
+    "mean_priority": 8.9,
+    "score": 507.0,
     "topic": "documentation request"
    }
   ]
  },
  "counts_by_band": {
   "critical": 8,
-  "high": 81,
+  "high": 80,
   "low": 147,
-  "medium": 64
+  "medium": 65
  },
  "evaluation": {
-  "auc": 0.576,
-  "auc_high_vs_low": 0.576,
+  "auc": 0.581,
+  "auc_high_vs_low": 0.581,
   "auc_high_vs_low_ci95": [
-   0.482,
-   0.663
+   0.491,
+   0.668
   ],
-  "auc_high_vs_rest": 0.569,
+  "auc_high_vs_rest": 0.571,
   "band_by_label": {
    "high": {
     "critical": 4,
-    "high": 37,
+    "high": 36,
     "low": 51,
-    "medium": 33
+    "medium": 34
    },
    "low": {
     "critical": 0,
@@ -151,21 +151,21 @@
    },
    "Incident": {
     "mean_label_0_2": 1.312,
-    "mean_score": 35.936,
+    "mean_score": 35.776,
     "mean_urgency": 0.47,
     "n": 125,
     "share_high": 0.464
    },
    "Problem": {
     "mean_label_0_2": 1.164,
-    "mean_score": 25.313,
+    "mean_score": 25.194,
     "mean_urgency": 0.318,
     "n": 67,
     "share_high": 0.343
    },
    "Request": {
     "mean_label_0_2": 1.305,
-    "mean_score": 0.927,
+    "mean_score": 0.878,
     "mean_urgency": 0.011,
     "n": 82,
     "share_high": 0.439
@@ -488,31 +488,29 @@
      "overlap_f1": 0.0
     },
     "ORG": {
-     "exact_f1": 0.667,
-     "overlap_f1": 0.667
+     "exact_f1": 0.791,
+     "overlap_f1": 0.791
     },
     "PERSON": {
-     "exact_f1": 0.9,
-     "overlap_f1": 0.933
+     "exact_f1": 0.915,
+     "overlap_f1": 0.949
     },
     "PRODUCT": {
-     "exact_f1": 0.364,
-     "overlap_f1": 0.455
+     "exact_f1": 0.875,
+     "overlap_f1": 0.938
     },
     "TICKET_ID": {
      "exact_f1": 0.0,
      "overlap_f1": 0.0
     },
     "micro": {
-     "exact_f1": 0.554,
-     "overlap_f1": 0.707
+     "exact_f1": 0.632,
+     "overlap_f1": 0.784
     }
    },
    "n_cases": 28,
    "n_gold_spans": 131,
-   "unscored_predictions_by_label": {
-    "WORK_OF_ART": 1
-   }
+   "unscored_predictions_by_label": {}
   },
   "expected_urgency_test_set": {
    "expected_counts": {
@@ -769,25 +767,25 @@
   },
   "labels_note": "weak, generator-assigned labels on synthetic data",
   "mean_score_by_label": {
-   "high": 25.088,
-   "low": 19.174,
-   "medium": 19.597
+   "high": 24.992,
+   "low": 18.913,
+   "medium": 19.535
   },
   "n": 300,
   "priority_vs_label": {
-   "auc_high_vs_low": 0.576,
+   "auc_high_vs_low": 0.581,
    "auc_high_vs_low_ci95": [
-    0.482,
-    0.663
+    0.491,
+    0.668
    ],
-   "auc_high_vs_rest": 0.569,
-   "band_accuracy_3class": 0.277,
+   "auc_high_vs_rest": 0.571,
+   "band_accuracy_3class": 0.273,
    "band_by_label": {
     "high": {
      "critical": 4,
-     "high": 37,
+     "high": 36,
      "low": 51,
-     "medium": 33
+     "medium": 34
     },
     "low": {
      "critical": 0,
@@ -804,9 +802,9 @@
    },
    "band_counts": {
     "critical": 8,
-    "high": 81,
+    "high": 80,
     "low": 147,
-    "medium": 64
+    "medium": 65
    },
    "baselines": {
     "majority_class": {
@@ -850,21 +848,21 @@
     },
     "Incident": {
      "mean_label_0_2": 1.312,
-     "mean_score": 35.936,
+     "mean_score": 35.776,
      "mean_urgency": 0.47,
      "n": 125,
      "share_high": 0.464
     },
     "Problem": {
      "mean_label_0_2": 1.164,
-     "mean_score": 25.313,
+     "mean_score": 25.194,
      "mean_urgency": 0.318,
      "n": 67,
      "share_high": 0.343
     },
     "Request": {
      "mean_label_0_2": 1.305,
-     "mean_score": 0.927,
+     "mean_score": 0.878,
      "mean_urgency": 0.011,
      "n": 82,
      "share_high": 0.439
@@ -877,9 +875,9 @@
      "spearman": 0.011
     },
     "n_entities": {
-     "auc_high_vs_low": 0.545,
-     "auc_high_vs_rest": 0.534,
-     "spearman": 0.073
+     "auc_high_vs_low": 0.54,
+     "auc_high_vs_rest": 0.528,
+     "spearman": 0.066
     },
     "nltk_only_priority": {
      "auc_high_vs_low": 0.58,
@@ -897,38 +895,38 @@
      "spearman": -0.007
     }
    },
-   "kappa_quadratic_band3_vs_label": 0.079,
+   "kappa_quadratic_band3_vs_label": 0.076,
    "label_counts": {
     "high": 125,
     "low": 46,
     "medium": 129
    },
    "mean_score_by_label": {
-    "high": 25.088,
-    "low": 19.174,
-    "medium": 19.597
+    "high": 24.992,
+    "low": 18.913,
+    "medium": 19.535
    },
    "median_score_by_label": {
-    "high": 30.0,
-    "low": 19.5,
+    "high": 29.0,
+    "low": 17.5,
     "medium": 12.0
    },
    "n": 300,
    "n_auc_high_vs_low": 171,
    "neutral_vader_share": 0.043,
    "spearman_frustration_only": 0.011,
-   "spearman_perm_p": 0.045,
-   "spearman_score_vs_label": 0.114,
+   "spearman_perm_p": 0.034,
+   "spearman_score_vs_label": 0.12,
    "spearman_urgency_only": 0.128
   },
-  "roc_auc": 0.576,
-  "spearman": 0.114,
+  "roc_auc": 0.581,
+  "spearman": 0.12,
   "spearman_frustration_only": 0.011,
-  "spearman_perm_p": 0.045,
-  "spearman_score_vs_label": 0.114,
+  "spearman_perm_p": 0.034,
+  "spearman_score_vs_label": 0.12,
   "spearman_urgency_only": 0.128
  },
- "generated_at": "2026-12-05T00:02:41Z",
+ "generated_at": "2026-12-05T00:04:36Z",
  "n_tickets": 300,
  "nltk": {
   "key_phrases": [
@@ -1118,12 +1116,10 @@
  },
  "spacy": {
   "entity_counts": {
-   "company": 26,
-   "date": 18,
-   "other": 5,
-   "person": 14,
-   "place": 8,
-   "product": 133,
+   "company": 1,
+   "date": 7,
+   "other": 1,
+   "product": 176,
    "ticket_id": 1
   },
   "top_entities": [
@@ -1169,11 +1165,6 @@
    },
    {
     "count": 3,
-    "group": "date",
-    "text": "19c"
-   },
-   {
-    "count": 3,
     "group": "product",
     "text": "Docker"
    },
@@ -1181,6 +1172,11 @@
     "count": 3,
     "group": "product",
     "text": "Kubernetes"
+   },
+   {
+    "count": 3,
+    "group": "product",
+    "text": "Malwarebytes"
    },
    {
     "count": 3,
@@ -1224,34 +1220,30 @@
    },
    {
     "count": 3,
-    "group": "company",
-    "text": "Users"
+    "group": "product",
+    "text": "WooCommerce"
    }
   ],
   "top_topics": [
    [
     "marketing campaign",
-    70
+    71
    ],
    [
     "security concern",
-    66
-   ],
-   [
-    "documentation request",
     64
-   ],
-   [
-    "integration error",
-    64
-   ],
-   [
-    "hardware issue",
-    62
    ],
    [
     "data analytics",
-    61
+    59
+   ],
+   [
+    "integration error",
+    59
+   ],
+   [
+    "documentation request",
+    57
    ],
    [
     "software bug",
@@ -1259,18 +1251,18 @@
    ],
    [
     "account access",
-    42
-   ],
-   [
-    "data breach",
-    34
+    37
    ],
    [
     "performance issue",
-    34
+    36
    ],
    [
-    "service outage",
+    "data breach",
+    31
+   ],
+   [
+    "hardware issue",
     31
    ],
    [
@@ -1278,16 +1270,20 @@
     28
    ],
    [
-    "project management",
-    22
+    "service outage",
+    28
    ],
    [
     "software installation",
-    18
+    13
+   ],
+   [
+    "billing issue",
+    12
    ],
    [
     "feature request",
-    16
+    12
    ]
   ]
  },

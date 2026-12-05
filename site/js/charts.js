@@ -256,10 +256,12 @@ export function renderInsights(root, summary, tickets) {
   // 2. top issues
   const issues = summary.both && summary.both.top_issues;
   if (isArr(issues)) {
-    const rows = issues.slice(0, 12).map((r) => (Array.isArray(r) ? { label: r[0], value: Number(r[1]) } : { label: r.topic || r.issue || r.label, value: Number(r.score ?? r.value ?? r.count) }));
+    // Bars show the ticket count (easy to read); order is the priority-weighted rank (count × mean priority).
+    const rows = issues.slice(0, 12).map((r) => (Array.isArray(r) ? { label: r[0], value: Number(r[1]) } : { label: r.topic || r.issue || r.label, value: Number(r.count ?? r.value ?? r.score) }));
     barChart(grid, rows, {
-      title: "Top issues", badge: "both", valueHeader: "Rank score (count × mean priority)", labelHeader: "Issue", color: "#009E73", format: (v) => fmtDefault(v),
-      caption: `Request topics (spaCy noun chunks) ranked by ticket count × mean priority score (NLTK + spaCy). ${datasetNote}`,
+      title: "Top issues", badge: "both", valueHeader: "Tickets", labelHeader: "Issue", color: "#009E73", format: (v) => fmtDefault(v), sort: false,
+      desc: issues.slice(0, 12).filter((r) => !Array.isArray(r)).map((r) => `${r.topic}: ${r.count} tickets, mean priority ${r.mean_priority}`).join("; "),
+      caption: `Bars = number of tickets with each request topic (spaCy noun chunks). Ordered by priority-weighted rank: ticket count × mean priority score (NLTK + spaCy), so urgent issues rise above merely common ones. ${datasetNote}`,
     });
   } else skipped(grid, "Top issues", "summary has no both.top_issues.");
 

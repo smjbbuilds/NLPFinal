@@ -317,6 +317,8 @@ def _topics(doc, ent_tokens: set[int]) -> list[str]:
     for chunk in doc.noun_chunks:
         words = []
         for t in chunk:
+            if "\n" in doc.text[min(t.idx, chunk.root.idx):max(t.idx, chunk.root.idx)]:
+                continue                                    # chunk runs across a line break (subject + greeting)
             if t.i in ent_tokens or t.is_stop or t.is_punct or t.like_num or t.pos_ not in ("NOUN", "PROPN", "VERB", "ADJ"):
                 continue
             if t.pos_ in ("VERB", "ADJ") and t.dep_ != "compound" and t.dep_ != "amod":

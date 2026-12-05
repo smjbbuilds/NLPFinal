@@ -79,6 +79,9 @@ ul.plain{margin:.2rem 0;padding-left:1.2rem}
 .result{margin-top:.6rem;background:var(--card);border-radius:6px}
 .result:not(:empty){border:1px solid var(--line);padding:.8rem}
 progress{width:100%;max-width:30rem;display:block;margin:.3rem 0}
+progress[hidden]{display:none}
+.back-to-list{display:none;margin:0 0 .5rem}
+@media (max-width:760px){.back-to-list{display:inline-block}}
 .site-footer{background:#14233a;color:#fff;padding:1rem 0;margin-top:2rem}
 .site-footer a{color:#fff}
 .site-footer p{margin:.2rem 0}

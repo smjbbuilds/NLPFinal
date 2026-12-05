@@ -162,6 +162,15 @@ function openDetail(id) {
     el("p", { class: "meta", text: t.id + " · " + t.queue + " · " + t.type + " · Dataset label: " + t.label_priority }),
   );
 
+  // Small screens: the detail sits below the queue, so jump to it and offer a way back.
+  const back = el("button", { type: "button", class: "back-to-list", text: "← Back to list" });
+  back.addEventListener("click", () => {
+    const item = $("queue").querySelector('button.item[data-id="' + CSS.escape(id) + '"]');
+    (item || $("queue")).scrollIntoView({ block: "center" });
+    if (item) item.focus();
+  });
+  d.prepend(back);
+
   d.append(block("spacy", "Message with entities", displacyFrame(t)));
 
   d.append(block("both", "Why this priority", bulletList(t.both.reasons, "No reasons recorded.")));
