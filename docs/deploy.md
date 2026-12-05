@@ -73,7 +73,7 @@ Run these on the production URL, and on a Deploy Preview URL when a PR changes t
 5. **Headers.** Check them with curl:
 
    ```bash
-   curl -sI https://<your-site>.netlify.app/pyodide/v314.0.8/pyodide.asm.wasm | grep -iE 'content-type|cache-control'
+   curl -sI https://<your-site>.netlify.app/pyodide/pyodide.asm.wasm | grep -iE 'content-type|cache-control'
    # expect: content-type: application/wasm
    #         cache-control: public, max-age=604800, must-revalidate
 
