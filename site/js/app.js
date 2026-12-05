@@ -52,6 +52,7 @@ async function init() {
   $("inbox-body").hidden = false;
   fillQueues();
   for (const id of ["f-search", "f-band", "f-queue", "f-group"]) $(id).addEventListener("input", renderQueue);
+  $("filters").addEventListener("submit", (e) => e.preventDefault());
   renderQueue();
   renderCharts(summary, tickets);
 }

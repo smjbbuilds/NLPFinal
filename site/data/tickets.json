@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-05T00:00:29Z",
+ "generated_at": "2026-12-05T00:02:41Z",
  "tickets": [
   {
    "body": "Dear Customer Support Team,\n\nI hope this message reaches you well. I am writing to request detailed information about the services provided by your agency. Specifically, I am interested in understanding the variety of services available, the pricing models, and any special packages or offers that might be applicable.\n\nAdditionally, I would appreciate it if you could send brochures, service contracts, and case studies highlighting your previous work and client success stories. This information will greatly help me in making an informed decision.",
@@ -20,11 +20,11 @@
      "exclamations": 0
     },
     "top_terms": [
-     "information",
-     "detailed",
      "services",
      "inquiry",
-     "offerings"
+     "offerings",
+     "reaches",
+     "specifically"
     ],
     "urgency": 0.0,
     "urgency_hits": [],
@@ -541,11 +541,11 @@
      "exclamations": 0
     },
     "top_terms": [
-     "guidance",
      "emr",
      "integration",
      "security",
-     "secure"
+     "secure",
+     "comprehensive"
     ],
     "urgency": 0.021,
     "urgency_hits": [],
@@ -623,10 +623,10 @@
     },
     "top_terms": [
      "persistent",
-     "problems",
      "devices",
      "device",
-     "connection"
+     "connection",
+     "connectivity"
     ],
     "urgency": 0.0,
     "urgency_hits": [],
@@ -788,10 +788,10 @@
     },
     "top_terms": [
      "camera",
-     "problems",
      "device",
      "appears",
-     "connectivity"
+     "connectivity",
+     "ongoing"
     ],
     "urgency": 0.493,
     "urgency_hits": [
@@ -1093,9 +1093,9 @@
     "top_terms": [
      "breach",
      "data",
-     "resolve",
      "security",
-     "incident"
+     "incident",
+     "reported"
     ],
     "urgency": 0.654,
     "urgency_hits": [
@@ -1304,10 +1304,10 @@
     },
     "top_terms": [
      "technical",
-     "problem",
      "marketing",
      "updates",
-     "experiencing"
+     "multiple",
+     "failures"
     ],
     "urgency": 0.679,
     "urgency_hits": [
@@ -1466,9 +1466,9 @@
     "top_terms": [
      "marketing",
      "campaigns",
-     "problems",
      "digital",
-     "data"
+     "data",
+     "compiling"
     ],
     "urgency": 0.0,
     "urgency_hits": [],
@@ -2039,11 +2039,11 @@
      "exclamations": 0
     },
     "top_terms": [
-     "guidance",
      "project",
      "upgrade",
-     "seeking",
-     "integration"
+     "integration",
+     "integrating",
+     "using"
     ],
     "urgency": 0.0,
     "urgency_hits": [],
@@ -2492,10 +2492,10 @@
     },
     "top_terms": [
      "security",
-     "information",
      "hospital",
-     "concern",
-     "suspected"
+     "suspected",
+     "malware",
+     "causing"
     ],
     "urgency": 0.66,
     "urgency_hits": [
@@ -2689,7 +2689,7 @@
      "platform",
      "downtime",
      "reported",
-     "experiencing"
+     "intermittent"
     ],
     "urgency": 0.669,
     "urgency_hits": [
@@ -2784,9 +2784,9 @@
     "top_terms": [
      "server",
      "performance",
-     "problem",
      "user",
-     "encountered"
+     "today",
+     "reported"
     ],
     "urgency": 0.282,
     "urgency_hits": [
@@ -2965,8 +2965,8 @@
      "security",
      "incident",
      "patient",
-     "information",
-     "exposure"
+     "exposure",
+     "involving"
     ],
     "urgency": 0.453,
     "urgency_hits": [
@@ -3042,10 +3042,10 @@
     },
     "top_terms": [
      "billing",
-     "information",
      "update",
      "inquiry",
-     "regarding"
+     "several",
+     "products"
     ],
     "urgency": 0.0,
     "urgency_hits": [],
@@ -3206,8 +3206,8 @@
      "mongodb",
      "integration",
      "alternatives",
-     "provide",
-     "comprehensive"
+     "comprehensive",
+     "options"
     ],
     "urgency": 0.0,
     "urgency_hits": [],
@@ -3278,7 +3278,7 @@
      "security",
      "medical",
      "measures",
-     "seeking"
+     "drafting"
     ],
     "urgency": 0.335,
     "urgency_hits": [
@@ -3358,7 +3358,7 @@
      "breach",
      "systems",
      "alert",
-     "potential"
+     "reported"
     ],
     "urgency": 0.688,
     "urgency_hits": [
@@ -3501,10 +3501,10 @@
     },
     "top_terms": [
      "campaigns",
-     "recent",
      "underperformance",
      "digital",
-     "discovered"
+     "discovered",
+     "bringing"
     ],
     "urgency": 0.226,
     "urgency_hits": [
@@ -3571,11 +3571,11 @@
      "exclamations": 0
     },
     "top_terms": [
-     "guidance",
      "furnish",
      "comprehensive",
      "documentation",
-     "optimizing"
+     "optimizing",
+     "investments"
     ],
     "urgency": 0.0,
     "urgency_hits": [],
@@ -3627,9 +3627,9 @@
     "top_terms": [
      "billing",
      "inquiry",
-     "regarding",
      "options",
-     "provide"
+     "comprehensive",
+     "plans"
     ],
     "urgency": 0.0,
     "urgency_hits": [],
@@ -3816,8 +3816,8 @@
      "brand",
      "requested",
      "offer",
-     "detailed",
-     "digital"
+     "digital",
+     "strategy"
     ],
     "urgency": 0.0,
     "urgency_hits": [],
@@ -3887,8 +3887,8 @@
      "security",
      "data",
      "access",
-     "concern",
-     "healthcare"
+     "healthcare",
+     "organization"
     ],
     "urgency": 0.665,
     "urgency_hits": [
@@ -4110,9 +4110,9 @@
     "top_terms": [
      "cassandra",
      "integration",
-     "seeking",
-     "guidance",
-     "integrating"
+     "integrating",
+     "rapidminer",
+     "advanced"
     ],
     "urgency": 0.0,
     "urgency_hits": [],
@@ -4340,8 +4340,8 @@
      "canon",
      "pixma",
      "inquiry",
-     "kindly",
-     "instructions"
+     "instructions",
+     "connecting"
     ],
     "urgency": 0.038,
     "urgency_hits": [],
@@ -4502,9 +4502,9 @@
     "top_terms": [
      "software",
      "enhancement",
-     "enhance",
      "improve",
-     "integration"
+     "integration",
+     "scalability"
     ],
     "urgency": 0.0,
     "urgency_hits": [],
@@ -4560,10 +4560,10 @@
     },
     "top_terms": [
      "investment",
-     "problem",
      "errors",
      "platform",
-     "optimization"
+     "optimization",
+     "system"
     ],
     "urgency": 0.379,
     "urgency_hits": [
@@ -4808,9 +4808,9 @@
     "top_terms": [
      "data",
      "medical",
-     "information",
      "healthcare",
-     "protection"
+     "protection",
+     "strategies"
     ],
     "urgency": 0.0,
     "urgency_hits": [],
@@ -4867,9 +4867,9 @@
     "top_terms": [
      "resources",
      "human",
-     "concern",
      "reports",
-     "incident"
+     "incident",
+     "affecting"
     ],
     "urgency": 0.379,
     "urgency_hits": [
@@ -5502,8 +5502,8 @@
      "data",
      "security",
      "report",
-     "concerns",
-     "healthcare"
+     "healthcare",
+     "organization"
     ],
     "urgency": 0.613,
     "urgency_hits": [
@@ -5645,9 +5645,9 @@
     "top_terms": [
      "network",
      "connectivity",
-     "problem",
      "restarting",
-     "notification"
+     "notification",
+     "users"
     ],
     "urgency": 0.553,
     "urgency_hits": [
@@ -5738,10 +5738,10 @@
     },
     "top_terms": [
      "inquiry",
-     "problem",
      "project",
      "management",
-     "saas"
+     "saas",
+     "facing"
     ],
     "urgency": 0.613,
     "urgency_hits": [
@@ -6085,11 +6085,11 @@
      "exclamations": 0
     },
     "top_terms": [
-     "problem",
      "dell",
      "monitor",
      "detected",
-     "ultrasharp"
+     "ultrasharp",
+     "showing"
     ],
     "urgency": 0.367,
     "urgency_hits": [
@@ -6164,9 +6164,9 @@
     "top_terms": [
      "saas",
      "platform",
-     "encountered",
      "sporadic",
-     "outages"
+     "outages",
+     "compatibility"
     ],
     "urgency": 0.545,
     "urgency_hits": [
@@ -6364,10 +6364,10 @@
     },
     "top_terms": [
      "setup",
-     "seeking",
-     "guidance",
      "configuring",
-     "php"
+     "php",
+     "data",
+     "analytics"
     ],
     "urgency": 0.0,
     "urgency_hits": [],
@@ -6524,10 +6524,10 @@
     },
     "top_terms": [
      "malwarebytes",
-     "guidance",
      "tools",
      "integration",
-     "comprehensive"
+     "comprehensive",
+     "integrating"
     ],
     "urgency": 0.0,
     "urgency_hits": [],
@@ -6814,10 +6814,10 @@
     },
     "top_terms": [
      "products",
-     "problems",
      "synchronizing",
      "multiple",
-     "daily"
+     "daily",
+     "basis"
     ],
     "urgency": 0.521,
     "urgency_hits": [
@@ -6961,11 +6961,11 @@
      "exclamations": 0
     },
     "top_terms": [
-     "problem",
      "switch",
      "system",
      "identified",
-     "potential"
+     "network",
+     "intrusion"
     ],
     "urgency": 0.01,
     "urgency_hits": [],
@@ -7038,8 +7038,8 @@
      "strategies",
      "digital",
      "marketing",
-     "provide",
-     "appreciate"
+     "offers",
+     "brand"
     ],
     "urgency": 0.0,
     "urgency_hits": [],
@@ -7455,11 +7455,11 @@
      "exclamations": 0
     },
     "top_terms": [
-     "problems",
      "devices",
      "multiple",
      "products",
-     "suddenly"
+     "suddenly",
+     "working"
     ],
     "urgency": 0.513,
     "urgency_hits": [
@@ -7609,7 +7609,7 @@
      "medical",
      "data",
      "security",
-     "recent"
+     "identified"
     ],
     "urgency": 0.61,
     "urgency_hits": [
@@ -7684,10 +7684,10 @@
     },
     "top_terms": [
      "security",
-     "information",
      "vulnerabilities",
      "healthcare",
-     "infrastructure"
+     "infrastructure",
+     "facing"
     ],
     "urgency": 0.284,
     "urgency_hits": [
@@ -7986,11 +7986,11 @@
      "exclamations": 0
     },
     "top_terms": [
-     "seeking",
      "revised",
      "digital",
      "marketing",
-     "approaches"
+     "approaches",
+     "boost"
     ],
     "urgency": 0.0,
     "urgency_hits": [],
@@ -8137,8 +8137,8 @@
      "provider",
      "network",
      "healthcare",
-     "encountered",
-     "possible"
+     "possible",
+     "data"
     ],
     "urgency": 0.509,
     "urgency_hits": [
@@ -8286,9 +8286,9 @@
     "top_terms": [
      "systems",
      "security",
-     "potential",
      "breach",
-     "medical"
+     "medical",
+     "data"
     ],
     "urgency": 0.587,
     "urgency_hits": [
@@ -8440,9 +8440,9 @@
     "top_terms": [
      "system",
      "crashes",
-     "problem",
      "ticket",
-     "reporting"
+     "reporting",
+     "incident"
     ],
     "urgency": 0.388,
     "urgency_hits": [
@@ -8526,7 +8526,7 @@
      "platform",
      "server",
      "report",
-     "problem"
+     "outages"
     ],
     "urgency": 0.573,
     "urgency_hits": [
@@ -8645,10 +8645,10 @@
     },
     "top_terms": [
      "campaigns",
-     "kindly",
      "draw",
      "attention",
-     "underperformance"
+     "underperformance",
+     "digital"
     ],
     "urgency": 0.226,
     "urgency_hits": [
@@ -8871,7 +8871,7 @@
      "analytics",
      "tools",
      "investment",
-     "provide"
+     "used"
     ],
     "urgency": 0.0,
     "urgency_hits": [],
@@ -9330,11 +9330,10 @@
      "exclamations": 0
     },
     "top_terms": [
-     "seeking",
-     "guidance",
      "optimizing",
      "tensorflow",
-     "investment"
+     "investment",
+     "strategies"
     ],
     "urgency": 0.0,
     "urgency_hits": [],
@@ -9456,9 +9455,9 @@
     "top_terms": [
      "marketing",
      "campaigns",
-     "problem",
      "achieving",
-     "expected"
+     "expected",
+     "engagement"
     ],
     "urgency": 0.0,
     "urgency_hits": [],
@@ -9519,10 +9518,10 @@
     },
     "top_terms": [
      "billing",
-     "information",
      "updating",
      "digital",
-     "products"
+     "products",
+     "tracking"
     ],
     "urgency": 0.0,
     "urgency_hits": [],
@@ -9590,11 +9589,11 @@
      "exclamations": 0
     },
     "top_terms": [
-     "potential",
      "data",
      "breach",
      "security",
-     "alert"
+     "alert",
+     "detected"
     ],
     "urgency": 0.66,
     "urgency_hits": [
@@ -9668,7 +9667,7 @@
      "saas",
      "integration",
      "documentation",
-     "detailed"
+     "integrating"
     ],
     "urgency": 0.0,
     "urgency_hits": [],
@@ -9797,8 +9796,8 @@
      "clickup",
      "inquiry",
      "integration",
-     "details",
-     "information"
+     "integrating",
+     "scalable"
     ],
     "urgency": 0.0,
     "urgency_hits": [],
@@ -10033,9 +10032,9 @@
     "top_terms": [
      "task",
      "load",
-     "problem",
      "durations",
-     "users"
+     "users",
+     "encountering"
     ],
     "urgency": 0.0,
     "urgency_hits": [],
@@ -10182,8 +10181,8 @@
      "data",
      "analytics",
      "tool",
-     "concern",
-     "regarding"
+     "efficiency",
+     "facing"
     ],
     "urgency": 0.042,
     "urgency_hits": [],
@@ -10334,7 +10333,7 @@
      "data",
      "security",
      "practices",
-     "information"
+     "securing"
     ],
     "urgency": 0.0,
     "urgency_hits": [],
@@ -10432,11 +10431,11 @@
      "exclamations": 0
     },
     "top_terms": [
-     "problem",
      "investment",
      "services",
      "outages",
-     "optimization"
+     "optimization",
+     "financial"
     ],
     "urgency": 0.733,
     "urgency_hits": [
@@ -10930,11 +10929,11 @@
      "exclamations": 0
     },
     "top_terms": [
-     "recent",
      "delays",
      "data",
      "processing",
-     "investment"
+     "investment",
+     "analytics"
     ],
     "urgency": 0.654,
     "urgency_hits": [
@@ -11026,10 +11025,10 @@
     },
     "top_terms": [
      "service",
-     "problem",
      "interruption",
      "facing",
-     "outage"
+     "outage",
+     "impacting"
     ],
     "urgency": 0.731,
     "urgency_hits": [
@@ -11170,8 +11169,8 @@
      "data",
      "analytics",
      "tools",
-     "problems",
-     "software"
+     "software",
+     "financial"
     ],
     "urgency": 0.005,
     "urgency_hits": [],
@@ -11286,7 +11285,7 @@
      "data",
      "offer",
      "analytics",
-     "information"
+     "inquire"
     ],
     "urgency": 0.0,
     "urgency_hits": [],
@@ -11360,8 +11359,8 @@
      "software",
      "malfunctions",
      "significant",
-     "problem",
-     "emerged"
+     "emerged",
+     "impacting"
     ],
     "urgency": 0.684,
     "urgency_hits": [
@@ -11459,10 +11458,10 @@
     },
     "top_terms": [
      "campaign",
-     "problem",
-     "recent",
      "drop",
-     "analytics"
+     "analytics",
+     "possibly",
+     "data"
     ],
     "urgency": 0.236,
     "urgency_hits": [
@@ -11531,9 +11530,9 @@
     "top_terms": [
      "project",
      "management",
-     "problem",
      "high",
-     "activity"
+     "activity",
+     "crashing"
     ],
     "urgency": 0.419,
     "urgency_hits": [
@@ -11584,7 +11583,7 @@
      "security",
      "solutions",
      "possible",
-     "provide"
+     "healthcare"
     ],
     "urgency": 0.0,
     "urgency_hits": [],
@@ -11791,7 +11790,7 @@
      "brand",
      "strategies",
      "growth",
-     "seeking"
+     "digital"
     ],
     "urgency": 0.0,
     "urgency_hits": [],
@@ -11857,10 +11856,10 @@
     },
     "top_terms": [
      "technical",
-     "problems",
      "marketing",
      "noticed",
-     "decline"
+     "decline",
+     "engagement"
     ],
     "urgency": 0.226,
     "urgency_hits": [
@@ -12130,8 +12129,7 @@
      "api",
      "integration",
      "management",
-     "features",
-     "provide"
+     "features"
     ],
     "urgency": 0.0,
     "urgency_hits": [],
@@ -12180,9 +12178,9 @@
     "top_terms": [
      "oscommerce",
      "api",
-     "problem",
      "integration",
-     "facing"
+     "facing",
+     "connectivity"
     ],
     "urgency": 0.066,
     "urgency_hits": [],
@@ -12227,9 +12225,9 @@
     "top_terms": [
      "avast",
      "query",
-     "seeking",
-     "advice",
-     "securing"
+     "securing",
+     "medical",
+     "data"
     ],
     "urgency": 0.0,
     "urgency_hits": [],
@@ -12818,8 +12816,8 @@
      "adjustments",
      "system",
      "workflow",
-     "look",
-     "soon"
+     "compatibility",
+     "clickup"
     ],
     "urgency": 0.509,
     "urgency_hits": [
@@ -12971,9 +12969,9 @@
     "top_terms": [
      "engagement",
      "marketing",
-     "seeking",
      "firm",
-     "observing"
+     "observing",
+     "notable"
     ],
     "urgency": 0.0,
     "urgency_hits": [],
@@ -13173,10 +13171,10 @@
     },
     "top_terms": [
      "downtime",
-     "problems",
      "went",
      "unforeseen",
-     "various"
+     "products",
+     "twitch"
     ],
     "urgency": 0.641,
     "urgency_hits": [
@@ -13542,8 +13540,8 @@
      "project",
      "data",
      "crashes",
-     "problem",
-     "export"
+     "export",
+     "leading"
     ],
     "urgency": 0.419,
     "urgency_hits": [
@@ -13747,7 +13745,7 @@
      "clients",
      "marketing",
      "facing",
-     "problems"
+     "spotify"
     ],
     "urgency": 0.379,
     "urgency_hits": [
@@ -13821,8 +13819,8 @@
      "project",
      "management",
      "integration",
-     "seeking",
-     "enhance"
+     "improve",
+     "collaboration"
     ],
     "urgency": 0.0,
     "urgency_hits": [],
@@ -13902,10 +13900,10 @@
     },
     "top_terms": [
      "service",
-     "problem",
      "interruptions",
      "facing",
-     "outages"
+     "outages",
+     "impact"
     ],
     "urgency": 0.692,
     "urgency_hits": [
@@ -13985,10 +13983,10 @@
     },
     "top_terms": [
      "software",
-     "concern",
      "integration",
      "financial",
-     "company"
+     "company",
+     "facing"
     ],
     "urgency": 0.571,
     "urgency_hits": [
@@ -14231,7 +14229,7 @@
      "data",
      "optimization",
      "facing",
-     "problems"
+     "investment"
     ],
     "urgency": 0.453,
     "urgency_hits": [
@@ -14384,8 +14382,8 @@
      "investment",
      "strategy",
      "optimization",
-     "provide",
-     "details"
+     "optimizing",
+     "strategies"
     ],
     "urgency": 0.025,
     "urgency_hits": [],
@@ -14442,7 +14440,7 @@
      "strategies",
      "query",
      "insights",
-     "seeking"
+     "boost"
     ],
     "urgency": 0.0,
     "urgency_hits": [],
@@ -14506,9 +14504,9 @@
     "top_terms": [
      "billing",
      "query",
-     "regarding",
      "inaccuracy",
-     "encountered"
+     "discrepancy",
+     "affecting"
     ],
     "urgency": 0.379,
     "urgency_hits": [
@@ -14684,11 +14682,11 @@
      "exclamations": 1
     },
     "top_terms": [
-     "information",
      "digital",
      "strategies",
      "brand",
-     "growth"
+     "growth",
+     "aid"
     ],
     "urgency": 0.025,
     "urgency_hits": [],
@@ -14746,7 +14744,7 @@
      "crashing",
      "peak",
      "usage",
-     "problem"
+     "unexpectedly"
     ],
     "urgency": 0.553,
     "urgency_hits": [
@@ -14987,7 +14985,7 @@
      "medical",
      "security",
      "systems",
-     "concern"
+     "incident"
     ],
     "urgency": 0.453,
     "urgency_hits": [
@@ -15132,8 +15130,8 @@
      "integration",
      "integrations",
      "api",
-     "provide",
-     "information"
+     "custom",
+     "keen"
     ],
     "urgency": 0.0,
     "urgency_hits": [],
@@ -15215,8 +15213,8 @@
      "service",
      "outage",
      "inquiry",
-     "currently",
-     "facing"
+     "facing",
+     "impacts"
     ],
     "urgency": 0.571,
     "urgency_hits": [
@@ -15305,8 +15303,8 @@
      "data",
      "synchronization",
      "analytics",
-     "concerns",
-     "regarding"
+     "procedure",
+     "encountering"
     ],
     "urgency": 0.0,
     "urgency_hits": [],
@@ -15371,7 +15369,7 @@
      "growth",
      "strategies",
      "inquiry",
-     "provide"
+     "drive"
     ],
     "urgency": 0.0,
     "urgency_hits": [],
@@ -15429,8 +15427,8 @@
      "data",
      "integration",
      "products",
-     "problems",
-     "involving"
+     "involving",
+     "financial"
     ],
     "urgency": 0.613,
     "urgency_hits": [
@@ -15590,9 +15588,9 @@
     "top_terms": [
      "software",
      "system",
-     "recent",
      "update",
-     "incompatibility"
+     "incompatibility",
+     "causing"
     ],
     "urgency": 0.226,
     "urgency_hits": [
@@ -15663,7 +15661,7 @@
      "analytics",
      "possible",
      "receive",
-     "guidance"
+     "optimizing"
     ],
     "urgency": 0.0,
     "urgency_hits": [],
@@ -15729,9 +15727,9 @@
     "top_terms": [
      "synchronization",
      "feature",
-     "concern",
      "task",
-     "tasks"
+     "tasks",
+     "saas"
     ],
     "urgency": 0.669,
     "urgency_hits": [
@@ -15934,7 +15932,7 @@
      "office",
      "sync",
      "slack",
-     "problem"
+     "updating"
     ],
     "urgency": 0.064,
     "urgency_hits": [],
@@ -16159,11 +16157,11 @@
      "exclamations": 0
     },
     "top_terms": [
-     "guidance",
      "medical",
      "data",
      "hospital",
-     "security"
+     "security",
+     "securing"
     ],
     "urgency": 0.0,
     "urgency_hits": [],
@@ -16403,8 +16401,8 @@
      "data",
      "breach",
      "security",
-     "due",
-     "potential"
+     "possible",
+     "affected"
     ],
     "urgency": 0.697,
     "urgency_hits": [
@@ -16879,8 +16877,8 @@
      "vagrant",
      "docker",
      "software",
-     "problems",
-     "financial"
+     "financial",
+     "firm"
     ],
     "urgency": 0.453,
     "urgency_hits": [
@@ -17038,10 +17036,10 @@
     },
     "top_terms": [
      "display",
-     "problem",
-     "problems",
      "monitor",
-     "currently"
+     "facing",
+     "saas",
+     "platform"
     ],
     "urgency": 0.453,
     "urgency_hits": [
@@ -17135,9 +17133,9 @@
     "top_terms": [
      "knime",
      "crashes",
-     "encountered",
      "unexpected",
-     "running"
+     "running",
+     "workflows"
     ],
     "urgency": 0.555,
     "urgency_hits": [
@@ -17296,7 +17294,7 @@
      "strategies",
      "dell",
      "ultrasharp",
-     "information"
+     "inquiry"
     ],
     "urgency": 0.0,
     "urgency_hits": [],
@@ -17375,9 +17373,9 @@
     "top_terms": [
      "campaign",
      "facing",
-     "problems",
      "missed",
-     "deadlines"
+     "deadlines",
+     "inadequate"
     ],
     "urgency": 0.5,
     "urgency_hits": [
@@ -17436,8 +17434,8 @@
      "software",
      "compatibility",
      "updates",
-     "concerns",
-     "facing"
+     "facing",
+     "challenges"
     ],
     "urgency": 0.24,
     "urgency_hits": [
@@ -17501,10 +17499,10 @@
     },
     "top_terms": [
      "billing",
-     "concerns",
      "system",
      "facing",
-     "unanticipated"
+     "unanticipated",
+     "inconsistencies"
     ],
     "urgency": 0.183,
     "urgency_hits": [
@@ -18251,10 +18249,10 @@
     },
     "top_terms": [
      "possible",
-     "provide",
-     "information",
      "integrating",
-     "xero"
+     "xero",
+     "project",
+     "management"
     ],
     "urgency": 0.0,
     "urgency_hits": [],
@@ -18314,7 +18312,7 @@
      "investment",
      "data",
      "analysis",
-     "seeking"
+     "inquire"
     ],
     "urgency": 0.0,
     "urgency_hits": [],
@@ -18380,7 +18378,6 @@
     "top_terms": [
      "charges",
      "account",
-     "encountered",
      "unexpected"
     ],
     "urgency": 0.049,
@@ -18428,7 +18425,7 @@
      "solutions",
      "data",
      "hospital",
-     "information"
+     "security"
     ],
     "urgency": 0.0,
     "urgency_hits": [],
@@ -18496,8 +18493,8 @@
      "data",
      "security",
      "system",
-     "concerns",
-     "regarding"
+     "hospital",
+     "facing"
     ],
     "urgency": 0.509,
     "urgency_hits": [
@@ -18575,7 +18572,7 @@
      "security",
      "solutions",
      "services",
-     "information"
+     "understand"
     ],
     "urgency": 0.0,
     "urgency_hits": [],
@@ -18719,9 +18716,9 @@
     "top_terms": [
      "billing",
      "discrepancies",
-     "currently",
      "investigating",
-     "across"
+     "several",
+     "saas"
     ],
     "urgency": 0.335,
     "urgency_hits": [
@@ -18800,8 +18797,8 @@
      "campaign",
      "performance",
      "metrics",
-     "concerns",
-     "regarding"
+     "marketing",
+     "firm"
     ],
     "urgency": 0.26,
     "urgency_hits": [
@@ -18870,7 +18867,7 @@
      "teams",
      "data",
      "analytics",
-     "problem"
+     "freezing"
     ],
     "urgency": 0.044,
     "urgency_hits": [],
@@ -19030,7 +19027,7 @@
      "analytics",
      "inquiry",
      "possible",
-     "provide"
+     "comprehensive"
     ],
     "urgency": 0.0,
     "urgency_hits": [],
@@ -19091,9 +19088,9 @@
     "top_terms": [
      "ads",
      "targeting",
-     "looking",
-     "problem",
-     "regarding"
+     "underperforming",
+     "social",
+     "media"
     ],
     "urgency": 0.0,
     "urgency_hits": [],
@@ -19155,11 +19152,11 @@
      "exclamations": 0
     },
     "top_terms": [
-     "interested",
      "optimizing",
      "campaigns",
-     "enhance",
-     "growth"
+     "growth",
+     "using",
+     "rapidminer"
     ],
     "urgency": 0.0,
     "urgency_hits": [],
@@ -19235,9 +19232,9 @@
     "top_terms": [
      "project",
      "management",
-     "seeking",
      "process",
-     "integrating"
+     "integrating",
+     "clickup"
     ],
     "urgency": 0.0,
     "urgency_hits": [],
@@ -19317,9 +19314,9 @@
     "top_terms": [
      "quickbooks",
      "connectivity",
-     "problem",
      "project",
-     "management"
+     "management",
+     "software"
     ],
     "urgency": 0.04,
     "urgency_hits": [],
@@ -19739,9 +19736,9 @@
     "top_terms": [
      "integration",
      "api",
-     "problems",
      "customers",
-     "facing"
+     "facing",
+     "challenges"
     ],
     "urgency": 0.053,
     "urgency_hits": [],
@@ -20356,8 +20353,8 @@
      "performance",
      "degradation",
      "server",
-     "greatly",
-     "reporting"
+     "reporting",
+     "critical"
     ],
     "urgency": 0.682,
     "urgency_hits": [
@@ -20442,8 +20439,8 @@
      "digital",
      "marketing",
      "campaigns",
-     "concerns",
-     "regarding"
+     "campaign",
+     "performance"
     ],
     "urgency": 0.226,
     "urgency_hits": [
@@ -20522,9 +20519,9 @@
     "top_terms": [
      "project",
      "dashboards",
-     "concern",
      "performance",
-     "noticing"
+     "noticing",
+     "delays"
     ],
     "urgency": 0.628,
     "urgency_hits": [
@@ -20728,9 +20725,9 @@
     "top_terms": [
      "system",
      "updates",
-     "problem",
-     "encountered",
-     "connectivity"
+     "connectivity",
+     "software",
+     "malfunctions"
     ],
     "urgency": 0.375,
     "urgency_hits": [
@@ -20785,7 +20782,7 @@
      "analytics",
      "tools",
      "updates",
-     "problem"
+     "integration"
     ],
     "urgency": 0.509,
     "urgency_hits": [
@@ -20861,10 +20858,10 @@
     },
     "top_terms": [
      "marketing",
-     "encountered",
      "service",
      "interruptions",
-     "outage"
+     "outage",
+     "network"
     ],
     "urgency": 0.641,
     "urgency_hits": [
@@ -20976,10 +20973,10 @@
     },
     "top_terms": [
      "security",
-     "recent",
      "breach",
      "notice",
-     "concerning"
+     "concerning",
+     "identified"
     ],
     "urgency": 0.509,
     "urgency_hits": [
@@ -21137,11 +21134,11 @@
      "exclamations": 0
     },
     "top_terms": [
-     "problem",
      "project",
      "dashboard",
      "load",
-     "speed"
+     "speed",
+     "customers"
     ],
     "urgency": 0.06,
     "urgency_hits": [],
@@ -21197,7 +21194,7 @@
      "software",
      "security",
      "data",
-     "may"
+     "sensitive"
     ],
     "urgency": 0.686,
     "urgency_hits": [
@@ -21281,7 +21278,7 @@
      "marketing",
      "enhancing",
      "monday",
-     "efforts"
+     "optimizing"
     ],
     "urgency": 0.0,
     "urgency_hits": [],
@@ -21619,7 +21616,7 @@
      "loading",
      "project",
      "dashboard",
-     "problems"
+     "users"
     ],
     "urgency": 0.042,
     "urgency_hits": [],
@@ -21675,8 +21672,8 @@
      "data",
      "investment",
      "integration",
-     "enhance",
-     "analytics"
+     "analytics",
+     "features"
     ],
     "urgency": 0.0,
     "urgency_hits": [],
@@ -21989,7 +21986,7 @@
      "medical",
      "data",
      "postgresql",
-     "information"
+     "environment"
     ],
     "urgency": 0.0,
     "urgency_hits": [],
@@ -22060,7 +22057,7 @@
      "growth",
      "digital",
      "strategies",
-     "information"
+     "products"
     ],
     "urgency": 0.0,
     "urgency_hits": [],
@@ -22117,11 +22114,11 @@
      "exclamations": 0
     },
     "top_terms": [
-     "problem",
      "unreliable",
      "digital",
      "engagement",
-     "statistics"
+     "statistics",
+     "platforms"
     ],
     "urgency": 0.0,
     "urgency_hits": [],
@@ -22400,10 +22397,10 @@
     },
     "top_terms": [
      "security",
-     "concern",
      "medical",
      "data",
-     "access"
+     "access",
+     "requiring"
     ],
     "urgency": 0.0,
     "urgency_hits": [],
@@ -22654,10 +22651,10 @@
     },
     "top_terms": [
      "integration",
-     "information",
      "zapier",
      "project",
-     "management"
+     "management",
+     "inquiring"
     ],
     "urgency": 0.0,
     "urgency_hits": [],
@@ -22818,8 +22815,8 @@
      "patient",
      "billing",
      "system",
-     "look",
-     "recently"
+     "identified",
+     "inconsistencies"
     ],
     "urgency": 0.335,
     "urgency_hits": [

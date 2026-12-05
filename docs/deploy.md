@@ -54,7 +54,7 @@ The fallback behaviour is set by the build script (`scripts/build.py`, owned by 
 | `command = "python scripts/build.py"` | `netlify.toml` `[build]` | Netlify runs this in Bash after `pip install -r requirements.txt`. https://docs.netlify.com/build/configure-builds/file-based-configuration/ |
 | `publish = "site"` | `netlify.toml` `[build]` | The folder that gets deployed. |
 | `PYTHON_VERSION = "3.12"` | `netlify.toml` `[build.environment]` | Netlify only documents the default as "3.x". Pinning it keeps spaCy and NLTK wheels available. https://docs.netlify.com/build/configure-builds/manage-dependencies/ |
-| `/pyodide/*`, `/nltk_data/*`: `immutable`, one year | `[[headers]]` | Versioned paths (`v314.0.8`). A new version means a new URL. https://docs.netlify.com/build/caching/caching-overview/ |
+| `/pyodide/*`, `/nltk_data/*`: 7 days, `must-revalidate` | `[[headers]]` | Big files (about 15 MB) are cached by the browser. The paths are not versioned, so we revalidate weekly instead of marking them `immutable`. https://docs.netlify.com/build/caching/caching-overview/ |
 | `*.wasm`: `application/wasm` | `[[headers]]` | Needed for WebAssembly streaming compilation. |
 | `*.mjs`: JavaScript MIME; `*.whl`: zip | `[[headers]]` | Pyodide loads ES modules in a module worker. |
 | `/data/*`: `max-age=0, must-revalidate` | `[[headers]]` | Regenerated each deploy, so visitors always revalidate. |
@@ -75,7 +75,7 @@ Run these on the production URL, and on a Deploy Preview URL when a PR changes t
    ```bash
    curl -sI https://<your-site>.netlify.app/pyodide/v314.0.8/pyodide.asm.wasm | grep -iE 'content-type|cache-control'
    # expect: content-type: application/wasm
-   #         cache-control: public, max-age=31536000, immutable
+   #         cache-control: public, max-age=604800, must-revalidate
 
    curl -sI https://<your-site>.netlify.app/data/tickets.json | grep -i cache-control
    # expect: cache-control: public, max-age=0, must-revalidate

@@ -43,17 +43,18 @@
 # Pyodide runtime (self-hosted, same origin). The path contains the version
 # (v314.0.8), so a changed version gets a new URL. Safe to cache for a year.
 # Caching overview: https://docs.netlify.com/build/caching/caching-overview/
+# The folder is NOT versioned (site/pyodide/ holds 314.0.8), so we cache for 7 days and
+# revalidate instead of "immutable": an upgrade then reaches visitors within a week (ETag -> 304).
 [[headers]]
   for = "/pyodide/*"
   [headers.values]
-    Cache-Control = "public, max-age=31536000, immutable"
+    Cache-Control = "public, max-age=604800, must-revalidate"
 
-# Self-hosted NLTK data zips. Same idea as /pyodide/*: bump the folder name
-# (e.g. /nltk_data/v2/) if the contents ever change.
+# Self-hosted NLTK data zips. Same policy as /pyodide/*: unversioned path, so revalidate weekly.
 [[headers]]
   for = "/nltk_data/*"
   [headers.values]
-    Cache-Control = "public, max-age=31536000, immutable"
+    Cache-Control = "public, max-age=604800, must-revalidate"
 
 # WebAssembly must be served as application/wasm, or streaming compilation fails.
 # MIME types: https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/MIME_types

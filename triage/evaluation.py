@@ -292,6 +292,42 @@ def label_learnability_probe(sample_tickets, dev_path=DEV_CSV):
     return out
 
 
+def label_learnability_cv(sample_tickets, dev_path=DEV_CSV, k=5, seed=1):
+    """k-fold cross-validated Naive Bayes over sample + dev (diagnostic of label/text dependence
+    only; nothing is tuned on it). Returns ranking metrics of the out-of-fold high-vs-low log-odds."""
+    from .text import clean_email
+
+    rows = [((t.get("subject") or "") + "\n\n" + (t.get("body") or ""), t["label_priority"])
+            for t in sample_tickets if t.get("label_priority") in ORD]
+    if Path(dev_path).exists():
+        with open(dev_path, newline="", encoding="utf-8") as fh:
+            rows += [((r["subject"] or "") + "\n\n" + (r["body"] or ""), r["priority"])
+                     for r in csv.DictReader(fh) if r["priority"] in ORD]
+    random.Random(seed).shuffle(rows)
+    toks = [_nb_tokens(clean_email(t)) for t, _ in rows]
+    scores = [0.0] * len(rows)
+    for f in range(k):
+        cnt = {lab: Counter() for lab in LABELS}
+        docs = Counter()
+        for i, (_, lab) in enumerate(rows):
+            if i % k != f:
+                cnt[lab].update(toks[i])
+                docs[lab] += 1
+        V = len(set().union(*cnt.values())) or 1
+        tot = {lab: sum(cnt[lab].values()) for lab in LABELS}
+
+        def lp(lab, ts):
+            return math.log(docs[lab] + 1) + sum(math.log((cnt[lab][w] + 1) / (tot[lab] + V)) for w in ts)
+
+        for i in range(len(rows)):
+            if i % k == f:
+                scores[i] = lp("high", toks[i]) - lp("low", toks[i])
+    out = _ranking_block(scores, [ORD[lab] for _, lab in rows])
+    out["n"] = len(rows)
+    out["method"] = "%d-fold CV multinomial Naive Bayes (add-one), sample + dev rows, seed %d" % (k, seed)
+    return out
+
+
 def dev_slice_check(lexicon, sia=None, dev_path=DEV_CSV):
     """NLTK-only priority on the dev slice (where the lexicon was tuned) - for comparison."""
     from .scoring import priority, score_text
@@ -520,11 +556,17 @@ def compute_evaluation(tickets, nlp=None, lexicon=None, include_dev=True):
     for k in ("spearman_score_vs_label", "spearman_perm_p", "auc_high_vs_low", "auc_high_vs_low_ci95", "auc_high_vs_rest",
               "mean_score_by_label", "band_by_label", "baselines", "spearman_frustration_only", "spearman_urgency_only", "by_type"):
         out[k] = pv[k]
+    # short aliases read by site/js/charts.js for the score-vs-label caption
+    out["spearman"] = pv["spearman_score_vs_label"]
+    out["auc"] = pv["auc_high_vs_low"]
+    out["roc_auc"] = pv["auc_high_vs_low"]
+    out["labels_note"] = "weak, generator-assigned labels on synthetic data"
     sia = None
     if include_dev:
         try:
             sia = make_sia()
             out["label_learnability_nb"] = label_learnability_probe(tickets)
+            out["label_learnability_cv"] = label_learnability_cv(tickets)
             out["dev_slice_nltk_only"] = dev_slice_check(lexicon, sia)
         except Exception as exc:  # noqa: BLE001 - diagnostics must not break the build
             out["dev_slice_error"] = repr(exc)

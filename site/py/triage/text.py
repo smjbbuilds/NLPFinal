@@ -13,7 +13,12 @@ EMAIL_STOPWORDS = frozenset(
     "hi hello hey dear thanks thank thx regards best cheers please team kind sincerely sent "
     "iphone re fw fwd customer support agency would could like also well need needs "
     "require required issue issues request writing write reaching reach contact hope "
-    "message assist assistance help know let us get got one two".split()
+    "message assist assistance help know let us get got one two "
+    "appreciate appreciated appreciation greatly kindly provide provided providing information details "
+    "detailed look looking forward hearing back soon promptly prompt response respond matter might may "
+    "despite efforts resolve resolved recent recently regarding concerns experiencing time further "
+    "additional guidance advice due problem problems various across particularly informed closely "
+    "currently seeking interested enhance still resolving encountered additionally concern potential".split()
 )
 
 _QUOTE_HEADER = re.compile(

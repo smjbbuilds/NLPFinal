@@ -82,9 +82,853 @@
   "medium": 64
  },
  "evaluation": {
-  "available": false
+  "auc": 0.576,
+  "auc_high_vs_low": 0.576,
+  "auc_high_vs_low_ci95": [
+   0.482,
+   0.663
+  ],
+  "auc_high_vs_rest": 0.569,
+  "band_by_label": {
+   "high": {
+    "critical": 4,
+    "high": 37,
+    "low": 51,
+    "medium": 33
+   },
+   "low": {
+    "critical": 0,
+    "high": 11,
+    "low": 23,
+    "medium": 12
+   },
+   "medium": {
+    "critical": 4,
+    "high": 33,
+    "low": 73,
+    "medium": 19
+   }
+  },
+  "baselines": {
+   "majority_class": {
+    "accuracy": 0.43,
+    "label": "medium"
+   },
+   "random": {
+    "auc_high_vs_low": 0.5,
+    "auc_high_vs_rest": 0.5,
+    "spearman": 0.0
+   },
+   "rule_subject_contains_urgent": {
+    "auc_high_vs_low": 0.516,
+    "auc_high_vs_rest": 0.505,
+    "flagged_by_label": {
+     "high": 4,
+     "medium": 4
+    },
+    "n_flagged": 8,
+    "spearman": 0.05
+   },
+   "rule_subject_or_body_contains_urgent": {
+    "auc_high_vs_low": 0.515,
+    "auc_high_vs_rest": 0.508,
+    "flagged_by_label": {
+     "high": 12,
+     "low": 3,
+     "medium": 11
+    },
+    "n_flagged": 26,
+    "spearman": 0.035
+   }
+  },
+  "by_type": {
+   "Change": {
+    "mean_label_0_2": 1.154,
+    "mean_score": 10.846,
+    "mean_urgency": 0.155,
+    "n": 26,
+    "share_high": 0.308
+   },
+   "Incident": {
+    "mean_label_0_2": 1.312,
+    "mean_score": 35.936,
+    "mean_urgency": 0.47,
+    "n": 125,
+    "share_high": 0.464
+   },
+   "Problem": {
+    "mean_label_0_2": 1.164,
+    "mean_score": 25.313,
+    "mean_urgency": 0.318,
+    "n": 67,
+    "share_high": 0.343
+   },
+   "Request": {
+    "mean_label_0_2": 1.305,
+    "mean_score": 0.927,
+    "mean_urgency": 0.011,
+    "n": 82,
+    "share_high": 0.439
+   }
+  },
+  "caveats": [
+   "Priority labels are generator-assigned weak labels on synthetic, formulaic emails; they are not human judgements of the text.",
+   "The urgency lexicon and weights were tuned on data/dev_tickets.csv (seed 43, n=100), disjoint from the 300-row evaluation sample.",
+   "The entity test set (28 cases) is NOT fully held out: the spaCy ruler was adjusted after seeing results on it (TICKET_ID/ORDER_ID/MONEY conventions), and its product names are in data/products.json, so ruler-label scores are optimistic.",
+   "expected_urgency on the 28 test cases is one author's judgement (n=28: 10/9/9); intervals are wide.",
+   "VADER was validated on social media, editorials and review snippets, not support emails (Hutto & Gilbert 2014).",
+   "The ordinal labels have only 3 levels with many ties; AUC/Spearman use average ranks for ties."
+  ],
+  "dev_slice_nltk_only": {
+   "auc_high_vs_low": 0.498,
+   "auc_high_vs_rest": 0.52,
+   "label_counts": {
+    "high": 57,
+    "low": 16,
+    "medium": 27
+   },
+   "n": 100,
+   "note": "NLTK-only score (no spaCy boosts); the lexicon/weights were tuned on these rows.",
+   "spearman": 0.027
+  },
+  "entities_test_set": {
+   "clean_email_changed_cases": [],
+   "errors": {
+    "false_negatives": [
+     {
+      "id": "E02",
+      "label": "ORG",
+      "text": "Northwind Traders"
+     },
+     {
+      "id": "E03",
+      "label": "ORG",
+      "text": "Globex Consulting"
+     },
+     {
+      "id": "E04",
+      "label": "ORG",
+      "text": "Bluebird Design Studio"
+     },
+     {
+      "id": "E11",
+      "label": "ORG",
+      "text": "Tailspin Toys"
+     },
+     {
+      "id": "E12",
+      "label": "ORG",
+      "text": "Wingtip Creative"
+     },
+     {
+      "id": "E15",
+      "label": "DATE",
+      "text": "today"
+     },
+     {
+      "id": "E18",
+      "label": "PERSON",
+      "text": "Mr. Douglas Reyes"
+     },
+     {
+      "id": "E21",
+      "label": "ORG",
+      "text": "Greenfield Realty"
+     },
+     {
+      "id": "E24",
+      "label": "DATE",
+      "text": "Friday at 10am"
+     },
+     {
+      "id": "E24",
+      "label": "DATE",
+      "text": "Thursday noon"
+     },
+     {
+      "id": "E26",
+      "label": "ORG",
+      "text": "Riverbend Cafe"
+     }
+    ],
+    "false_positives": [
+     {
+      "id": "E01",
+      "label": "DATE",
+      "text": "this morning"
+     },
+     {
+      "id": "E02",
+      "label": "DATE",
+      "text": "this month"
+     },
+     {
+      "id": "E05",
+      "label": "DATE",
+      "text": "this month"
+     },
+     {
+      "id": "E06",
+      "label": "DATE",
+      "text": "a whole week"
+     },
+     {
+      "id": "E07",
+      "label": "DATE",
+      "text": "9am"
+     },
+     {
+      "id": "E11",
+      "label": "PERSON",
+      "text": "Tailspin Toys"
+     },
+     {
+      "id": "E15",
+      "label": "DATE",
+      "text": "5pm today"
+     },
+     {
+      "id": "E15",
+      "label": "ORG",
+      "text": "Operations"
+     },
+     {
+      "id": "E18",
+      "label": "PERSON",
+      "text": "Douglas Reyes"
+     },
+     {
+      "id": "E18",
+      "label": "DATE",
+      "text": "annual"
+     },
+     {
+      "id": "E18",
+      "label": "DATE",
+      "text": "today"
+     },
+     {
+      "id": "E20",
+      "label": "PERSON",
+      "text": "SERIOUSLY"
+     },
+     {
+      "id": "E21",
+      "label": "PERSON",
+      "text": "Greenfield Realty"
+     },
+     {
+      "id": "E23",
+      "label": "DATE",
+      "text": "this week"
+     },
+     {
+      "id": "E24",
+      "label": "DATE",
+      "text": "Friday"
+     },
+     {
+      "id": "E24",
+      "label": "DATE",
+      "text": "10am"
+     },
+     {
+      "id": "E24",
+      "label": "DATE",
+      "text": "Thursday"
+     },
+     {
+      "id": "E24",
+      "label": "DATE",
+      "text": "noon"
+     }
+    ]
+   },
+   "full_pipeline": {
+    "DATE": {
+     "exact": {
+      "f1": 0.733,
+      "p": 0.629,
+      "r": 0.88,
+      "tp": 22
+     },
+     "n_gold": 25,
+     "n_pred": 35,
+     "overlap": {
+      "f1": 0.833,
+      "p": 0.714,
+      "r": 1.0,
+      "tp": 25
+     }
+    },
+    "MONEY": {
+     "exact": {
+      "f1": 1.0,
+      "p": 1.0,
+      "r": 1.0,
+      "tp": 15
+     },
+     "n_gold": 15,
+     "n_pred": 15,
+     "overlap": {
+      "f1": 1.0,
+      "p": 1.0,
+      "r": 1.0,
+      "tp": 15
+     }
+    },
+    "ORDER_ID": {
+     "exact": {
+      "f1": 1.0,
+      "p": 1.0,
+      "r": 1.0,
+      "tp": 9
+     },
+     "n_gold": 9,
+     "n_pred": 9,
+     "overlap": {
+      "f1": 1.0,
+      "p": 1.0,
+      "r": 1.0,
+      "tp": 9
+     }
+    },
+    "ORG": {
+     "exact": {
+      "f1": 0.81,
+      "p": 0.944,
+      "r": 0.708,
+      "tp": 17
+     },
+     "n_gold": 24,
+     "n_pred": 18,
+     "overlap": {
+      "f1": 0.81,
+      "p": 0.944,
+      "r": 0.708,
+      "tp": 17
+     }
+    },
+    "PERSON": {
+     "exact": {
+      "f1": 0.915,
+      "p": 0.871,
+      "r": 0.964,
+      "tp": 27
+     },
+     "n_gold": 28,
+     "n_pred": 31,
+     "overlap": {
+      "f1": 0.949,
+      "p": 0.903,
+      "r": 1.0,
+      "tp": 28
+     }
+    },
+    "PRODUCT": {
+     "exact": {
+      "f1": 1.0,
+      "p": 1.0,
+      "r": 1.0,
+      "tp": 17
+     },
+     "n_gold": 17,
+     "n_pred": 17,
+     "overlap": {
+      "f1": 1.0,
+      "p": 1.0,
+      "r": 1.0,
+      "tp": 17
+     }
+    },
+    "TICKET_ID": {
+     "exact": {
+      "f1": 1.0,
+      "p": 1.0,
+      "r": 1.0,
+      "tp": 13
+     },
+     "n_gold": 13,
+     "n_pred": 13,
+     "overlap": {
+      "f1": 1.0,
+      "p": 1.0,
+      "r": 1.0,
+      "tp": 13
+     }
+    },
+    "micro": {
+     "exact": {
+      "f1": 0.892,
+      "p": 0.87,
+      "r": 0.916,
+      "tp": 120
+     },
+     "n_gold": 131,
+     "n_pred": 138,
+     "overlap": {
+      "f1": 0.922,
+      "p": 0.899,
+      "r": 0.947,
+      "tp": 124
+     }
+    }
+   },
+   "model_only_no_ruler": {
+    "DATE": {
+     "exact_f1": 0.656,
+     "overlap_f1": 0.754
+    },
+    "MONEY": {
+     "exact_f1": 0.061,
+     "overlap_f1": 0.909
+    },
+    "ORDER_ID": {
+     "exact_f1": 0.0,
+     "overlap_f1": 0.0
+    },
+    "ORG": {
+     "exact_f1": 0.667,
+     "overlap_f1": 0.667
+    },
+    "PERSON": {
+     "exact_f1": 0.9,
+     "overlap_f1": 0.933
+    },
+    "PRODUCT": {
+     "exact_f1": 0.364,
+     "overlap_f1": 0.455
+    },
+    "TICKET_ID": {
+     "exact_f1": 0.0,
+     "overlap_f1": 0.0
+    },
+    "micro": {
+     "exact_f1": 0.554,
+     "overlap_f1": 0.707
+    }
+   },
+   "n_cases": 28,
+   "n_gold_spans": 131,
+   "unscored_predictions_by_label": {
+    "WORK_OF_ART": 1
+   }
+  },
+  "expected_urgency_test_set": {
+   "expected_counts": {
+    "high": 10,
+    "low": 9,
+    "medium": 9
+   },
+   "n": 28,
+   "nltk_only": {
+    "auc_high_vs_low": 0.967,
+    "auc_high_vs_rest": 0.967,
+    "band_accuracy_3class": 0.643,
+    "expected_by_band3": {
+     "high": {
+      "high": 7,
+      "low": 0,
+      "medium": 3
+     },
+     "low": {
+      "high": 0,
+      "low": 7,
+      "medium": 2
+     },
+     "medium": {
+      "high": 0,
+      "low": 5,
+      "medium": 4
+     }
+    },
+    "kappa_quadratic": 0.739,
+    "mean_score_by_expected": {
+     "high": 49.3,
+     "low": 7.333,
+     "medium": 12.444
+    },
+    "spearman": 0.76
+   },
+   "nltk_plus_spacy": {
+    "auc_high_vs_low": 0.994,
+    "auc_high_vs_rest": 0.978,
+    "band_accuracy_3class": 0.679,
+    "band_accuracy_wilson95": [
+     0.493,
+     0.821
+    ],
+    "expected_by_band3": {
+     "high": {
+      "high": 8,
+      "low": 0,
+      "medium": 2
+     },
+     "low": {
+      "high": 0,
+      "low": 7,
+      "medium": 2
+     },
+     "medium": {
+      "high": 1,
+      "low": 4,
+      "medium": 4
+     }
+    },
+    "kappa_quadratic": 0.77,
+    "mean_score_by_expected": {
+     "high": 58.3,
+     "low": 12.222,
+     "medium": 23.444
+    },
+    "spearman": 0.838
+   },
+   "per_case": [
+    {
+     "band": "high",
+     "expected": "high",
+     "id": "E01",
+     "score": 59
+    },
+    {
+     "band": "low",
+     "expected": "low",
+     "id": "E02",
+     "score": 14
+    },
+    {
+     "band": "critical",
+     "expected": "high",
+     "id": "E03",
+     "score": 76
+    },
+    {
+     "band": "low",
+     "expected": "low",
+     "id": "E04",
+     "score": 4
+    },
+    {
+     "band": "medium",
+     "expected": "medium",
+     "id": "E05",
+     "score": 36
+    },
+    {
+     "band": "low",
+     "expected": "medium",
+     "id": "E06",
+     "score": 7
+    },
+    {
+     "band": "critical",
+     "expected": "high",
+     "id": "E07",
+     "score": 62
+    },
+    {
+     "band": "low",
+     "expected": "low",
+     "id": "E08",
+     "score": 2
+    },
+    {
+     "band": "high",
+     "expected": "high",
+     "id": "E09",
+     "score": 44
+    },
+    {
+     "band": "medium",
+     "expected": "medium",
+     "id": "E10",
+     "score": 26
+    },
+    {
+     "band": "critical",
+     "expected": "high",
+     "id": "E11",
+     "score": 69
+    },
+    {
+     "band": "low",
+     "expected": "low",
+     "id": "E12",
+     "score": 4
+    },
+    {
+     "band": "medium",
+     "expected": "medium",
+     "id": "E13",
+     "score": 18
+    },
+    {
+     "band": "medium",
+     "expected": "medium",
+     "id": "E14",
+     "score": 33
+    },
+    {
+     "band": "high",
+     "expected": "high",
+     "id": "E15",
+     "score": 54
+    },
+    {
+     "band": "low",
+     "expected": "low",
+     "id": "E16",
+     "score": 1
+    },
+    {
+     "band": "low",
+     "expected": "medium",
+     "id": "E17",
+     "score": 15
+    },
+    {
+     "band": "medium",
+     "expected": "high",
+     "id": "E18",
+     "score": 37
+    },
+    {
+     "band": "low",
+     "expected": "low",
+     "id": "E19",
+     "score": 11
+    },
+    {
+     "band": "critical",
+     "expected": "high",
+     "id": "E20",
+     "score": 82
+    },
+    {
+     "band": "low",
+     "expected": "medium",
+     "id": "E21",
+     "score": 15
+    },
+    {
+     "band": "low",
+     "expected": "low",
+     "id": "E22",
+     "score": 6
+    },
+    {
+     "band": "high",
+     "expected": "medium",
+     "id": "E23",
+     "score": 46
+    },
+    {
+     "band": "medium",
+     "expected": "high",
+     "id": "E24",
+     "score": 36
+    },
+    {
+     "band": "medium",
+     "expected": "low",
+     "id": "E25",
+     "score": 32
+    },
+    {
+     "band": "low",
+     "expected": "medium",
+     "id": "E26",
+     "score": 15
+    },
+    {
+     "band": "critical",
+     "expected": "high",
+     "id": "E27",
+     "score": 64
+    },
+    {
+     "band": "medium",
+     "expected": "low",
+     "id": "E28",
+     "score": 36
+    }
+   ]
+  },
+  "label_learnability_cv": {
+   "auc_high_vs_low": 0.454,
+   "auc_high_vs_rest": 0.445,
+   "method": "5-fold CV multinomial Naive Bayes (add-one), sample + dev rows, seed 1",
+   "n": 400,
+   "spearman": -0.084
+  },
+  "label_learnability_nb": {
+   "auc_high_vs_low": 0.454,
+   "auc_high_vs_rest": 0.445,
+   "spearman": -0.082,
+   "trained_on": "data/dev_tickets.csv (n=100, seed 43; disjoint from the sample)"
+  },
+  "labels_note": "weak, generator-assigned labels on synthetic data",
+  "mean_score_by_label": {
+   "high": 25.088,
+   "low": 19.174,
+   "medium": 19.597
+  },
+  "n": 300,
+  "priority_vs_label": {
+   "auc_high_vs_low": 0.576,
+   "auc_high_vs_low_ci95": [
+    0.482,
+    0.663
+   ],
+   "auc_high_vs_rest": 0.569,
+   "band_accuracy_3class": 0.277,
+   "band_by_label": {
+    "high": {
+     "critical": 4,
+     "high": 37,
+     "low": 51,
+     "medium": 33
+    },
+    "low": {
+     "critical": 0,
+     "high": 11,
+     "low": 23,
+     "medium": 12
+    },
+    "medium": {
+     "critical": 4,
+     "high": 33,
+     "low": 73,
+     "medium": 19
+    }
+   },
+   "band_counts": {
+    "critical": 8,
+    "high": 81,
+    "low": 147,
+    "medium": 64
+   },
+   "baselines": {
+    "majority_class": {
+     "accuracy": 0.43,
+     "label": "medium"
+    },
+    "random": {
+     "auc_high_vs_low": 0.5,
+     "auc_high_vs_rest": 0.5,
+     "spearman": 0.0
+    },
+    "rule_subject_contains_urgent": {
+     "auc_high_vs_low": 0.516,
+     "auc_high_vs_rest": 0.505,
+     "flagged_by_label": {
+      "high": 4,
+      "medium": 4
+     },
+     "n_flagged": 8,
+     "spearman": 0.05
+    },
+    "rule_subject_or_body_contains_urgent": {
+     "auc_high_vs_low": 0.515,
+     "auc_high_vs_rest": 0.508,
+     "flagged_by_label": {
+      "high": 12,
+      "low": 3,
+      "medium": 11
+     },
+     "n_flagged": 26,
+     "spearman": 0.035
+    }
+   },
+   "by_type": {
+    "Change": {
+     "mean_label_0_2": 1.154,
+     "mean_score": 10.846,
+     "mean_urgency": 0.155,
+     "n": 26,
+     "share_high": 0.308
+    },
+    "Incident": {
+     "mean_label_0_2": 1.312,
+     "mean_score": 35.936,
+     "mean_urgency": 0.47,
+     "n": 125,
+     "share_high": 0.464
+    },
+    "Problem": {
+     "mean_label_0_2": 1.164,
+     "mean_score": 25.313,
+     "mean_urgency": 0.318,
+     "n": 67,
+     "share_high": 0.343
+    },
+    "Request": {
+     "mean_label_0_2": 1.305,
+     "mean_score": 0.927,
+     "mean_urgency": 0.011,
+     "n": 82,
+     "share_high": 0.439
+    }
+   },
+   "components": {
+    "frustration_only": {
+     "auc_high_vs_low": 0.533,
+     "auc_high_vs_rest": 0.489,
+     "spearman": 0.011
+    },
+    "n_entities": {
+     "auc_high_vs_low": 0.545,
+     "auc_high_vs_rest": 0.534,
+     "spearman": 0.073
+    },
+    "nltk_only_priority": {
+     "auc_high_vs_low": 0.58,
+     "auc_high_vs_rest": 0.573,
+     "spearman": 0.121
+    },
+    "urgency_only": {
+     "auc_high_vs_low": 0.576,
+     "auc_high_vs_rest": 0.581,
+     "spearman": 0.128
+    },
+    "vader_negativity": {
+     "auc_high_vs_low": 0.523,
+     "auc_high_vs_rest": 0.477,
+     "spearman": -0.007
+    }
+   },
+   "kappa_quadratic_band3_vs_label": 0.079,
+   "label_counts": {
+    "high": 125,
+    "low": 46,
+    "medium": 129
+   },
+   "mean_score_by_label": {
+    "high": 25.088,
+    "low": 19.174,
+    "medium": 19.597
+   },
+   "median_score_by_label": {
+    "high": 30.0,
+    "low": 19.5,
+    "medium": 12.0
+   },
+   "n": 300,
+   "n_auc_high_vs_low": 171,
+   "neutral_vader_share": 0.043,
+   "spearman_frustration_only": 0.011,
+   "spearman_perm_p": 0.045,
+   "spearman_score_vs_label": 0.114,
+   "spearman_urgency_only": 0.128
+  },
+  "roc_auc": 0.576,
+  "spearman": 0.114,
+  "spearman_frustration_only": 0.011,
+  "spearman_perm_p": 0.045,
+  "spearman_score_vs_label": 0.114,
+  "spearman_urgency_only": 0.128
  },
- "generated_at": "2026-12-05T00:00:29Z",
+ "generated_at": "2026-12-05T00:02:41Z",
  "n_tickets": 300,
  "nltk": {
   "key_phrases": [
@@ -101,16 +945,8 @@
     394.228
    ],
    [
-    "greatly appreciate",
-    370.684
-   ],
-   [
     "brand growth",
     341.131
-   ],
-   [
-    "look forward",
-    338.254
    ],
    [
     "unauthorized access",
@@ -133,10 +969,6 @@
     203.879
    ],
    [
-    "still persists",
-    200.692
-   ],
-   [
     "security measures",
     188.108
    ],
@@ -147,10 +979,6 @@
    [
     "saas platform",
     171.809
-   ],
-   [
-    "patient information",
-    165.673
    ],
    [
     "digital strategies",
@@ -167,6 +995,22 @@
    [
     "social media",
     138.855
+   ],
+   [
+    "data breach",
+    118.923
+   ],
+   [
+    "digital strategy",
+    116.538
+   ],
+   [
+    "sensitive patient",
+    112.021
+   ],
+   [
+    "next steps",
+    110.936
    ]
   ],
   "top_terms": [
@@ -175,44 +1019,16 @@
     133
    ],
    [
-    "appreciate",
-    96
-   ],
-   [
-    "due",
-    95
-   ],
-   [
-    "provide",
-    93
-   ],
-   [
     "software",
     92
-   ],
-   [
-    "information",
-    82
-   ],
-   [
-    "problem",
-    80
    ],
    [
     "system",
     69
    ],
    [
-    "might",
-    63
-   ],
-   [
     "security",
     63
-   ],
-   [
-    "resolve",
-    60
    ],
    [
     "updates",
@@ -223,20 +1039,8 @@
     56
    ],
    [
-    "matter",
-    56
-   ],
-   [
-    "guidance",
-    55
-   ],
-   [
     "medical",
     55
-   ],
-   [
-    "greatly",
-    54
    ],
    [
     "integration",
@@ -244,10 +1048,6 @@
    ],
    [
     "digital",
-    53
-   ],
-   [
-    "recent",
     53
    ],
    [
@@ -259,16 +1059,60 @@
     48
    ],
    [
-    "look",
-    46
-   ],
-   [
-    "may",
-    45
-   ],
-   [
-    "forward",
+    "tools",
     43
+   ],
+   [
+    "investment",
+    42
+   ],
+   [
+    "possible",
+    41
+   ],
+   [
+    "project",
+    40
+   ],
+   [
+    "restarting",
+    40
+   ],
+   [
+    "steps",
+    40
+   ],
+   [
+    "management",
+    39
+   ],
+   [
+    "systems",
+    38
+   ],
+   [
+    "cause",
+    37
+   ],
+   [
+    "access",
+    35
+   ],
+   [
+    "brand",
+    35
+   ],
+   [
+    "solution",
+    34
+   ],
+   [
+    "facing",
+    32
+   ],
+   [
+    "hospital",
+    32
    ]
   ]
  },
