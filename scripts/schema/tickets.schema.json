@@ -1,0 +1,69 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Client Inbox Triage tickets.json",
+  "type": "object",
+  "required": ["generated_at", "versions", "tickets"],
+  "additionalProperties": false,
+  "properties": {
+    "generated_at": {"type": "string"},
+    "versions": {"type": "object", "required": ["python", "nltk", "spacy", "model"], "additionalProperties": {"type": "string"}},
+    "tickets": {"type": "array", "items": {"$ref": "#/$defs/ticket"}}
+  },
+  "$defs": {
+    "band": {"enum": ["critical", "high", "medium", "low"]},
+    "unit": {"type": "number", "minimum": 0, "maximum": 1},
+    "ticket": {
+      "type": "object",
+      "required": ["id", "subject", "body", "label_priority", "type", "queue", "nltk", "spacy", "both"],
+      "additionalProperties": false,
+      "properties": {
+        "id": {"type": "string", "pattern": "^TCK-[0-9]+$"},
+        "subject": {"type": "string"},
+        "body": {"type": "string"},
+        "label_priority": {"enum": ["high", "medium", "low"]},
+        "type": {"type": "string"},
+        "queue": {"type": "string"},
+        "nltk": {
+          "type": "object",
+          "required": ["vader", "frustration", "urgency", "urgency_hits", "signals", "top_terms", "reasons"],
+          "additionalProperties": false,
+          "properties": {
+            "vader": {"type": "object", "required": ["neg", "neu", "pos", "compound"], "additionalProperties": false,
+              "properties": {"neg": {"$ref": "#/$defs/unit"}, "neu": {"$ref": "#/$defs/unit"}, "pos": {"$ref": "#/$defs/unit"},
+                             "compound": {"type": "number", "minimum": -1, "maximum": 1}}},
+            "frustration": {"$ref": "#/$defs/unit"},
+            "urgency": {"$ref": "#/$defs/unit"},
+            "urgency_hits": {"type": "array", "items": {"type": "object", "required": ["term", "weight"], "additionalProperties": false,
+              "properties": {"term": {"type": "string"}, "weight": {"type": "number"}}}},
+            "signals": {"type": "object", "required": ["caps_words", "exclamations"], "additionalProperties": false,
+              "properties": {"caps_words": {"type": "integer", "minimum": 0}, "exclamations": {"type": "integer", "minimum": 0}}},
+            "top_terms": {"type": "array", "items": {"type": "string"}},
+            "reasons": {"type": "array", "items": {"type": "string"}}
+          }
+        },
+        "spacy": {
+          "type": "object",
+          "required": ["entities", "topics", "requests", "html"],
+          "additionalProperties": false,
+          "properties": {
+            "entities": {"type": "array", "items": {"type": "object", "required": ["text", "label", "group", "start", "end"], "additionalProperties": false,
+              "properties": {"text": {"type": "string"}, "label": {"type": "string"},
+                "group": {"enum": ["person", "company", "product", "date", "money", "ticket_id", "order_id", "place", "other"]},
+                "start": {"type": "integer", "minimum": 0}, "end": {"type": "integer", "minimum": 0}}}},
+            "topics": {"type": "array", "items": {"type": "string"}},
+            "requests": {"type": "array", "items": {"type": "object", "required": ["verb", "object", "negated"], "additionalProperties": false,
+              "properties": {"verb": {"type": "string"}, "object": {"type": ["string", "null"]}, "negated": {"type": "boolean"}}}},
+            "html": {"type": "string"}
+          }
+        },
+        "both": {
+          "type": "object",
+          "required": ["priority_score", "band", "reasons"],
+          "additionalProperties": false,
+          "properties": {"priority_score": {"type": "integer", "minimum": 0, "maximum": 100}, "band": {"$ref": "#/$defs/band"},
+                         "reasons": {"type": "array", "items": {"type": "string"}}}
+        }
+      }
+    }
+  }
+}

@@ -1,115 +1,456 @@
 {
- "mock": true,
- "generated_at": "2026-12-04T00:00:00Z",
- "n_tickets": 7,
- "counts_by_band": {
-  "critical": 2,
-  "high": 1,
-  "medium": 2,
-  "low": 2
+ "both": {
+  "top_issues": [
+   {
+    "count": 62,
+    "mean_priority": 32.7,
+    "score": 2030.0,
+    "topic": "hardware issue"
+   },
+   {
+    "count": 46,
+    "mean_priority": 40.6,
+    "score": 1868.0,
+    "topic": "software bug"
+   },
+   {
+    "count": 66,
+    "mean_priority": 28.1,
+    "score": 1854.0,
+    "topic": "security concern"
+   },
+   {
+    "count": 31,
+    "mean_priority": 51.9,
+    "score": 1610.0,
+    "topic": "service outage"
+   },
+   {
+    "count": 34,
+    "mean_priority": 41.7,
+    "score": 1418.0,
+    "topic": "data breach"
+   },
+   {
+    "count": 42,
+    "mean_priority": 32.7,
+    "score": 1373.0,
+    "topic": "account access"
+   },
+   {
+    "count": 64,
+    "mean_priority": 20.1,
+    "score": 1289.0,
+    "topic": "integration error"
+   },
+   {
+    "count": 61,
+    "mean_priority": 17.6,
+    "score": 1076.0,
+    "topic": "data analytics"
+   },
+   {
+    "count": 70,
+    "mean_priority": 13.7,
+    "score": 958.0,
+    "topic": "marketing campaign"
+   },
+   {
+    "count": 28,
+    "mean_priority": 30.1,
+    "score": 844.0,
+    "topic": "network issue"
+   },
+   {
+    "count": 34,
+    "mean_priority": 22.6,
+    "score": 768.0,
+    "topic": "performance issue"
+   },
+   {
+    "count": 64,
+    "mean_priority": 10.9,
+    "score": 700.0,
+    "topic": "documentation request"
+   }
+  ]
  },
+ "counts_by_band": {
+  "critical": 8,
+  "high": 81,
+  "low": 147,
+  "medium": 64
+ },
+ "evaluation": {
+  "available": false
+ },
+ "generated_at": "2026-12-05T00:00:29Z",
+ "n_tickets": 300,
  "nltk": {
-  "top_terms": [
-   [
-    "order",
-    3
-   ],
-   [
-    "invoice",
-    2
-   ],
-   [
-    "dashboard",
-    3
-   ],
-   [
-    "refund",
-    2
-   ],
-   [
-    "checkout",
-    2
-   ]
-  ],
   "key_phrases": [
    [
-    "checkout down",
-    4.2
+    "project management",
+    431.387
    ],
    [
-    "billing address",
-    3.1
+    "medical data",
+    406.22
    ],
    [
-    "order number",
-    2.8
+    "data analytics",
+    394.228
+   ],
+   [
+    "greatly appreciate",
+    370.684
+   ],
+   [
+    "brand growth",
+    341.131
+   ],
+   [
+    "look forward",
+    338.254
+   ],
+   [
+    "unauthorized access",
+    320.841
+   ],
+   [
+    "investment optimization",
+    239.89
+   ],
+   [
+    "root cause",
+    231.954
+   ],
+   [
+    "remains unresolved",
+    216.362
+   ],
+   [
+    "software updates",
+    203.879
+   ],
+   [
+    "still persists",
+    200.692
+   ],
+   [
+    "security measures",
+    188.108
+   ],
+   [
+    "digital marketing",
+    184.296
+   ],
+   [
+    "saas platform",
+    171.809
+   ],
+   [
+    "patient information",
+    165.673
+   ],
+   [
+    "digital strategies",
+    161.58
+   ],
+   [
+    "security protocols",
+    161.508
+   ],
+   [
+    "server overload",
+    144.028
+   ],
+   [
+    "social media",
+    138.855
+   ]
+  ],
+  "top_terms": [
+   [
+    "data",
+    133
+   ],
+   [
+    "appreciate",
+    96
+   ],
+   [
+    "due",
+    95
+   ],
+   [
+    "provide",
+    93
+   ],
+   [
+    "software",
+    92
+   ],
+   [
+    "information",
+    82
+   ],
+   [
+    "problem",
+    80
+   ],
+   [
+    "system",
+    69
+   ],
+   [
+    "might",
+    63
+   ],
+   [
+    "security",
+    63
+   ],
+   [
+    "resolve",
+    60
+   ],
+   [
+    "updates",
+    57
+   ],
+   [
+    "analytics",
+    56
+   ],
+   [
+    "matter",
+    56
+   ],
+   [
+    "guidance",
+    55
+   ],
+   [
+    "medical",
+    55
+   ],
+   [
+    "greatly",
+    54
+   ],
+   [
+    "integration",
+    54
+   ],
+   [
+    "digital",
+    53
+   ],
+   [
+    "recent",
+    53
+   ],
+   [
+    "marketing",
+    51
+   ],
+   [
+    "strategies",
+    48
+   ],
+   [
+    "look",
+    46
+   ],
+   [
+    "may",
+    45
+   ],
+   [
+    "forward",
+    43
    ]
   ]
  },
  "spacy": {
   "entity_counts": {
-   "company": 4,
-   "date": 6,
-   "money": 2,
-   "order_id": 2,
-   "person": 4,
-   "ticket_id": 2,
-   "product": 4,
-   "other": 1,
-   "place": 1
+   "company": 26,
+   "date": 18,
+   "other": 5,
+   "person": 14,
+   "place": 8,
+   "product": 133,
+   "ticket_id": 1
   },
   "top_entities": [
    {
-    "text": "Atlas Dashboard",
+    "count": 12,
     "group": "product",
-    "count": 3
+    "text": "ClickUp"
    },
    {
-    "text": "Acme Corp",
+    "count": 7,
+    "group": "product",
+    "text": "Node.js"
+   },
+   {
+    "count": 7,
+    "group": "product",
+    "text": "Smartsheet"
+   },
+   {
+    "count": 6,
+    "group": "product",
+    "text": "TP-Link"
+   },
+   {
+    "count": 5,
+    "group": "product",
+    "text": "MATLAB"
+   },
+   {
+    "count": 4,
+    "group": "product",
+    "text": "Magento"
+   },
+   {
+    "count": 4,
+    "group": "product",
+    "text": "Slack"
+   },
+   {
+    "count": 4,
+    "group": "date",
+    "text": "Today"
+   },
+   {
+    "count": 3,
+    "group": "date",
+    "text": "19c"
+   },
+   {
+    "count": 3,
+    "group": "product",
+    "text": "Docker"
+   },
+   {
+    "count": 3,
+    "group": "product",
+    "text": "Kubernetes"
+   },
+   {
+    "count": 3,
+    "group": "product",
+    "text": "Mathematica"
+   },
+   {
+    "count": 3,
+    "group": "product",
+    "text": "Microsoft Office"
+   },
+   {
+    "count": 3,
+    "group": "product",
+    "text": "Microsoft Teams"
+   },
+   {
+    "count": 3,
+    "group": "product",
+    "text": "Monday.com"
+   },
+   {
+    "count": 3,
+    "group": "product",
+    "text": "Notion"
+   },
+   {
+    "count": 3,
+    "group": "product",
+    "text": "Oracle Database"
+   },
+   {
+    "count": 3,
+    "group": "product",
+    "text": "PostgreSQL"
+   },
+   {
+    "count": 3,
+    "group": "product",
+    "text": "RapidMiner"
+   },
+   {
+    "count": 3,
     "group": "company",
-    "count": 1
+    "text": "Users"
    }
   ],
   "top_topics": [
    [
-    "billing dispute",
-    1
+    "marketing campaign",
+    70
    ],
    [
-    "login problem",
-    1
+    "security concern",
+    66
    ],
    [
-    "checkout outage",
-    1
+    "documentation request",
+    64
+   ],
+   [
+    "integration error",
+    64
+   ],
+   [
+    "hardware issue",
+    62
+   ],
+   [
+    "data analytics",
+    61
+   ],
+   [
+    "software bug",
+    46
+   ],
+   [
+    "account access",
+    42
+   ],
+   [
+    "data breach",
+    34
+   ],
+   [
+    "performance issue",
+    34
+   ],
+   [
+    "service outage",
+    31
+   ],
+   [
+    "network issue",
+    28
+   ],
+   [
+    "project management",
+    22
+   ],
+   [
+    "software installation",
+    18
+   ],
+   [
+    "feature request",
+    16
    ]
   ]
  },
- "both": {
-  "top_issues": [
-   {
-    "topic": "checkout outage",
-    "count": 1,
-    "mean_priority": 96,
-    "score": 96
-   },
-   {
-    "topic": "lost shipment",
-    "count": 1,
-    "mean_priority": 81,
-    "score": 81
-   },
-   {
-    "topic": "billing dispute",
-    "count": 1,
-    "mean_priority": 78,
-    "score": 78
-   }
-  ]
- },
- "evaluation": {
-  "spearman_score_vs_label": 0.7,
-  "n": 7,
-  "note": "mock values"
+ "versions": {
+  "model": "en_core_web_sm-3.8.0",
+  "nltk": "3.9.4",
+  "python": "3.12",
+  "spacy": "3.8.18"
  }
 }

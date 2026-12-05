@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Client Inbox Triage summary.json",
+  "type": "object",
+  "required": ["generated_at", "versions", "n_tickets", "counts_by_band", "nltk", "spacy", "both", "evaluation"],
+  "additionalProperties": false,
+  "properties": {
+    "generated_at": {"type": "string"},
+    "versions": {"type": "object", "additionalProperties": {"type": "string"}},
+    "n_tickets": {"type": "integer", "minimum": 0},
+    "counts_by_band": {"type": "object", "required": ["critical", "high", "medium", "low"], "additionalProperties": false,
+      "properties": {"critical": {"type": "integer"}, "high": {"type": "integer"}, "medium": {"type": "integer"}, "low": {"type": "integer"}}},
+    "nltk": {"type": "object", "required": ["top_terms", "key_phrases"], "additionalProperties": false,
+      "properties": {
+        "top_terms": {"type": "array", "items": {"type": "array", "prefixItems": [{"type": "string"}, {"type": "integer"}], "items": false, "minItems": 2}},
+        "key_phrases": {"type": "array", "items": {"type": "array", "prefixItems": [{"type": "string"}, {"type": "number"}], "items": false, "minItems": 2}}}},
+    "spacy": {"type": "object", "required": ["entity_counts", "top_entities", "top_topics"], "additionalProperties": false,
+      "properties": {
+        "entity_counts": {"type": "object", "additionalProperties": {"type": "integer"}},
+        "top_entities": {"type": "array", "items": {"type": "object", "required": ["text", "group", "count"], "additionalProperties": false,
+          "properties": {"text": {"type": "string"}, "group": {"type": "string"}, "count": {"type": "integer"}}}},
+        "top_topics": {"type": "array", "items": {"type": "array", "prefixItems": [{"type": "string"}, {"type": "integer"}], "items": false, "minItems": 2}}}},
+    "both": {"type": "object", "required": ["top_issues"], "additionalProperties": false,
+      "properties": {"top_issues": {"type": "array", "maxItems": 12, "items": {"type": "object", "required": ["topic", "count", "mean_priority", "score"], "additionalProperties": false,
+        "properties": {"topic": {"type": "string"}, "count": {"type": "integer"}, "mean_priority": {"type": "number"}, "score": {"type": "number"}}}}}},
+    "evaluation": {"type": "object"}
+  }
+}

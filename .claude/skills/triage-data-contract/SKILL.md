@@ -21,12 +21,14 @@ The build writes these files to `site/data/`. They are also committed to the rep
       "urgency": 0.0,               // 0..1
       "urgency_hits": [{"term": "asap", "weight": 1.0}],
       "signals": {"caps_words": 0, "exclamations": 0},
-      "top_terms": ["invoice", "…"]
+      "top_terms": ["invoice", "…"],
+      "reasons": ["urgency keyword 'outage' (NLTK)"]
     },
     "spacy": {
       "entities": [{"text": "Acme Corp", "label": "ORG", "group": "company", "start": 0, "end": 9}],
       "topics": ["billing issue", "login problem"],
-      "requests": [{"verb": "refund", "object": "order", "negated": false}]
+      "requests": [{"verb": "refund", "object": "order", "negated": false}],
+      "html": "<displaCy ent fragment, rendered in a sandboxed iframe>"
     },
     "both": {
       "priority_score": 0,          // 0..100
@@ -39,10 +41,12 @@ The build writes these files to `site/data/`. They are also committed to the rep
 Entity `group` is one of `person`, `company`, `product`, `date`, `money`, `ticket_id`, `order_id`, `place`, `other`.
 
 ## `site/data/summary.json`
-`counts_by_band`, `nltk.top_terms` ([term, count]), `nltk.key_phrases` ([phrase, score]), `spacy.entity_counts` (by group), `spacy.top_entities`, `spacy.top_topics`, `both.top_issues` (topics ranked by count × mean priority), and `evaluation` (the metrics the nlp-evaluator computes).
+`counts_by_band`, `nltk.top_terms` ([term, count]), `nltk.key_phrases` ([phrase, score]), `spacy.entity_counts` (by group), `spacy.top_entities`, `spacy.top_topics`, `both.top_issues` (`[{topic, count, mean_priority, score}]`, ranked by count × mean priority), and `evaluation` (the metrics the nlp-evaluator computes).
 
 ## `site/data/lexicon.json`
 The urgency lexicon (`{term: weight}`), band thresholds and score weights. **The single source of truth**, read by both the build step and the Pyodide worker, so their scores match.
+
+Exact shapes are enforced by `scripts/schema/tickets.schema.json` and `summary.schema.json` (`additionalProperties: false`).
 
 ## Rules
 - Scores are rounded to 3 decimals (`priority_score` to an integer), and outputs are sorted, so builds are deterministic.
