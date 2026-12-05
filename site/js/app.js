@@ -199,7 +199,7 @@ function openDetail(id) {
 
   const full = el("details", {}, el("summary", { text: "Show plain text" }), el("p", { text: t.body }));
   d.append(el("section", { class: "block" }, full));
-  if (window.matchMedia("(max-width:760px)").matches) d.focus();
+  if (window.matchMedia("(max-width:760px)").matches) { d.scrollIntoView({ block: "start" }); d.focus({ preventScroll: true }); }
 }
 
 function chipRow(items, cls) {

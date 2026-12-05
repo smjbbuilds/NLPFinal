@@ -165,3 +165,32 @@ def test_entity_test_cases_report(nlp, capsys):
             t, f, n = tp.get(lab, 0), fp.get(lab, 0), fn.get(lab, 0)
             print(f"{lab:10} {t:3} {f:3} {n:3}  {t / max(1, t + f):.2f}      {t / max(1, t + n):.2f}")
     assert sum(tp.values()) > 0
+
+
+def test_products_not_misread_as_people_or_orgs(nlp):
+    res = run(nlp, "Subject line\n\nThe Mac Mini and Ableton Live crash. Implementing Redis with Rails is slow.")
+    products = ents(res, "PRODUCT")
+    assert "Mac Mini" in products and "Ableton Live" in products and "Redis" in products
+    assert not ents(res, "PERSON")
+
+
+def test_generic_phrases_are_not_companies(nlp):
+    res = run(nlp, "Slow Loading Times\n\nUsers report problems. Digital Strategies need work at Medical Systems.")
+    assert not [e for e in res["entities"] if e["group"] in ("company", "person", "place")]
+
+
+def test_version_numbers_and_durations_are_not_dates(nlp):
+    res = run(nlp, "We upgraded Oracle Database 19c and Microsoft Office 2021. It fails daily during peak hours.")
+    assert not ents(res, "DATE") and not ents(res, "TIME")
+
+
+def test_ambiguous_product_words_need_capitals(nlp):
+    res = run(nlp, "Put it in a box and zoom in on the notion of an outlook.")
+    assert not ents(res, "PRODUCT")
+
+
+def test_topics_are_capped_and_readable(nlp):
+    text = ("Cannot log in\n\nI cannot log in to my account. My password reset fails. "
+            "Also the invoice shows a wrong charge and my device is slow with a variety of options.")
+    topics = run(nlp, text)["topics"]
+    assert 1 <= len(topics) <= 3 and "login problem" in topics and "variety" not in topics
