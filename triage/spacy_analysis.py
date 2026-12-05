@@ -33,6 +33,7 @@ COLORS_PATH = Path(__file__).resolve().parent / "spacy_colors.json"
 
 MODEL = "en_core_web_sm"
 MAX_TOPICS = 5
+MAX_MAPPED = 3
 MAX_REQUESTS = 3
 
 LABEL_GROUP = {
@@ -231,15 +232,21 @@ def _normalize(words: list[str]) -> str | None:
 
 
 def _topics(doc, ent_tokens: set[int]) -> list[str]:
+    """Ranked issue topics.
+
+    Mapped topics (data/topic_map.json) are scored by evidence: every noun-chunk hit counts 1,
+    hits in the subject line count 3, hits found only via ``doc_phrases`` count 1. Only the best
+    MAX_MAPPED are kept, so a long ticket that mentions "device" once does not also get "hardware
+    issue". Unmapped phrases are only a fallback for tickets with fewer than 2 mapped topics, and
+    must be a multi-word noun phrase or repeated (single vague nouns like "variety" are noise).
+    """
     tm = _topic_map()
     generic = tm["generic"]
     placeholder_chars = {i for m in PLACEHOLDER_RE.finditer(doc.text) for i in range(*m.span())}
-    counts: Counter = Counter()
+    subject_end = doc.text.find("\n") if "\n" in doc.text else 0
+    mapped_score: Counter = Counter()
+    free_score: Counter = Counter()
     first: dict[str, int] = {}
-
-    def add(topic: str, pos: int) -> None:
-        counts[topic] += 1
-        first.setdefault(topic, pos)
 
     for chunk in doc.noun_chunks:
         words = []
@@ -250,32 +257,38 @@ def _topics(doc, ent_tokens: set[int]) -> list[str]:
                 continue
             if t.idx in placeholder_chars or len(t.lemma_) < 2:
                 continue
-            if t.pos_ in ("VERB", "ADJ") and t.i != chunk.root.i and t.pos_ == "ADJ":
+            if t.pos_ == "ADJ" and t.i != chunk.root.i:
                 continue                                    # keep nouns + compound modifiers only
             words.append("data" if t.lemma_.lower() == "datum" else t.lemma_.lower())
         words = words[-3:]
         if not words or all(w in generic for w in words):
             continue
+        weight = 3 if chunk.start_char < subject_end else 1
         mapped = _normalize(words)
         if mapped:
-            add(mapped, chunk.start)
+            mapped_score[mapped] += weight
+            first.setdefault(mapped, chunk.start)
             continue
         words = [w for w in words if w not in generic] or words
         if chunk.root.pos_ != "NOUN":                       # unmapped proper names are not issues
             continue
-        add(" ".join(words), chunk.start)
+        phrase = " ".join(words)
+        free_score[phrase] += weight
+        first.setdefault(phrase, chunk.start)
 
     lemma_text = " ".join(t.lemma_.lower() for t in doc if not t.is_punct)
     for topic, _, phrases in tm["topics"]:
         for ph in phrases:
-            n = len(re.findall(r"\b" + re.escape(ph) + r"\b", lemma_text))
-            if n and topic not in counts:
-                counts[topic] += n
+            if topic not in mapped_score and re.search(r"\b" + re.escape(ph) + r"\b", lemma_text):
+                mapped_score[topic] = 1
                 first[topic] = len(doc)                    # doc-level hits rank after chunk hits
 
-    mapped_topics = {t for t, _, _ in tm["topics"]}
-    ranked = sorted(counts, key=lambda k: (k not in mapped_topics, -counts[k], first[k], k))
-    return ranked[:MAX_TOPICS]
+    ranked = sorted(mapped_score, key=lambda k: (-mapped_score[k], first[k], k))[:MAX_MAPPED]
+    if len(ranked) < 2:
+        fallback = [p for p in free_score if " " in p or free_score[p] >= 2]
+        fallback.sort(key=lambda k: (-free_score[k], first[k], k))
+        ranked += fallback[: 3 - len(ranked)]
+    return ranked
 
 
 # --------------------------------------------------------------------------- requests

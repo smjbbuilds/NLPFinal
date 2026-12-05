@@ -87,3 +87,19 @@
 /* keep wide-card charts from scaling text up on large screens */
 .chart-wide .chart-svg { max-width: 640px; }
 .chart-wide .hist-grid .chart-svg { max-width: 340px; }
+
+/* ---- consistency with the frontend's class names (app.css uses .b-nltk/.b-spacy/.b-both and .band-*) ----
+ * Same colours as the chart badges and bars, so inbox, detail panel and charts match. Loaded after app.css. */
+.badge.b-nltk, .badge.b-spacy, .badge.b-both {
+  display: inline-flex; align-items: center; gap: .3em; border-left: 4px solid; border-radius: 2px;
+  padding: .1em .55em .1em .45em; color: #1a1a1a; font-weight: 600; letter-spacing: 0;
+}
+.badge.b-nltk { background: #E6F1F8; border-color: #0072B2; }
+.badge.b-spacy { background: #FBE9DD; border-color: #D55E00; }
+.badge.b-both { background: #E0F3EE; border-color: #009E73; }
+.b-nltk::before, .b-spacy::before, .b-both::before { font-size: .7em; }
+.b-nltk::before { content: "\25A0"; color: #0072B2; }
+.b-spacy::before { content: "\25CF"; color: #D55E00; }
+.b-both::before { content: "\25C6"; color: #007656; }
+.band { min-width: 5.2rem; text-align: center; }
+@media (max-width: 480px) { .chart-figure { padding: .75rem .6rem; } }

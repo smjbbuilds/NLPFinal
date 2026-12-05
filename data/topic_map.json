@@ -82,16 +82,18 @@
         "quotation",
         "cost",
         "discount",
-        "plan"
+        "pricing plan",
+        "price",
+        "subscription plan"
       ]
     },
     {
       "topic": "service outage",
       "keywords": [
-        "outage",
-        "downtime",
         "disruption",
+        "downtime",
         "interruption",
+        "outage",
         "unavailability"
       ]
     },
@@ -168,18 +170,20 @@
     {
       "topic": "hardware issue",
       "keywords": [
-        "hardware",
-        "device",
-        "printer",
-        "monitor",
-        "laptop",
-        "keyboard",
-        "mouse",
-        "server",
+        "camera",
         "computer",
-        "workstation",
+        "device",
+        "firmware",
+        "hardware",
+        "headset",
+        "keyboard",
+        "laptop",
+        "monitor",
+        "mouse",
+        "peripheral",
+        "printer",
         "scanner",
-        "headset"
+        "workstation"
       ]
     },
     {
@@ -188,9 +192,9 @@
         "shipping",
         "shipment",
         "delivery",
-        "package",
-        "tracking",
-        "courier"
+        "package delivery",
+        "courier",
+        "tracking number"
       ]
     },
     {
@@ -209,7 +213,6 @@
       "keywords": [
         "feature",
         "enhancement",
-        "functionality",
         "customization",
         "upgrade"
       ]

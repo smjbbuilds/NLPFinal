@@ -42,14 +42,18 @@ function wrapLabel(s, max) {
 }
 
 // ---- SVG generators (pure string functions; testable in Node) ----
+// Narrow screens: draw the SVG at its real pixel width so text stays 11-13px instead of shrinking with the viewBox.
+let narrowWidth = null;
+function defaultWidth(wide) { return narrowWidth ? Math.min(wide, narrowWidth) : wide; }
+
 export function barChartSVG(rowsIn, opts = {}) {
   const {
-    title, desc = "", width = 420, barHeight = 22, gap = 7, labelChars = 22, color = "#0072B2",
+    title, desc = "", width = defaultWidth(420), barHeight = 22, gap = 7, labelChars = narrowWidth ? 19 : 26, color = "#0072B2",
     sort = true, format = fmtDefault, max: forcedMax, outline = false,
   } = opts;
   const rows = normRows(rowsIn);
   if (sort) rows.sort((a, b) => b.value - a.value || String(a.label).localeCompare(String(b.label)));
-  const labelWidth = Math.min(150, Math.max(80, Math.max(0, ...rows.map((r) => Math.min(String(r.label).length, labelChars))) * 7 + 12));
+  const labelWidth = Math.min(narrowWidth ? 138 : 170, Math.max(80, Math.max(0, ...rows.map((r) => Math.min(String(r.label).length, labelChars))) * 7 + 12));
   const valueWidth = 54;
   const plotW = width - labelWidth - valueWidth;
   const max = forcedMax ?? Math.max(0, ...rows.map((r) => r.value));
@@ -70,7 +74,7 @@ export function barChartSVG(rowsIn, opts = {}) {
 }
 
 export function stripPlotSVG(groups, opts = {}) {
-  const { title, desc = "", width = 480, rowHeight = 64, xMax = 100, xLabel = "Priority score (0–100)", color = "#0072B2" } = opts;
+  const { title, desc = "", width = defaultWidth(480), rowHeight = 64, xMax = 100, xLabel = "Priority score (0–100)", color = "#0072B2" } = opts;
   const left = 96, right = 16, top = 8, axisH = 44;
   const plotW = width - left - right;
   const height = top + groups.length * rowHeight + axisH;
@@ -211,6 +215,16 @@ export function renderInsights(root, summary, tickets) {
   summary = summary || {};
   tickets = Array.isArray(tickets) ? tickets : (tickets && tickets.tickets) || [];
   root.innerHTML = "";
+  const cw = root.clientWidth;
+  narrowWidth = cw && cw < 600 ? Math.max(260, cw - 36) : null;
+  if (!root._chartResize) {
+    root._chartResize = true;
+    let was = !!narrowWidth, t;
+    window.addEventListener("resize", () => { clearTimeout(t); t = setTimeout(() => {
+      const w = root.clientWidth, nowNarrow = !!(w && w < 600);
+      if (nowNarrow !== was || (nowNarrow && Math.abs(w - 36 - narrowWidth) > 20)) { was = nowNarrow; renderInsights(root, summary, tickets); }
+    }, 200); });
+  }
   const n = tickets.length || summary.n_tickets || summary.n || 0;
   const nTxt = n ? `n = ${n} tickets` : "n unknown";
   const datasetNote = `${nTxt}; synthetic tickets, dataset priority labels are noisy.`;
