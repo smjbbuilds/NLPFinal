@@ -533,6 +533,116 @@ def evaluate_expected_urgency(cases, spacy_results, lexicon, sia=None):
     return out
 
 
+# --------------------------------------------------------------------------- spot-check (real sample)
+SPOTCHECK = ROOT / "data" / "entity_spotcheck.jsonl"
+SPOT_N, SPOT_SEED, SPOT_MAX_OTHER = 40, 7, 20
+VERDICTS = ("correct", "boundary", "label", "not_entity")
+
+
+def _product_list():
+    data = json.loads((ROOT / "data" / "products.json").read_text(encoding="utf-8"))
+    return {x.strip().lower() for x in data["products"]}
+
+
+def stratum(e, plist=None):
+    """'product_list' = PRODUCT span that is exactly an entry of data/products.json (ruler list,
+    partly compiled from names seen in this sample); 'other' = everything else (model NER, ID/
+    money/date rules, partial product names)."""
+    plist = plist if plist is not None else _product_list()
+    return "product_list" if e["label"] == "PRODUCT" and e["text"].lower() in plist else "other"
+
+
+def spotcheck_sample(tickets, n=SPOT_N, seed=SPOT_SEED, max_other=SPOT_MAX_OTHER):
+    """Stratified, deterministic sample of n entities from the built tickets.
+
+    Stratum 'other' (model NER, rules, non-list products) gets up to max_other entities, the rest
+    comes from 'product_list'. A plain random sample would be ~95% list look-ups, which says little
+    about the statistical model. Returns (picked, pool_sizes)."""
+    plist = _product_list()
+    pool = {"other": [], "product_list": []}
+    for t in sorted(tickets, key=lambda t: t["id"]):
+        for e in sorted(t["spacy"]["entities"], key=lambda e: (e["start"], e["end"], e["label"])):
+            pool[stratum(e, plist)].append((t, e))
+    rng = random.Random(seed)
+    k_other = min(max_other, len(pool["other"]))
+    picked = rng.sample(pool["other"], k_other)
+    picked += rng.sample(pool["product_list"], min(n - k_other, len(pool["product_list"])))
+    return picked, {k: len(v) for k, v in pool.items()}
+
+
+def context(t, e, width=70):
+    from .text import clean_email
+
+    text = clean_email((t.get("subject") or "") + "\n\n" + (t.get("body") or ""))
+    s, en = e["start"], e["end"]
+    left = text[max(0, s - width):s].replace("\n", " / ")
+    right = text[en:en + width].replace("\n", " / ")
+    return "%s[[%s]]%s" % (left, text[s:en], right)
+
+
+def key(tid, e):
+    return (tid, e["start"], e["end"], e["label"], e["text"])
+
+
+def load_spot_labels(path=SPOTCHECK):
+    labels = {}
+    if path.exists():
+        for line in path.read_text(encoding="utf-8").splitlines():
+            if line.strip():
+                r = json.loads(line)
+                labels[(r["ticket_id"], r["start"], r["end"], r["label"], r["text"])] = r
+    return labels
+
+
+def score_spotcheck(tickets):
+    picked, pool_n = spotcheck_sample(tickets)
+    labels = load_spot_labels()
+    rows, missing = [], []
+    for t, e in picked:
+        r = labels.get(key(t["id"], e))
+        if r is None:
+            missing.append({"ticket_id": t["id"], "text": e["text"], "label": e["label"]})
+        else:
+            rows.append(r)
+    n = len(rows)
+    correct = sum(r["verdict"] == "correct" for r in rows)
+    lenient = sum(r["verdict"] in ("correct", "boundary") for r in rows)
+    by_group = {}
+    for r in rows:
+        g = by_group.setdefault(r["group"], {"n": 0, "correct": 0})
+        g["n"] += 1
+        g["correct"] += r["verdict"] == "correct"
+    plist = _product_list()
+    split = {}
+    for name in ("other", "product_list"):
+        rr = [r for r in rows if stratum(r, plist) == name]
+        c = sum(r["verdict"] == "correct" for r in rr)
+        split[name] = {"pool": pool_n[name], "n": len(rr), "correct": c,
+                       "precision": round(c / len(rr), 3) if rr else None,
+                       "wilson95": [round(v, 3) for v in wilson(c, len(rr))] if rr else None}
+    tot = sum(pool_n.values())
+    if all(split[k]["precision"] is not None for k in split if pool_n[k]):
+        out_w = sum(split[k]["precision"] * pool_n[k] for k in split if pool_n[k]) / tot
+    else:
+        out_w = None
+    out = {
+        "by_stratum": split,
+        "precision_strict_pool_weighted": round(out_w, 3) if out_w is not None else None,
+        "pool_size": tot, "pool_by_stratum": pool_n, "n_sampled": len(picked), "n_labelled": n, "unlabelled": missing,
+        "seed": SPOT_SEED,
+        "verdicts": {v: sum(r["verdict"] == v for r in rows) for v in VERDICTS},
+        "by_group": by_group,
+    }
+    if n:
+        lo, hi = wilson(correct, n)
+        llo, lhi = wilson(lenient, n)
+        out.update({"precision_strict": round(correct / n, 3), "wilson95_strict": [round(lo, 3), round(hi, 3)],
+                    "precision_lenient": round(lenient / n, 3), "wilson95_lenient": [round(llo, 3), round(lhi, 3)]})
+    out["errors"] = [r for r in rows if r["verdict"] != "correct"]
+    return out
+
+
+
 # --------------------------------------------------------------------------- entry point
 CAVEATS = [
     "Priority labels are generator-assigned weak labels on synthetic, formulaic emails; they are not human judgements of the text.",
@@ -574,5 +684,9 @@ def compute_evaluation(tickets, nlp=None, lexicon=None, include_dev=True):
         ents, results, cases = evaluate_entities(nlp)
         out["entities_test_set"] = ents
         out["expected_urgency_test_set"] = evaluate_expected_urgency(cases, results, lexicon, sia)
+    try:
+        out["entity_spotcheck"] = score_spotcheck(tickets)
+    except Exception as exc:  # noqa: BLE001
+        out["entity_spotcheck"] = {"error": repr(exc)}
     out["caveats"] = list(CAVEATS)
     return out

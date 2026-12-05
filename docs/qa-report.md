@@ -53,3 +53,33 @@ No outside requests, no console errors, no CSP violations (after D1), no horizon
 - Firefox and Safari (only headless Chromium was run; Safari's handling of module workers and wasm is unverified).
 - Real-device touch and screen-reader behaviour; only roles and accessible names were checked.
 - Pyodide first-load time on a slow network (localhost only; about 8 MB download).
+
+## Final orchestrator run (2026-12-05, after all peer-review fixes)
+
+Run by the orchestrator on the final tree. These are the commands and their real output:
+
+```
+$ .venv/bin/python scripts/build.py
+INFO built 300 tickets in 3.7s; bands {'critical': 8, 'high': 80, 'medium': 65, 'low': 147}
+$ .venv/bin/python scripts/build.py --check
+OK: committed JSON is valid
+$ .venv/bin/python -m pytest -q -m "not slow"
+81 passed, 17 deselected in 1.61s
+$ .venv/bin/python -m pytest -q -m slow        # Playwright e2e under the real CSP + Pyodide parity
+17 passed, 81 deselected in 14.09s
+$ .venv/bin/python scripts/check_team.py
+12 agents, 19 skills, 0 errors
+```
+
+Defect status after the fixes:
+
+| Defect | Status | Fix |
+|---|---|---|
+| D1 | Fixed | The inline `onsubmit` handler is replaced by a submit listener. |
+| D2 | Fixed | `progress[hidden]{display:none}` in `app.css`. |
+| D3 | Fixed | On a 760px-wide or smaller screen, opening a ticket scrolls its detail into view. A "← Back to list" button returns to the queue. |
+| D4 | Fixed | The "Top issues" bars show ticket counts. The order stays priority-weighted (count × mean priority), and the caption says so. |
+
+Open items:
+- The parity test failed once while other agents were editing files mid-run. It has passed on every run since, including this one.
+- Still not tested: a real Netlify deploy, Firefox and Safari, screen readers, and slow networks.

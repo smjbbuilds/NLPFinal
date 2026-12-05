@@ -512,6 +512,230 @@
    "n_gold_spans": 131,
    "unscored_predictions_by_label": {}
   },
+  "entity_spotcheck": {
+   "by_group": {
+    "company": {
+     "correct": 0,
+     "n": 1
+    },
+    "date": {
+     "correct": 5,
+     "n": 6
+    },
+    "other": {
+     "correct": 1,
+     "n": 1
+    },
+    "product": {
+     "correct": 23,
+     "n": 31
+    },
+    "ticket_id": {
+     "correct": 1,
+     "n": 1
+    }
+   },
+   "by_stratum": {
+    "other": {
+     "correct": 7,
+     "n": 11,
+     "pool": 11,
+     "precision": 0.636,
+     "wilson95": [
+      0.354,
+      0.848
+     ]
+    },
+    "product_list": {
+     "correct": 23,
+     "n": 29,
+     "pool": 174,
+     "precision": 0.793,
+     "wilson95": [
+      0.616,
+      0.902
+     ]
+    }
+   },
+   "errors": [
+    {
+     "annotator": "nlp-evaluator (strict, single annotator, 2026-12-05)",
+     "context": "Effective Online Promotion of Digital Products in [[Today]]'s Market /  / Customer Support, I am seeking informat",
+     "end": 55,
+     "group": "date",
+     "label": "DATE",
+     "n": 1,
+     "note": "generic 'in Today's Market' (= nowadays), not a date or deadline; it still adds the +4 date boost",
+     "sample": "seed 7; stratified: up to 20 'other' + rest 'product_list'; from site/data/tickets.json",
+     "start": 50,
+     "stratum": "other",
+     "text": "Today",
+     "ticket_id": "TCK-0068",
+     "verdict": "not_entity"
+    },
+    {
+     "annotator": "nlp-evaluator (strict, single annotator, 2026-12-05)",
+     "context": "ly Not Working Properly /  / Facing problems with the [[Lexar SD]] card, Laravel 8, IFTTT, and other devices. Even a",
+     "end": 82,
+     "group": "product",
+     "label": "PRODUCT",
+     "n": 3,
+     "note": "product is 'Lexar SD card'; acceptable-ish but the span is a brand + format fragment",
+     "sample": "seed 7; stratified: up to 20 'other' + rest 'product_list'; from site/data/tickets.json",
+     "start": 74,
+     "stratum": "other",
+     "text": "Lexar SD",
+     "ticket_id": "TCK-0095",
+     "verdict": "boundary"
+    },
+    {
+     "annotator": "nlp-evaluator (strict, single annotator, 2026-12-05)",
+     "context": "oblems with the SaaS platform on my Acer Predator [[XB273K Monitor]]. The issue might be related to compatibility prob",
+     "end": 108,
+     "group": "product",
+     "label": "PRODUCT",
+     "n": 8,
+     "note": "product is 'Acer Predator XB273K Monitor'; split into two spans",
+     "sample": "seed 7; stratified: up to 20 'other' + rest 'product_list'; from site/data/tickets.json",
+     "start": 94,
+     "stratum": "other",
+     "text": "XB273K Monitor",
+     "ticket_id": "TCK-0222",
+     "verdict": "boundary"
+    },
+    {
+     "annotator": "nlp-evaluator (strict, single annotator, 2026-12-05)",
+     "context": "g tools are currently unavailable, which includes [[Canvas]] and DaVinci Resolve.",
+     "end": 133,
+     "group": "company",
+     "label": "ORG",
+     "n": 10,
+     "note": "'Canvas' listed among digital marketing tools (likely Canva / a product), tagged ORG",
+     "sample": "seed 7; stratified: up to 20 'other' + rest 'product_list'; from site/data/tickets.json",
+     "start": 127,
+     "stratum": "other",
+     "text": "Canvas",
+     "ticket_id": "TCK-0280",
+     "verdict": "label"
+    },
+    {
+     "annotator": "nlp-evaluator (strict, single annotator, 2026-12-05)",
+     "context": "rmation when using Smartsheet in conjunction with [[TP-Link]] network switches. As you may be aware, medical da",
+     "end": 265,
+     "group": "product",
+     "label": "PRODUCT",
+     "n": 12,
+     "note": "TP-Link is the brand/company of the network switches, not the product; tagged PRODUCT",
+     "sample": "seed 7; stratified: up to 20 'other' + rest 'product_list'; from site/data/tickets.json",
+     "start": 258,
+     "stratum": "product_list",
+     "text": "TP-Link",
+     "ticket_id": "TCK-0022",
+     "verdict": "label"
+    },
+    {
+     "annotator": "nlp-evaluator (strict, single annotator, 2026-12-05)",
+     "context": " to originate from incorrect configuration of the [[Aruba]] switch settings. After enhancing the initial fire",
+     "end": 173,
+     "group": "product",
+     "label": "PRODUCT",
+     "n": 17,
+     "note": "'Aruba switch': Aruba is the vendor brand, the product is the switch; tagged PRODUCT",
+     "sample": "seed 7; stratified: up to 20 'other' + rest 'product_list'; from site/data/tickets.json",
+     "start": 168,
+     "stratum": "product_list",
+     "text": "Aruba",
+     "ticket_id": "TCK-0088",
+     "verdict": "label"
+    },
+    {
+     "annotator": "nlp-evaluator (strict, single annotator, 2026-12-05)",
+     "context": "e Nest Wifi Router, and running system scans with [[McAfee]] Total Protection.",
+     "end": 413,
+     "group": "product",
+     "label": "PRODUCT",
+     "n": 18,
+     "note": "product is 'McAfee Total Protection'; only the brand is tagged",
+     "sample": "seed 7; stratified: up to 20 'other' + rest 'product_list'; from site/data/tickets.json",
+     "start": 407,
+     "stratum": "product_list",
+     "text": "McAfee",
+     "ticket_id": "TCK-0031",
+     "verdict": "boundary"
+    },
+    {
+     "annotator": "nlp-evaluator (strict, single annotator, 2026-12-05)",
+     "context": "ring crashes on the SaaS platform that integrates [[Microsoft Office]] 365 and Airtable. Rebooting devices, clearing cac",
+     "end": 102,
+     "group": "product",
+     "label": "PRODUCT",
+     "n": 29,
+     "note": "product is 'Microsoft Office 365'; '365' is part of the name, not a version",
+     "sample": "seed 7; stratified: up to 20 'other' + rest 'product_list'; from site/data/tickets.json",
+     "start": 86,
+     "stratum": "product_list",
+     "text": "Microsoft Office",
+     "ticket_id": "TCK-0259",
+     "verdict": "boundary"
+    },
+    {
+     "annotator": "nlp-evaluator (strict, single annotator, 2026-12-05)",
+     "context": "c security measures implemented by Smartsheet and [[TP-Link]] to protect such sensitive data. In particular, I ",
+     "end": 489,
+     "group": "product",
+     "label": "PRODUCT",
+     "n": 33,
+     "note": "TP-Link is the brand/company of the network switches, not the product; tagged PRODUCT",
+     "sample": "seed 7; stratified: up to 20 'other' + rest 'product_list'; from site/data/tickets.json",
+     "start": 482,
+     "stratum": "product_list",
+     "text": "TP-Link",
+     "ticket_id": "TCK-0022",
+     "verdict": "label"
+    },
+    {
+     "annotator": "nlp-evaluator (strict, single annotator, 2026-12-05)",
+     "context": "tion on digital strategies products, specifically [[Dell UltraSharp]] U2720Q. Looking to learn about a marketing plan t",
+     "end": 147,
+     "group": "product",
+     "label": "PRODUCT",
+     "n": 39,
+     "note": "product is 'Dell UltraSharp U2720Q'; model number cut off",
+     "sample": "seed 7; stratified: up to 20 'other' + rest 'product_list'; from site/data/tickets.json",
+     "start": 132,
+     "stratum": "product_list",
+     "text": "Dell UltraSharp",
+     "ticket_id": "TCK-0225",
+     "verdict": "boundary"
+    }
+   ],
+   "n_labelled": 40,
+   "n_sampled": 40,
+   "pool_by_stratum": {
+    "other": 11,
+    "product_list": 174
+   },
+   "pool_size": 185,
+   "precision_lenient": 0.875,
+   "precision_strict": 0.75,
+   "precision_strict_pool_weighted": 0.784,
+   "seed": 7,
+   "unlabelled": [],
+   "verdicts": {
+    "boundary": 5,
+    "correct": 30,
+    "label": 4,
+    "not_entity": 1
+   },
+   "wilson95_lenient": [
+    0.739,
+    0.945
+   ],
+   "wilson95_strict": [
+    0.598,
+    0.858
+   ]
+  },
   "expected_urgency_test_set": {
    "expected_counts": {
     "high": 10,
@@ -926,7 +1150,7 @@
   "spearman_score_vs_label": 0.121,
   "spearman_urgency_only": 0.128
  },
- "generated_at": "2026-12-05T00:05:03Z",
+ "generated_at": "2026-12-05T00:06:51Z",
  "n_tickets": 300,
  "nltk": {
   "key_phrases": [

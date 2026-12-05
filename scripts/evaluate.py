@@ -18,7 +18,6 @@ from __future__ import annotations
 import argparse
 import importlib.util
 import json
-import random
 import sys
 from pathlib import Path
 
@@ -26,13 +25,13 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
 import triage  # noqa: E402,F401  (adds repo nltk_data to nltk.data.path)
-from triage.evaluation import ORD, compute_evaluation, wilson  # noqa: E402
+from triage.evaluation import (  # noqa: E402
+    ORD, SPOT_SEED, SPOTCHECK, compute_evaluation, context, key, load_spot_labels, score_spotcheck,
+    spotcheck_sample,
+)
 from triage.text import clean_email  # noqa: E402
 
 TICKETS_JSON = ROOT / "site" / "data" / "tickets.json"
-SPOTCHECK = ROOT / "data" / "entity_spotcheck.jsonl"
-SPOT_N, SPOT_SEED = 40, 7
-VERDICTS = ("correct", "boundary", "label", "not_entity")
 
 
 # --------------------------------------------------------------------------- tickets
@@ -57,83 +56,6 @@ def get_tickets(rebuild=False):
 
 
 # --------------------------------------------------------------------------- spot-check
-def spotcheck_sample(tickets, n=SPOT_N, seed=SPOT_SEED):
-    """Simple random sample of n entities (all groups) from the built tickets, deterministic."""
-    pool = []
-    for t in sorted(tickets, key=lambda t: t["id"]):
-        for e in sorted(t["spacy"]["entities"], key=lambda e: (e["start"], e["end"], e["label"])):
-            pool.append((t, e))
-    picked = random.Random(seed).sample(pool, min(n, len(pool)))
-    return picked, len(pool)
-
-
-def context(t, e, width=70):
-    text = clean_email((t.get("subject") or "") + "\n\n" + (t.get("body") or ""))
-    s, en = e["start"], e["end"]
-    left = text[max(0, s - width):s].replace("\n", " / ")
-    right = text[en:en + width].replace("\n", " / ")
-    return "%s[[%s]]%s" % (left, text[s:en], right)
-
-
-def key(tid, e):
-    return (tid, e["start"], e["end"], e["label"], e["text"])
-
-
-def load_spot_labels(path=SPOTCHECK):
-    labels = {}
-    if path.exists():
-        for line in path.read_text(encoding="utf-8").splitlines():
-            if line.strip():
-                r = json.loads(line)
-                labels[(r["ticket_id"], r["start"], r["end"], r["label"], r["text"])] = r
-    return labels
-
-
-def score_spotcheck(tickets):
-    picked, pool_n = spotcheck_sample(tickets)
-    labels = load_spot_labels()
-    rows, missing = [], []
-    for t, e in picked:
-        r = labels.get(key(t["id"], e))
-        if r is None:
-            missing.append({"ticket_id": t["id"], "text": e["text"], "label": e["label"]})
-        else:
-            rows.append(r)
-    n = len(rows)
-    correct = sum(r["verdict"] == "correct" for r in rows)
-    lenient = sum(r["verdict"] in ("correct", "boundary") for r in rows)
-    by_group = {}
-    for r in rows:
-        g = by_group.setdefault(r["group"], {"n": 0, "correct": 0})
-        g["n"] += 1
-        g["correct"] += r["verdict"] == "correct"
-    # PRODUCT spans that are exact entries of data/products.json come from the ruler's list, which
-    # was partly built from names seen in this very sample - report them separately (leakage).
-    plist = {x.lower() for x in json.loads((ROOT / "data" / "products.json").read_text(encoding="utf-8"))["products"]}
-    in_list = [r for r in rows if r["label"] == "PRODUCT" and r["text"].lower() in plist]
-    rest = [r for r in rows if not (r["label"] == "PRODUCT" and r["text"].lower() in plist)]
-    split = {}
-    for name, rr in (("product_list_matches", in_list), ("everything_else", rest)):
-        c = sum(r["verdict"] == "correct" for r in rr)
-        split[name] = {"n": len(rr), "correct": c,
-                       "precision": round(c / len(rr), 3) if rr else None,
-                       "wilson95": [round(v, 3) for v in wilson(c, len(rr))] if rr else None}
-    out = {
-        "by_source": split,
-        "pool_size": pool_n, "n_sampled": len(picked), "n_labelled": n, "unlabelled": missing,
-        "seed": SPOT_SEED,
-        "verdicts": {v: sum(r["verdict"] == v for r in rows) for v in VERDICTS},
-        "by_group": by_group,
-    }
-    if n:
-        lo, hi = wilson(correct, n)
-        llo, lhi = wilson(lenient, n)
-        out.update({"precision_strict": round(correct / n, 3), "wilson95_strict": [round(lo, 3), round(hi, 3)],
-                    "precision_lenient": round(lenient / n, 3), "wilson95_lenient": [round(llo, 3), round(lhi, 3)]})
-    out["errors"] = [r for r in rows if r["verdict"] != "correct"]
-    return out
-
-
 # --------------------------------------------------------------------------- error analysis
 def worst_errors(tickets, k=8):
     ts = [t for t in tickets if t.get("label_priority") in ORD]
@@ -230,8 +152,9 @@ def print_report(ev, tickets, source, spot):
         print("   precision lenient %.3f  (correct + boundary; 95%% Wilson %s)" % (spot["precision_lenient"], spot["wilson95_lenient"]))
         print("   verdicts %s" % spot["verdicts"])
         print("   by group %s" % spot["by_group"])
-        for name, v in spot["by_source"].items():
-            print("   %-22s n=%2d correct=%2d precision %s Wilson95 %s" % (name, v["n"], v["correct"], v["precision"], v["wilson95"]))
+        for name, v in spot["by_stratum"].items():
+            print("   stratum %-13s pool=%3d n=%2d correct=%2d precision %s Wilson95 %s" % (name, v["pool"], v["n"], v["correct"], v["precision"], v["wilson95"]))
+        print("   pool-weighted strict precision: %s" % spot["precision_strict_pool_weighted"])
         for r in spot["errors"]:
             print("     %-10s %s %-9s '%s' - %s" % (r["verdict"], r["ticket_id"], r["label"], r["text"], r.get("note", "")))
     if spot["unlabelled"]:
@@ -253,16 +176,16 @@ def main(argv=None):
     if args.show_spotcheck:
         picked, pool_n = spotcheck_sample(tickets)
         labels = load_spot_labels()
-        print("pool %d entities; sample %d (seed %d)" % (pool_n, len(picked), SPOT_SEED))
+        print("pool %s; sample %d (seed %d)" % (pool_n, len(picked), SPOT_SEED))
         for i, (t, e) in enumerate(picked, 1):
             lab = labels.get(key(t["id"], e))
             print("%2d %s %s %-9s %-10s %s\n     %s" % (i, t["id"], (e["start"], e["end"]), e["label"], e["group"],
                                                     lab["verdict"] if lab else "UNLABELLED", context(t, e)))
         return 0
     ev = compute_evaluation(tickets, nlp=nlp)
-    spot = score_spotcheck(tickets)
+    spot = ev["entity_spotcheck"]
     if args.json:
-        print(json.dumps({"evaluation": ev, "spotcheck": spot}, indent=1, ensure_ascii=False))
+        print(json.dumps(ev, indent=1, ensure_ascii=False))
     else:
         print_report(ev, tickets, source, spot)
     return 0
